@@ -27,6 +27,9 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
               )}
             </div>
           </div>
+          <button onClick={() => navigate("journal")}>Journal</button>
+          <button onClick={() => navigate("offers")}>Offers</button>
+          <button onClick={() => navigate("gallery")}>Gallery</button>
           <button onClick={() => navigate("about")}>{t.stories}</button>
           <button onClick={() => navigate("contact")}>{t.contact}</button>
           <div className="mobile-locale">
