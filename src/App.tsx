@@ -7,6 +7,7 @@ import ToursPage from "./pages/ToursPage";
 import DetailPage from "./pages/DetailPage";
 import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
 import type { Tour } from "./data";
+import AdminPage from "./pages/AdminPage";
 import {
   AboutPage, CategoriesPage, ContactPage, CustomPage, DestinationsPage,
   DestinationTours, LegalPage, PartnerPage, PortalPage, ServicePage
@@ -39,6 +40,7 @@ export default function App() {
   const destination = view.startsWith("destination:") ? view.slice("destination:".length) : undefined;
 
   const page = (() => {
+    if (view === "admin") return <AdminPage />;
     if (selectedTour) return <DetailPage tour={selectedTour} onBack={() => setSelectedTour(null)} onEnquire={() => openEnquiry(selectedTour)} />;
     if (view === "home") return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} />;
     if (view === "tours") return <ToursPage onTour={openTour} />;
