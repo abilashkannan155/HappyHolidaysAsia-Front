@@ -15,3 +15,9 @@ Run `npm install`, then `npm run dev`.
 Run `npm run typecheck` and `npm run build` before release.
 
 The repository initially contained no commits or files. This is the first frontend foundation commit.
+
+
+## UI preview boundaries
+The public UI includes local demonstration data so the journeys can be explored before a backend is connected. Enquiry and partner registration confirmations are browser-preview states, not live CRM submissions. Configure the production API base URL, company contact details, WhatsApp Business number, content/media API, identity provider, payment provider and email service before launch.
+
+The GitHub Actions workflow `.github/workflows/frontend-quality.yml` runs the TypeScript check and production build on pushes and pull requests.
