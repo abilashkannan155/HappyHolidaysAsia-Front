@@ -21,3 +21,9 @@ The repository initially contained no commits or files. This is the first fronte
 The public UI includes local demonstration data so the journeys can be explored before a backend is connected. Enquiry and partner registration confirmations are browser-preview states, not live CRM submissions. Configure the production API base URL, company contact details, WhatsApp Business number, content/media API, identity provider, payment provider and email service before launch.
 
 The GitHub Actions workflow `.github/workflows/frontend-quality.yml` runs the TypeScript check and production build on pushes and pull requests.
+
+## Content Studio preview
+
+Open `/admin` to explore the responsive Content Studio interface. It includes a workspace overview, package/destination/category/media management, homepage and navigation configuration, offer countdown administration, enquiry inbox, referral partner review, team permission configuration, and business settings.
+
+The current Content Studio uses clearly labelled demo records held in React state. It is a frontend workflow prototype, not a secure production admin system: records are not persisted to a server, roles are not enforced, and publishing does not change the public site. Connect authenticated CMS APIs, durable storage, audit logging, upload processing, and server-side authorization before production use.
