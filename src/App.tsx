@@ -1,50 +1,101 @@
-import { useMemo, useState } from "react";
-import { WhatsappLogo, ArrowUp } from "@phosphor-icons/react";
+import { useState } from "react";
+import { WhatsappLogo, ArrowUp, CheckCircle, X } from "@phosphor-icons/react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import ToursPage from "./pages/ToursPage";
 import DetailPage from "./pages/DetailPage";
-import EnquiryModal from "./components/EnquiryModal";
-import { tours, type Tour } from "./data";
-import { AboutPage, CategoriesPage, ContactPage, CustomPage, DestinationsPage, DestinationTours, LegalPage, PartnerPage, PortalPage, ServicePage } from "./pages/MorePages";
+import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
+import type { Tour } from "./data";
+import {
+  AboutPage, CategoriesPage, ContactPage, CustomPage, DestinationsPage,
+  DestinationTours, LegalPage, PartnerPage, PortalPage, ServicePage
+} from "./pages/MorePages";
 
 export default function App() {
-  const [locale,setLocale]=useState("en");
-  const [view,setView]=useState("home");
-  const [selectedTour,setSelectedTour]=useState<Tour|null>(null);
-  const [enquiry,setEnquiry]=useState<{open:boolean;tour?:Tour|null}>({open:false});
-  const rtl=locale==="ar";
-  const navigate=(next:string)=>{setSelectedTour(null);setView(next);window.scrollTo({top:0,behavior:"smooth"});};
-  const openTour=(tour:Tour)=>{setSelectedTour(tour);window.scrollTo({top:0,behavior:"smooth"});};
-  const openEnquiry=(tour?:Tour|null)=>setEnquiry({open:true,tour});
-  const category=view.startsWith("category:")?view.split(":")[1]:undefined;
-  const destination=view.startsWith("destination:")?view.split(":")[1]:undefined;
-  const page=useMemo(()=>{
-    if(selectedTour)return <DetailPage tour={selectedTour} onBack={()=>setSelectedTour(null)} onEnquire={()=>openEnquiry(selectedTour)}/>;
-    if(view==="home")return <HomePage locale={locale} onNavigate={navigate} onTour={openTour}/>;
-    if(view==="tours")return <ToursPage onTour={openTour}/>;
-    if(view==="destinations")return <DestinationsPage onNavigate={navigate}/>;
-    if(view==="categories")return <CategoriesPage onNavigate={navigate}/>;
-    if(view==="custom")return <CustomPage onEnquire={()=>openEnquiry(null)}/>;
-    if(view==="partner")return <PartnerPage/>;
-    if(view==="portal")return <PortalPage/>;
-    if(view==="about")return <AboutPage/>;
-    if(view==="contact")return <ContactPage onEnquire={()=>openEnquiry(null)}/>;
-    if(view==="corporate")return <ServicePage kind="corporate" onEnquire={()=>openEnquiry(null)}/>;
-    if(view==="education")return <ServicePage kind="education" onEnquire={()=>openEnquiry(null)}/>;
-    if(view==="privacy"||view==="terms")return <LegalPage kind={view}/>;
-    if(category)return <ToursPage category={category} onTour={openTour}/>;
-    if(destination)return <DestinationTours name={destination} onTour={openTour}/>;
-    return <HomePage locale={locale} onNavigate={navigate} onTour={openTour}/>;
-  },[view,selectedTour,locale,category,destination]);
-  return <div className="app-shell" dir={rtl?"rtl":"ltr"}>
-    <div className="topline"><span>Thoughtful journeys, wherever you call home.</span><span>India · UAE · The world <b>↗</b></span></div>
-    <Header locale={locale} setLocale={setLocale} onNavigate={navigate}/>
-    {page}
-    <Footer locale={locale} onNavigate={navigate}/>
-    <a className="floating-whatsapp" href="https://wa.me/910000000000" target="_blank" rel="noreferrer" aria-label="Contact on WhatsApp"><WhatsappLogo size={25}/><span>Let's talk</span></a>
-    <button className="back-top" onClick={()=>window.scrollTo({top:0,behavior:"smooth"})} aria-label="Back to top"><ArrowUp/></button>
-    {enquiry.open&&<EnquiryModal tour={enquiry.tour} onClose={()=>setEnquiry({open:false})}/>}
-  </div>;
+  const [locale, setLocale] = useState("en");
+  const [view, setView] = useState("home");
+  const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
+  const [enquiry, setEnquiry] = useState<{ open: boolean; tour?: Tour | null }>({ open: false });
+  const [partnerDialog, setPartnerDialog] = useState(false);
+  const [partnerSubmitted, setPartnerSubmitted] = useState(false);
+  const [partnerForm, setPartnerForm] = useState({ name: "", email: "", phone: "", channel: "Friends and community" });
+  const [enquiryCount, setEnquiryCount] = useState(0);
+
+  const rtl = locale === "ar";
+  const navigate = (next: string) => {
+    setSelectedTour(null);
+    setView(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const openTour = (tour: Tour) => {
+    setSelectedTour(tour);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  const openEnquiry = (tour?: Tour | null) => setEnquiry({ open: true, tour });
+  const submitEnquiry = (_payload: EnquiryPayload) => setEnquiryCount(count => count + 1);
+
+  const category = view.startsWith("category:") ? view.slice("category:".length) : undefined;
+  const destination = view.startsWith("destination:") ? view.slice("destination:".length) : undefined;
+
+  const page = (() => {
+    if (selectedTour) return <DetailPage tour={selectedTour} onBack={() => setSelectedTour(null)} onEnquire={() => openEnquiry(selectedTour)} />;
+    if (view === "home") return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} />;
+    if (view === "tours") return <ToursPage onTour={openTour} />;
+    if (view === "destinations") return <DestinationsPage onNavigate={navigate} />;
+    if (view === "categories") return <CategoriesPage onNavigate={navigate} />;
+    if (view === "custom") return <CustomPage onEnquire={() => openEnquiry(null)} />;
+    if (view === "partner") return <PartnerPage onRegister={() => setPartnerDialog(true)} />;
+    if (view === "portal") return <PortalPage onEnquire={() => openEnquiry(null)} onPartner={() => navigate("partner")} />;
+    if (view === "about") return <AboutPage />;
+    if (view === "contact") return <ContactPage onEnquire={() => openEnquiry(null)} />;
+    if (view === "corporate") return <ServicePage kind="corporate" onEnquire={() => openEnquiry(null)} />;
+    if (view === "education") return <ServicePage kind="education" onEnquire={() => openEnquiry(null)} />;
+    if (view === "privacy" || view === "terms") return <LegalPage kind={view} />;
+    if (category) return <ToursPage category={category} onTour={openTour} />;
+    if (destination) return <DestinationTours name={destination} onTour={openTour} />;
+    return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} />;
+  })();
+
+  return (
+    <div className="app-shell" dir={rtl ? "rtl" : "ltr"}>
+      <div className="topline"><span>Thoughtful journeys, wherever you call home.</span><span>India · UAE · The world <b>↗</b></span></div>
+      <Header locale={locale} setLocale={setLocale} onNavigate={navigate} />
+      {page}
+      <Footer locale={locale} onNavigate={navigate} />
+      <a className="floating-whatsapp" href="https://wa.me/910000000000" target="_blank" rel="noreferrer" aria-label="WhatsApp contact placeholder, update number before launch"><WhatsappLogo size={25} /><span>WhatsApp setup pending</span></a>
+      <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></button>
+      {enquiry.open && <EnquiryModal tour={enquiry.tour} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} />}
+      {partnerDialog && (
+        <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setPartnerDialog(false); }}>
+          <section className="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="partner-title">
+            <button className="modal-close" onClick={() => setPartnerDialog(false)} aria-label="Close partner registration"><X /></button>
+            {partnerSubmitted ? (
+              <div className="success-state" role="status">
+                <CheckCircle size={48} />
+                <h2>Thank you for your interest.</h2>
+                <p>Your partner interest is saved in this browser preview only. Live verification and activation require the partner API.</p>
+                <button className="btn btn-dark" onClick={() => setPartnerDialog(false)}>Done</button>
+              </div>
+            ) : (
+              <>
+                <span className="eyebrow">REFERRAL PARTNER COMMUNITY</span>
+                <h2 id="partner-title">Let's grow through good recommendations.</h2>
+                <p className="modal-sub">Register your interest. The team will review your details and share program terms before activation.</p>
+                <form className="enquiry-form" onSubmit={event => { event.preventDefault(); setPartnerSubmitted(true); }}>
+                  <label>Your name<input required value={partnerForm.name} onChange={event => setPartnerForm({ ...partnerForm, name: event.target.value })} placeholder="Full name" autoComplete="name" /></label>
+                  <label>Email<input required type="email" value={partnerForm.email} onChange={event => setPartnerForm({ ...partnerForm, email: event.target.value })} placeholder="you@example.com" autoComplete="email" /></label>
+                  <label>Phone / WhatsApp<input required value={partnerForm.phone} onChange={event => setPartnerForm({ ...partnerForm, phone: event.target.value })} placeholder="+91" autoComplete="tel" /></label>
+                  <label>How would you like to share journeys?<select value={partnerForm.channel} onChange={event => setPartnerForm({ ...partnerForm, channel: event.target.value })}><option>Friends and community</option><option>Social media</option><option>As a customer / traveller</option><option>College or local community</option></select></label>
+                  <label className="consent"><input type="checkbox" required /> I agree to be contacted about the referral partner program.</label>
+                  <button className="btn btn-dark form-submit" type="submit">Save partner interest <span>→</span></button>
+                </form>
+              </>
+            )}
+          </section>
+        </div>
+      )}
+      <span className="sr-only" aria-live="polite">{enquiryCount ? `${enquiryCount} enquiry preview submissions recorded in this session` : ""}</span>
+    </div>
+  );
 }
