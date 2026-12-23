@@ -8,6 +8,7 @@ import DetailPage from "./pages/DetailPage";
 import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
 import type { Tour } from "./data";
 import AdminPage from "./pages/AdminPage";
+import { CategoryLandingPage, SpecialistRequestPage, OffersPage, JournalPage, GalleryPage } from "./pages/ExperiencePages";
 import {
   AboutPage, CategoriesPage, ContactPage, CustomPage, DestinationsPage,
   DestinationTours, LegalPage, PartnerPage, PortalPage, ServicePage
@@ -46,7 +47,16 @@ export default function App() {
     if (view === "tours") return <ToursPage onTour={openTour} />;
     if (view === "destinations") return <DestinationsPage onNavigate={navigate} />;
     if (view === "categories") return <CategoriesPage onNavigate={navigate} />;
-    if (view === "custom") return <CustomPage onEnquire={() => openEnquiry(null)} />;
+    if (view === "custom") return <SpecialistRequestPage kind="custom" />;
+    if (view === "fit-request") return <SpecialistRequestPage kind="fit" />;
+    if (view === "college-request") return <SpecialistRequestPage kind="college" />;
+    if (view === "school-request") return <SpecialistRequestPage kind="school" />;
+    if (view === "pilgrimage-request") return <SpecialistRequestPage kind="pilgrimage" />;
+    if (view === "strangers-request") return <SpecialistRequestPage kind="strangers" />;
+    if (view === "bike-request") return <SpecialistRequestPage kind="bike" />;
+    if (view === "offers") return <OffersPage onTour={openTour} />;
+    if (view === "journal") return <JournalPage />;
+    if (view === "gallery") return <GalleryPage />;
     if (view === "partner") return <PartnerPage onRegister={() => setPartnerDialog(true)} />;
     if (view === "portal") return <PortalPage onEnquire={() => openEnquiry(null)} onPartner={() => navigate("partner")} />;
     if (view === "about") return <AboutPage />;
@@ -54,7 +64,7 @@ export default function App() {
     if (view === "corporate") return <ServicePage kind="corporate" onEnquire={() => openEnquiry(null)} />;
     if (view === "education") return <ServicePage kind="education" onEnquire={() => openEnquiry(null)} />;
     if (view === "privacy" || view === "terms") return <LegalPage kind={view} />;
-    if (category) return <ToursPage category={category} onTour={openTour} />;
+    if (category) return <CategoryLandingPage category={category} onTour={openTour} onEnquire={() => navigate(({ "FIT":"fit-request","College IV":"college-request","School tours":"school-request","Pilgrimage":"pilgrimage-request","Strangers trips":"strangers-request","Bike tours":"bike-request","Custom trips":"custom" } as Record<string,string>)[category] ?? "custom")} />;
     if (destination) return <DestinationTours name={destination} onTour={openTour} />;
     return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} />;
   })();
