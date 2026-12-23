@@ -15,7 +15,7 @@ import {
 
 export default function App() {
   const [locale, setLocale] = useState("en");
-  const [view, setView] = useState(() => window.location.pathname.replace(/\\/$/, "") === "/admin" ? "admin" : "home");
+  const [view, setView] = useState(() => window.location.pathname.replace(/\/$/, "") === "/admin" ? "admin" : "home");
   const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
   const [enquiry, setEnquiry] = useState<{ open: boolean; tour?: Tour | null }>({ open: false });
   const [partnerDialog, setPartnerDialog] = useState(false);
