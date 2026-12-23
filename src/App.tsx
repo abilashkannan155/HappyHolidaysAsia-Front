@@ -40,7 +40,7 @@ export default function App() {
   const destination = view.startsWith("destination:") ? view.slice("destination:".length) : undefined;
 
   const page = (() => {
-    if (view === "admin") return <AdminPage />;
+    if (view === "admin") return <AdminPage onExit={() => navigate("home")} />;
     if (selectedTour) return <DetailPage tour={selectedTour} onBack={() => setSelectedTour(null)} onEnquire={() => openEnquiry(selectedTour)} />;
     if (view === "home") return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} />;
     if (view === "tours") return <ToursPage onTour={openTour} />;
