@@ -16,7 +16,7 @@ const nav: {id:Section;label:string;group:string}[] = [
  {id:"overview",label:"Overview",group:"WORKSPACE"},{id:"packages",label:"Packages",group:"CONTENT"},{id:"destinations",label:"Destinations",group:"CONTENT"},{id:"categories",label:"Categories",group:"CONTENT"},{id:"media",label:"Media library",group:"CONTENT"},{id:"homepage",label:"Homepage builder",group:"CONTENT"},{id:"navigation",label:"Navigation & sidebar",group:"CONTENT"},{id:"offers",label:"Offers & countdowns",group:"COMMERCE"},{id:"enquiries",label:"Enquiry inbox",group:"COMMERCE"},{id:"partners",label:"Referral partners",group:"COMMERCE"},{id:"roles",label:"Team & permissions",group:"ADMINISTRATION"},{id:"settings",label:"Website settings",group:"ADMINISTRATION"}
 ];
 const titleCase=(s:string)=>s.replace(/([A-Z])/g," $1").replace(/^./,c=>c.toUpperCase());
-export default function AdminPage(){
+export default function AdminPage({onExit}:{onExit:()=>void}){
  const [section,setSection]=useState<Section>("overview");
  const [records,setRecords]=useState(initial);
  const [query,setQuery]=useState("");
@@ -48,7 +48,7 @@ export default function AdminPage(){
    <div className="admin-sidebar-bottom"><span className="admin-avatar">AM</span><span><b>Administrator</b><small>Preview access</small></span><button aria-label="Account menu">···</button></div>
   </aside>
   <main className="admin-main">
-   <header className="admin-topbar"><button className="admin-menu" onClick={()=>setMobileNav(!mobileNav)} aria-label="Toggle navigation">☰</button><div className="admin-breadcrumb">Workspace <span>/</span> <b>{nav.find(n=>n.id===section)?.label??titleCase(section)}</b></div><div className="admin-top-actions"><span className="admin-live-dot"/> Preview mode <button onClick={()=>setNotice("Public website preview is not connected to a publishing API.")}>View website ↗</button></div></header>
+   <header className="admin-topbar"><button className="admin-menu" onClick={()=>setMobileNav(!mobileNav)} aria-label="Toggle navigation">☰</button><div className="admin-breadcrumb">Workspace <span>/</span> <b>{nav.find(n=>n.id===section)?.label??titleCase(section)}</b></div><div className="admin-top-actions"><span className="admin-live-dot"/> Preview mode <button onClick={onExit}>View website ↗</button></div></header>
    <div className="admin-content">
     <div className="admin-notice"><span>●</span>{notice}<button onClick={()=>setNotice("Demo workspace · changes stay in this browser session")}>Dismiss</button></div>
     {section==="overview"?<>
