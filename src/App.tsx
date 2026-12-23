@@ -8,7 +8,7 @@ import DetailPage from "./pages/DetailPage";
 import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
 import type { Tour } from "./data";
 import AdminPage from "./pages/AdminPage";
-import { CategoryLandingPage, SpecialistRequestPage, OffersPage, JournalPage, GalleryPage } from "./pages/ExperiencePages";
+import { CategoryLandingPage, SpecialistRequestPage, OffersPage, JournalPage, GalleryPage, AccountExperiencePage } from "./pages/ExperiencePages";
 import {
   AboutPage, CategoriesPage, ContactPage, CustomPage, DestinationsPage,
   DestinationTours, LegalPage, PartnerPage, PortalPage, ServicePage
@@ -57,8 +57,10 @@ export default function App() {
     if (view === "offers") return <OffersPage onTour={openTour} />;
     if (view === "journal") return <JournalPage />;
     if (view === "gallery") return <GalleryPage />;
+    if (view === "customer-login") return <AccountExperiencePage kind="traveller" />;
+    if (view === "partner-login") return <AccountExperiencePage kind="partner" />;
     if (view === "partner") return <PartnerPage onRegister={() => setPartnerDialog(true)} />;
-    if (view === "portal") return <PortalPage onEnquire={() => openEnquiry(null)} onPartner={() => navigate("partner")} />;
+    if (view === "portal") return <PortalPage onEnquire={() => navigate("customer-login")} onPartner={() => navigate("partner-login")} />;
     if (view === "about") return <AboutPage />;
     if (view === "contact") return <ContactPage onEnquire={() => openEnquiry(null)} />;
     if (view === "corporate") return <ServicePage kind="corporate" onEnquire={() => openEnquiry(null)} />;
