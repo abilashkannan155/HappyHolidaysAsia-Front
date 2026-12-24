@@ -2407,3 +2407,10 @@ a, button { touch-action: manipulation; }
   .mobile-locale { gap:7px; padding:12px 5px; }
   .mobile-locale select { padding:10px; border:1px solid var(--line); border-radius:9px; background:#fff; }
 }
+
+/* Destination guide section navigation stays within the viewport at tablet widths. */
+@media (min-width: 761px) and (max-width: 900px) {
+  .destination-section-nav {
+    margin-inline: -20px;
+  }
+}
