@@ -28,6 +28,7 @@ export default function App() {
   const [partnerSubmitted, setPartnerSubmitted] = useState(false);
   const [partnerForm, setPartnerForm] = useState({ name: "", email: "", phone: "", channel: "Friends and community" });
   const [enquiryCount, setEnquiryCount] = useState(0);
+  const [dishaContext, setDishaContext] = useState<Record<string,string> | null>(null);
 
   const rtl = locale === "ar";
   const navigate = (next: string) => {
@@ -55,7 +56,7 @@ export default function App() {
     if (view === "home") return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} onSearch={(filters) => { setHomeSearch(filters); navigate("tours"); }} />;
     if (view === "tours") return <ToursPage key={JSON.stringify(homeSearch)} onTour={openTour} initialQuery={homeSearch.destination} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
     if (view === "destinations") return <DestinationsPage onNavigate={navigate} />;
-    if (view === "matchmaker") return <HolidayMatchmaker onTour={openTour} onNavigate={navigate} />;
+    if (view === "matchmaker") return <HolidayMatchmaker onTour={openTour} onNavigate={navigate} onRefineWithDisha={(context) => { setDishaContext(context); navigate("home"); }} />;
     if (view === "categories") return <CategoriesPage onNavigate={navigate} />;
     if (view === "custom") return <SpecialistRequestPage kind="custom" />;
     if (view === "fit-request") return <SpecialistRequestPage kind="fit" />;
@@ -88,7 +89,7 @@ export default function App() {
       <Header locale={locale} setLocale={setLocale} onNavigate={navigate} />
       {page}
       <Footer locale={locale} onNavigate={navigate} />
-      {view !== "admin" && <DishaAssistant onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} />}
+      {view !== "admin" && <DishaAssistant onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} initialContext={dishaContext} />}
       <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></button>
       {enquiry.open && <EnquiryModal tour={enquiry.tour} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} />}
       {partnerDialog && (
