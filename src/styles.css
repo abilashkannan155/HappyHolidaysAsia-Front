@@ -1868,3 +1868,27 @@ body { color:var(--ink); background:var(--canvas); }
 .journey-faqs summary{cursor:pointer;font-weight:650;color:var(--ink);font-size:14px}
 .journey-faqs details p{color:var(--muted);font-size:13px;line-height:1.7;max-width:760px;margin:12px 0 0}
 @media(max-width:640px){.journey-detail-nav{top:70px;margin:12px -20px 24px}.journey-detail-nav button{padding:14px 12px;font-size:11px}.journey-faqs{padding:22px 18px}}
+
+
+/* Holiday Matchmaker — guided discovery experience */
+.matchmaker-page{padding-top:54px;padding-bottom:90px}
+.matchmaker-hero{position:relative;overflow:hidden;min-height:330px;padding:clamp(30px,6vw,76px);border-radius:22px;background:linear-gradient(105deg,#172f27f2,#172f27b8),url("https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1800&q=85") center/cover;color:#fff}
+.matchmaker-hero .eyebrow{color:#d5b99d}.matchmaker-hero h1{max-width:760px;margin:15px 0;font:400 clamp(38px,6vw,70px)/1.03 Georgia,serif;letter-spacing:-.045em}.matchmaker-hero p{max-width:580px;color:#e0e8e2;font-size:15px;line-height:1.8}
+.matchmaker-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:26px;align-items:start;margin-top:30px}
+.matchmaker-main,.matchmaker-aside{border:1px solid var(--line);border-radius:18px;background:#fff;padding:clamp(20px,3vw,34px)}
+.matchmaker-progress{display:flex;align-items:center;gap:8px;margin-bottom:26px}.matchmaker-progress span{height:4px;flex:1;border-radius:99px;background:#e7ece7}.matchmaker-progress span.active{background:#31513e}
+.matchmaker-step-kicker{color:#a06d50;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.matchmaker-main h2{margin:9px 0 8px;color:var(--ink);font:400 clamp(27px,3vw,39px)/1.12 Georgia,serif;letter-spacing:-.03em}
+.matchmaker-intro{margin:0 0 22px;color:var(--muted);font-size:13px;line-height:1.7}
+.matchmaker-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.matchmaker-option{display:flex;align-items:center;gap:12px;min-height:68px;padding:13px;border:1px solid #dfe6df;border-radius:11px;background:#fff;text-align:left;color:var(--ink);cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.matchmaker-option:hover{transform:translateY(-2px);border-color:#8ba18f}.matchmaker-option.selected{border-color:#31513e;background:#f0f5f0;box-shadow:inset 0 0 0 1px #31513e}
+.matchmaker-option-icon{display:grid;place-items:center;width:35px;height:35px;flex:0 0 auto;border-radius:50%;background:#f0f3ee;color:#31513e;font-size:16px}
+.matchmaker-option strong,.matchmaker-option small{display:block}.matchmaker-option strong{font-size:12px}.matchmaker-option small{margin-top:4px;color:var(--muted);font-size:10px;line-height:1.4}
+.matchmaker-footer{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:20px;border-top:1px solid var(--line)}
+.matchmaker-footer button{min-height:44px;padding:0 19px;border-radius:99px;font-size:12px;font-weight:750;cursor:pointer}.matchmaker-back{border:1px solid #dce4dc;background:#fff;color:#31513e}.matchmaker-next{border:1px solid #244b37;background:#244b37;color:#fff}.matchmaker-next:disabled{opacity:.4;cursor:not-allowed}
+.matchmaker-aside{position:sticky;top:110px;background:#f5f4ee}.matchmaker-aside h3{margin:8px 0 12px;font:400 24px Georgia,serif}.matchmaker-aside p,.matchmaker-aside li{color:#69766c;font-size:12px;line-height:1.7}.matchmaker-aside ul{padding-left:17px}
+.matchmaker-results{display:grid;gap:13px;margin-top:20px}.matchmaker-result{display:grid;grid-template-columns:130px minmax(0,1fr);gap:15px;padding:12px;border:1px solid var(--line);border-radius:13px;background:#fff}.matchmaker-result img{width:100%;height:130px;object-fit:cover;border-radius:9px}.matchmaker-result h3{margin:4px 0 5px;font:400 21px Georgia,serif}.matchmaker-result p{margin:0 0 8px;color:var(--muted);font-size:11px;line-height:1.6}.matchmaker-result small{color:#8b6c54;font-size:9px;font-weight:750;text-transform:uppercase;letter-spacing:.08em}.matchmaker-result b{display:block;margin-bottom:8px;color:#31513e;font-size:12px}.matchmaker-result button{border:0;background:none;padding:0;color:#9a6147;font-size:11px;font-weight:800;cursor:pointer}
+.matchmaker-result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.matchmaker-result-actions button{padding:12px 17px;border-radius:99px;font-size:12px;font-weight:750;cursor:pointer}.matchmaker-reset{border:1px solid #dce4dc;background:#fff;color:#31513e}
+@media(max-width:800px){.matchmaker-layout{grid-template-columns:1fr}.matchmaker-aside{position:static;order:-1}.matchmaker-aside ul{display:grid;grid-template-columns:repeat(2,1fr);gap:5px 20px}}
+@media(max-width:540px){.matchmaker-page{padding-top:24px;padding-bottom:55px}.matchmaker-hero{min-height:280px;padding:28px 22px;border-radius:15px}.matchmaker-hero p{font-size:13px}.matchmaker-options{grid-template-columns:1fr}.matchmaker-main,.matchmaker-aside{padding:19px}.matchmaker-result{grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px}.matchmaker-result img{height:112px}.matchmaker-result h3{font-size:17px}.matchmaker-result p{font-size:10px}}
