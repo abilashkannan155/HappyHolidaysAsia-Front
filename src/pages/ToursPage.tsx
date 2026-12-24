@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { MagnifyingGlass, SlidersHorizontal, X, ArrowLeft, ArrowRight } from "@phosphor-icons/react";
+import { MagnifyingGlass, SlidersHorizontal, X, ArrowLeft, ArrowRight, Scales, CheckCircle } from "@phosphor-icons/react";
 import { categories, type Tour, type TourCategory } from "../data";
 import TourCard from "../components/TourCard";
 import { getPublicTours, type TourPage } from "../services/contentService";
@@ -16,6 +16,8 @@ export default function ToursPage({ onTour, category, initialQuery = "", initial
   const [source, setSource] = useState<"api" | "demo">("demo");
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
+  const [compareIds, setCompareIds] = useState<string[]>([]);
+  const [showComparison, setShowComparison] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -60,6 +62,17 @@ export default function ToursPage({ onTour, category, initialQuery = "", initial
   const changeCategory = (value: string) => { setSelected(value); resetPage(); };
   const changeQuery = (value: string) => { setQuery(value); resetPage(); };
   const changeSort = (value: typeof sort) => { setSort(value); resetPage(); };
+  const toggleCompare = (tour: Tour) => setCompareIds(current => current.includes(tour.id) ? current.filter(id => id !== tour.id) : current.length < 3 ? [...current, tour.id] : current);
+  const comparedTours = compareIds.map(id => result.items.find(tour => tour.id === id)).filter((tour): tour is Tour => Boolean(tour));
+  const compareRows = [
+    { label: "Route", value: (tour: Tour) => tour.location },
+    { label: "Duration", value: (tour: Tour) => tour.duration },
+    { label: "Travel style", value: (tour: Tour) => tour.category },
+    { label: "Departure", value: (tour: Tour) => tour.departure ?? "Flexible · enquire" },
+    { label: "Starting price", value: (tour: Tour) => `₹${tour.price.toLocaleString("en-IN")} / person` },
+    { label: "Highlights", value: (tour: Tour) => tour.highlights.join(" · ") },
+    { label: "Included", value: (tour: Tour) => tour.includes.join(" · ") }
+  ];
 
   return (
     <main className="inner-page page-wrap">
@@ -80,7 +93,9 @@ export default function ToursPage({ onTour, category, initialQuery = "", initial
       {failed ? <div className="empty-state" role="alert"><h3>We could not load journeys</h3><p>Please try again. Your search filters will be kept.</p><button className="btn btn-dark" onClick={() => setRetry(current => current + 1)}>Try again</button></div>
       : loading ? <div className="catalog-loading" role="status" aria-label="Loading journeys"><span/><span/><span/></div>
       : visibleItems.length ? <>
-        <div className="tour-grid catalog-grid">{visibleItems.map(tour => <TourCard key={tour.id} tour={tour} onOpen={onTour} />)}</div>
+        <div className="tour-grid catalog-grid">{visibleItems.map(tour => <TourCard key={tour.id} tour={tour} onOpen={onTour} comparing={compareIds.includes(tour.id)} onCompare={toggleCompare} />)}</div>
+        {compareIds.length > 0 && <div className="tour-compare-dock"><div><Scales/><span><strong>{compareIds.length} of 3 journeys selected</strong><small>Compare routes, inclusions and indicative prices side by side.</small></span></div><button type="button" className="btn btn-dark" disabled={compareIds.length < 2 || comparedTours.length < 2} onClick={() => setShowComparison(true)}>Compare journeys</button><button type="button" className="tour-compare-clear" onClick={() => {setCompareIds([]);setShowComparison(false);}}>Clear</button></div>}
+        {showComparison && comparedTours.length >= 2 && <section className="tour-comparison-panel" aria-label="Tour comparison"><div className="tour-comparison-heading"><div><span className="eyebrow">MAKE AN INFORMED CHOICE</span><h2>Compare your journeys.</h2></div><button type="button" onClick={() => setShowComparison(false)} aria-label="Close comparison"><X/></button></div><div className="tour-comparison-scroll"><table><thead><tr><th scope="col">Compare</th>{comparedTours.map(tour=><th scope="col" key={tour.id}><strong>{tour.title}</strong><small>{tour.country}</small><button type="button" onClick={()=>onTour(tour)}>View journey</button></th>)}</tr></thead><tbody>{compareRows.map(row=><tr key={row.label}><th scope="row">{row.label}</th>{comparedTours.map(tour=><td key={tour.id}>{row.value(tour)}</td>)}</tr>)}</tbody></table></div><p className="tour-comparison-note"><CheckCircle/> Comparison uses current demo catalogue information. Supplier-confirmed accommodation, exact dates, final inclusions, taxes and availability will be provided in a written quotation.</p></section>}
         {result.totalPages > 1 && <nav className="catalog-pagination" aria-label="Journey result pages">
           <button type="button" disabled={page <= 1 || loading} onClick={() => { setPage(current => Math.max(1, current - 1)); window.scrollTo({top:0,behavior:"smooth"}); }}><ArrowLeft/> Previous</button>
           <span>Page <strong>{result.page}</strong> of <strong>{result.totalPages}</strong></span>
