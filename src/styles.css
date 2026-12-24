@@ -2485,3 +2485,7 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
 .destination-detail-page .tour-route-stops .route-end { color: #34483d; }
 .destination-detail-page .tour-card-section-label { color: #5b6258; }
 .destination-detail-page .tour-card-departure small { color: #5d665e; }
+
+.trip-planner-preview-foot > span { color: #536158; }
+.trip-planner-disclaimer { color: #536158; }
+.trip-planner-bottom > div > p { color: #4f5d54; }
