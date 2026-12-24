@@ -34,7 +34,7 @@ export default function DetailPage({tour,onBack,onEnquire}:{tour:Tour;onBack:()=
     {gallery.length>1&&<section className="detail-gallery" aria-label="Journey photo gallery"><div className="detail-gallery-heading"><span><Images/> Journey gallery</span><small>{gallery.length} photos</small></div><div className="detail-gallery-grid">{gallery.slice(0,8).map((photo,index)=><img key={photo.url+index} src={photo.url} alt={photo.altText} loading="lazy"/>)}</div></section>}
     <div className="detail-source-note" aria-live="polite">{loading?"Refreshing journey details…":source==="demo"?"Preview journey · Details and prices require confirmation":"Published journey details"}</div>
     <div className="detail-layout"><div className="detail-content">
-      <div className="detail-rating"><Star weight="fill"/> {current.rating.toFixed(1)} <span>({current.reviewCount} traveller reviews)</span></div>
+      <div className="detail-rating"><Star weight="fill"/> {current.rating.toFixed(1)} <span>Preview rating · sample catalogue data, not verified reviews</span></div>
       <p className="detail-lead">{current.summary}</p>
       {current.highlights.length>0&&<><h2>Journey highlights</h2><div className="detail-highlights">{current.highlights.map(item=><span key={item}><Check/>{item}</span>)}</div></>}
       {current.itinerary.length>0&&<><h2>The journey, day by day</h2><div className="itinerary">{current.itinerary.map(item=><div key={item.day}><span>{item.day}</span><section><strong>{item.title}</strong><p>{item.detail}</p></section></div>)}</div></>}
