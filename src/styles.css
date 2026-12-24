@@ -1892,3 +1892,15 @@ body { color:var(--ink); background:var(--canvas); }
 .matchmaker-result-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.matchmaker-result-actions button{padding:12px 17px;border-radius:99px;font-size:12px;font-weight:750;cursor:pointer}.matchmaker-reset{border:1px solid #dce4dc;background:#fff;color:#31513e}
 @media(max-width:800px){.matchmaker-layout{grid-template-columns:1fr}.matchmaker-aside{position:static;order:-1}.matchmaker-aside ul{display:grid;grid-template-columns:repeat(2,1fr);gap:5px 20px}}
 @media(max-width:540px){.matchmaker-page{padding-top:24px;padding-bottom:55px}.matchmaker-hero{min-height:280px;padding:28px 22px;border-radius:15px}.matchmaker-hero p{font-size:13px}.matchmaker-options{grid-template-columns:1fr}.matchmaker-main,.matchmaker-aside{padding:19px}.matchmaker-result{grid-template-columns:92px minmax(0,1fr);gap:10px;padding:9px}.matchmaker-result img{height:112px}.matchmaker-result h3{font-size:17px}.matchmaker-result p{font-size:10px}}
+
+
+/* Disha shared trip brief editor */
+.disha-brief-editor{margin:18px 0;padding:16px;border:1px solid var(--line,#e6e1d9);border-radius:16px;background:rgba(255,255,255,.72)}
+.disha-brief-editor>strong{display:block;margin-bottom:12px;font-size:13px;letter-spacing:.02em}
+.disha-brief-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.disha-brief-fields label{display:grid;gap:5px;min-width:0;font-size:11px;color:#6b6862}
+.disha-brief-fields input,.disha-brief-fields select{width:100%;min-width:0;min-height:40px;padding:9px 10px;border:1px solid #ded9d0;border-radius:9px;background:#fff;color:#24231f;font:inherit;font-size:12px}
+.disha-brief-editor>small{display:block;margin-top:10px;color:#77736b;font-size:10px;line-height:1.5}
+.disha-review-actions{flex-wrap:wrap}
+.disha-review-actions button{border:0;border-radius:999px;padding:11px 15px;background:#222;color:#fff;font:inherit;font-size:12px;cursor:pointer}
+@media(max-width:520px){.disha-brief-fields{grid-template-columns:1fr}.disha-brief-editor{padding:12px}}
