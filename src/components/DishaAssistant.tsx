@@ -104,7 +104,7 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire, initialC
     setMessages(prev=>[...prev,{role:"traveller",text:summary},{role:"disha",text:filteredTours.length?"I found "+filteredTours.length+" sample journey match(es). These are catalogue examples, not live availability. Open a journey or send an enquiry and our team can confirm the details.":"I don’t see an exact match in the current demo catalogue. I can still help you request a tailor-made itinerary."}]);
     setMatches(filteredTours);
   };
-  const currentTripBrief: TripBrief = {destination,travellerType:travellerGroup,travelStyle,adults:Number(travellers)||1,children:Number(children)||0,duration:tripLength,interests:interest,budget,travelPeriod:travelMonth||"Flexible",route:routeStops.map(stop=>({destination:stop.name,days:stop.days})),itinerary:draftDays.map((day,index)=>({day:index+1,destination:routeStops.find(item=>item.id===day.stopId)?.name||"Unassigned",title:day.title,detail:day.detail}))};
+  const currentTripBrief: TripBrief = {destination,travellerType:travellerGroup,travelStyle,adults:Number(travellers)||1,children:Number(children)||0,duration:tripLength,interests:interest,budget,travelPeriod:travelMonth||"Flexible",route:routeStops.map(stop=>({destination:stop.name,days:stop.days})),itinerary:draftDays.map((day,index)=>({day:index+1,destination:routeStops.find(item=>item.id===day.stopId)?.name||"Unassigned",title:day.title,detail:day.detail})),comparedJourneys:initialContext?.comparison?initialContext.comparison.split("; "):[]};
   const waText=encodeURIComponent("Hello Happy Holidays Asia, please help me plan this trip.\\n\\n"+formatTripBrief(currentTripBrief));
 
   const waUrl=whatsappNumber?"https://wa.me/"+whatsappNumber+"?text="+waText:null;
