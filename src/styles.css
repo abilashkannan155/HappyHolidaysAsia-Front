@@ -2387,3 +2387,5 @@ a, button { touch-action: manipulation; }
 .destination-experience-grid button:focus-visible { outline:2px solid var(--green); outline-offset:4px; border-radius:3px; }
 @media(max-width:800px) { .destination-experience-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:480px) { .destination-experience-grid { grid-template-columns:1fr; } .destination-experience-grid article { min-height:190px; padding:20px; } }
+
+.page-loading{min-height:52vh;display:grid;place-items:center;padding:32px;color:#617267;font-size:13px;letter-spacing:.04em}
