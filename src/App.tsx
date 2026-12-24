@@ -5,6 +5,7 @@ import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import ToursPage from "./pages/ToursPage";
 import DetailPage from "./pages/DetailPage";
+import TravelHistoryPage from "./pages/TravelHistoryPage";
 import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
 import type { Tour } from "./data";
 import { submitPublicBookingEnquiry } from "./services/contentService";
@@ -61,6 +62,7 @@ export default function App() {
     if (view === "bike-request") return <SpecialistRequestPage kind="bike" />;
     if (view === "offers") return <OffersPage onTour={openTour} />;
     if (view === "journal") return <JournalPage />;
+    if (view === "travel-history") return <TravelHistoryPage onNavigate={navigate} />;
     if (view === "gallery") return <GalleryPage />;
     if (view === "customer-login") return <AccountExperiencePage kind="traveller" />;
     if (view === "partner-login") return <AccountExperiencePage kind="partner" />;
