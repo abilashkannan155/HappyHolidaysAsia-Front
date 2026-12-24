@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle } from "@phosphor-icons/react";
 import { destinations, tours, type Tour } from "../data";
 import TourCard from "../components/TourCard";
