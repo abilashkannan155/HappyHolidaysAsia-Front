@@ -10,6 +10,7 @@ import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
 import DishaAssistant from "./components/DishaAssistant";
 import HolidayMatchmaker from "./components/HolidayMatchmaker";
 import type { Tour } from "./data";
+import type { TripBrief } from "./types/tripBrief";
 import { submitPublicBookingEnquiry } from "./services/contentService";
 import AdminPage from "./pages/AdminPage";
 import { CategoryLandingPage, SpecialistRequestPage, OffersPage, JournalPage, GalleryPage, AccountExperiencePage } from "./pages/ExperiencePages";
@@ -23,7 +24,7 @@ export default function App() {
   const [homeSearch, setHomeSearch] = useState<{ destination: string; traveller: string; when: string }>({ destination: "", traveller: "Couples & friends", when: "Any time" });
   const [view, setView] = useState(() => window.location.pathname.replace(/\/$/, "") === "/admin" ? "admin" : "home");
   const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
-  const [enquiry, setEnquiry] = useState<{ open: boolean; tour?: Tour | null; brief?: string }>({ open: false });
+  const [enquiry, setEnquiry] = useState<{ open: boolean; tour?: Tour | null; brief?: TripBrief }>({ open: false });
   const [partnerDialog, setPartnerDialog] = useState(false);
   const [partnerSubmitted, setPartnerSubmitted] = useState(false);
   const [partnerForm, setPartnerForm] = useState({ name: "", email: "", phone: "", channel: "Friends and community" });
