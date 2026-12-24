@@ -24,7 +24,7 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
         <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
           <button onClick={() => navigate("tours")}>Ways to Travel</button>
           <button onClick={() => navigate("destinations")}>{t.destinations}</button>
-          <div ref={experienceRef} className={experienceOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"} onMouseEnter={() => setExperienceOpen(true)} onMouseLeave={() => setExperienceOpen(false)}>
+          <div ref={experienceRef} className={experienceOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"} onMouseLeave={() => setExperienceOpen(false)}>
             <button aria-haspopup="true" aria-expanded={experienceOpen} onClick={() => setExperienceOpen(value => !value)}>{t.experiences} <CaretDown size={14} /></button>
             <div className="dropdown-panel mega-menu">
               <section className="mega-menu-intro">
