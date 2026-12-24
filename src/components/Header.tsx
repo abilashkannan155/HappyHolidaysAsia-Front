@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Globe, List, X, CaretDown, UserCircle } from "@phosphor-icons/react";
 import { translations } from "../data";
 
@@ -7,18 +7,20 @@ type Props = { locale: string; setLocale: (value: string) => void; onNavigate: (
 export default function Header({ locale, setLocale, onNavigate }: Props) {
   const [open, setOpen] = useState(false);
   const [experienceOpen, setExperienceOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => { const onScroll = () => setScrolled(window.scrollY > 80); onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
   const t = translations[locale] ?? translations.en;
   const navigate = (view: string) => { onNavigate(view); setOpen(false); setExperienceOpen(false); };
 
   return (
-    <header className="site-header">
+    <header className={"site-header" + (scrolled ? " is-scrolled" : "") + (window.location.pathname === "/" ? " home-header" : "")}>
       <div className="header-inner">
         <button className="brand" onClick={() => navigate("home")} aria-label="Happy Holidays Asia home">
           <span className="brand-mark"><span>H</span><i /></span>
           <span className="brand-copy"><strong>happy holidays</strong><small>ASIA · TRAVEL WITH FEELING</small></span>
         </button>
         <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
-          <button onClick={() => navigate("tours")}>{t.explore}</button>
+          <button onClick={() => navigate("tours")}>Ways to Travel</button>
           <button onClick={() => navigate("destinations")}>{t.destinations}</button>
           <div className={experienceOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"} onMouseEnter={() => setExperienceOpen(true)} onMouseLeave={() => setExperienceOpen(false)}>
             <button aria-haspopup="true" onClick={() => navigate("categories")}>{t.experiences} <CaretDown size={14} /></button>
@@ -49,7 +51,7 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
           <button onClick={() => navigate("journal")}>Journal</button>
           <button onClick={() => navigate("offers")}>Offers</button>
           <button onClick={() => navigate("gallery")}>Gallery</button>
-          <button onClick={() => navigate("about")}>{t.stories}</button>
+          <button onClick={() => navigate("about")}>About Us</button>
           <button onClick={() => navigate("contact")}>{t.contact}</button>
           <div className="mobile-locale">
             <label htmlFor="mobile-locale">Language</label>
@@ -63,7 +65,7 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
             <option value="en">EN</option><option value="ml">ML</option><option value="ar">AR</option><option value="hi">HI</option>
           </select><CaretDown size={13} /></label>
           <button className="account-btn" onClick={() => navigate("portal")} aria-label="Customer and partner portal"><UserCircle size={20} /></button>
-          <button className="btn btn-dark header-cta" onClick={() => navigate("custom")}>{t.plan}</button>
+          <button className="btn btn-dark header-cta" onClick={() => navigate("custom")}>Talk to a specialist</button>
           <button className="menu-toggle" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-label={open ? "Close menu" : "Open menu"}>{open ? <X size={24} /> : <List size={24} />}</button>
         </div>
       </div>
