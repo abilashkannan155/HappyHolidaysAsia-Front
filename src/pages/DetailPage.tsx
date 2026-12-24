@@ -9,6 +9,7 @@ export default function DetailPage({tour,onBack,onEnquire}:{tour:Tour;onBack:()=
   const [source,setSource]=useState<"api"|"demo">("demo");
   const [loading,setLoading]=useState(true);
   const [notFound,setNotFound]=useState(false);
+  const gallery=current.gallery?.length ? current.gallery : [{url:current.image,altText:current.imageAlt}];
   useEffect(()=>{
     const controller=new AbortController();
     setCurrent(tour);
@@ -29,6 +30,7 @@ export default function DetailPage({tour,onBack,onEnquire}:{tour:Tour;onBack:()=
   return <main className="detail-page page-wrap">
     <button className="back-link" onClick={onBack}><ArrowLeft/> All journeys</button>
     <div className="detail-hero"><img src={current.image} alt={current.imageAlt}/><div className="detail-hero-overlay"/><div className="detail-title"><span>{current.category} · {current.country}</span><h1>{current.title}</h1><p><MapPin/> {current.location} <i/> <Clock/> {current.duration}</p></div></div>
+    {gallery.length>1&&<section className="detail-gallery" aria-label="Journey photo gallery"><div className="detail-gallery-heading"><span><Images/> Journey gallery</span><small>{gallery.length} photos</small></div><div className="detail-gallery-grid">{gallery.slice(0,8).map((photo,index)=><img key={photo.url+index} src={photo.url} alt={photo.altText} loading="lazy"/>)}</div></section>}
     <div className="detail-source-note" aria-live="polite">{loading?"Refreshing journey details…":source==="demo"?"Preview journey · Details and prices require confirmation":"Published journey details"}</div>
     <div className="detail-layout"><div className="detail-content">
       <div className="detail-rating"><Star weight="fill"/> {current.rating.toFixed(1)} <span>({current.reviewCount} traveller reviews)</span></div>
