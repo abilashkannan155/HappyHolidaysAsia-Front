@@ -42,12 +42,14 @@ The endpoint is read-only and must return only published, public content. The fr
 
 ## Field rules
 
-- `media.id` is a stable CMS media key; `url` must be an absolute HTTPS URL in production.
+- `media.id` is a stable CMS media key; `url` must be an absolute HTTPS URL in production. Optional `videoUrl` and `posterUrl` values must also be absolute HTTPS URLs.
 - `altText` is required and should describe the actual image, not repeat a filename.
 - `role` is one of `hero`, `category`, `destination`, or `tour`.
 - Category `mediaId` references a media `id`.
 - Destination `image` is a published CDN URL; `count` is a CMS-maintained display count, not live inventory.
 - Featured and promotional IDs currently reference the frontend's existing demo tour catalogue. Unknown IDs are ignored.
+- Tour media records use stable IDs in the form `tour-{tourId}` (for example, `tour-tour-001`) and `role: "tour"`. The homepage resolves featured and promotional tour imagery through these media records.
+- The homepage hero, travel pathway imagery, category tiles, destination cards, featured tours, offer feature and referral banner all resolve imagery through the media/content service. The demo adapter supplies sample media records; production should supply approved CMS/CDN records.
 - Do not expose drafts, private customer information, supplier credentials, or unpublished pricing through this public endpoint.
 
 ## Runtime behavior and current scope

@@ -22,14 +22,21 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
     return () => controller.abort();
   }, []);
   const mediaFor = (id: string) => homeContent.media.find(media => media.id === id) ?? demoMedia.find(media => media.id === id);
+  const mediaForTour = (tour: Tour) => mediaFor("tour-" + tour.id);
+  const heroMedia = mediaFor("hero-01");
 
-  const featured = homeContent.featuredTourIds.map(findHomeTour).filter((tour): tour is Tour => Boolean(tour));
-  const promotion = findHomeTour(homeContent.promotionalTourId) ?? tours.find(tour => tour.oldPrice || tour.offerEndsAt) ?? tours[0];
+  const featured = homeContent.featuredTourIds.map(findHomeTour).filter((tour): tour is Tour => Boolean(tour)).map(tour => {
+    const media = mediaForTour(tour);
+    return media ? { ...tour, image: media.url, imageAlt: media.altText } : tour;
+  });
+  const promotionBase = findHomeTour(homeContent.promotionalTourId) ?? tours.find(tour => tour.oldPrice || tour.offerEndsAt) ?? tours[0];
+  const promotionMedia = mediaForTour(promotionBase) ?? heroMedia;
+  const promotion = promotionMedia ? { ...promotionBase, image: promotionMedia.url, imageAlt: promotionMedia.altText } : promotionBase;
 
   return (
     <main>
       <section className="global-hero">
-        <div className="global-hero-background" aria-hidden="true"/>
+        <div className="global-hero-background" aria-hidden="true" style={heroMedia ? { backgroundImage: "url(" + heroMedia.url + ")" } : undefined}/>
         <div className="global-hero-shade" aria-hidden="true"/>
         <div className="global-hero-content page-wrap">
           <div className="global-hero-kicker"><span/> CURATED JOURNEYS WORLDWIDE</div>
@@ -60,16 +67,17 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
       </section>
       <section className="journey-pathways page-wrap">
         <div className="pathways-intro"><span className="eyebrow">A GOOD PLACE TO BEGIN</span><h2>Travel your way.<br/><em>We’ll shape the details.</em></h2><p>Every traveller has a different reason to go. Start with the kind of journey that feels right.</p><button className="pathways-link" onClick={()=>onNavigate("categories")}>Discover all ways to travel <ArrowUpRight size={17}/></button></div>
-        <button className="pathway-card" onClick={()=>onNavigate("tours")}><img src={demoMedia[0].url} alt="A small group discovering a mountain destination" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">01 / GO TOGETHER</span><span className="pathway-copy"><strong>Group journeys</strong><small>Shared discoveries. Carefully considered routes.</small><b>Explore departures <ArrowUpRight size={16}/></b></span></button>
-        <button className="pathway-card" onClick={()=>onNavigate("custom")}><img src={demoMedia[8].url} alt="A quiet mountain lake for a tailor-made escape" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">02 / MAKE IT YOURS</span><span className="pathway-copy"><strong>Tailor-made travel</strong><small>Your pace, your interests, your story.</small><b>Design your journey <ArrowUpRight size={16}/></b></span></button>
-        <button className="pathway-card" onClick={()=>onNavigate("categories")}><img src={demoMedia[3]?.url ?? demoMedia[1].url} alt="A memorable cultural travel experience" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">03 / FOLLOW YOUR CURIOSITY</span><span className="pathway-copy"><strong>Meaningful experiences</strong><small>Culture, nature, food and stories.</small><b>Find your experience <ArrowUpRight size={16}/></b></span></button>
+        <button className="pathway-card" onClick={()=>onNavigate("tours")}><img src={mediaFor("cat-strangers")?.url ?? heroMedia?.url ?? ""} alt="A small group discovering a mountain destination" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">01 / GO TOGETHER</span><span className="pathway-copy"><strong>Group journeys</strong><small>Shared discoveries. Carefully considered routes.</small><b>Explore departures <ArrowUpRight size={16}/></b></span></button>
+        <button className="pathway-card" onClick={()=>onNavigate("custom")}><img src={mediaFor("cat-custom")?.url ?? heroMedia?.url ?? ""} alt="A quiet mountain lake for a tailor-made escape" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">02 / MAKE IT YOURS</span><span className="pathway-copy"><strong>Tailor-made travel</strong><small>Your pace, your interests, your story.</small><b>Design your journey <ArrowUpRight size={16}/></b></span></button>
+        <button className="pathway-card" onClick={()=>onNavigate("categories")}><img src={mediaFor("home-culture")?.url ?? mediaFor("cat-holiday")?.url ?? heroMedia?.url ?? ""} alt="A memorable cultural travel experience" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">03 / FOLLOW YOUR CURIOSITY</span><span className="pathway-copy"><strong>Meaningful experiences</strong><small>Culture, nature, food and stories.</small><b>Find your experience <ArrowUpRight size={16}/></b></span></button>
       </section>
       <section className="lux-proof"><div className="page-wrap lux-proof-inner"><span>THE HAPPY HOLIDAYS ASIA DIFFERENCE</span><p>Considered journeys. Personal guidance. <b>Memories that stay.</b></p><button onClick={() => onNavigate("about")}>Our approach <ArrowUpRight/></button></div></section>
       <section className="section page-wrap category-section">
         <div className="section-heading"><div><span className="eyebrow">MADE FOR THE WAY YOU TRAVEL</span><h2>{t.categories}</h2><p>From a few days away to a journey you have imagined for years.</p></div><button className="text-link" onClick={() => onNavigate("categories")}>{t.viewAll}<ArrowUpRight /></button></div>
         <div className="category-grid">
           {homeContent.categories.map((category, index) => {
-            const asset = mediaFor(category.mediaId) ?? demoMedia[1];
+            const asset = mediaFor(category.mediaId) ?? mediaFor("cat-holiday") ?? demoMedia[1];
+            if (!asset) return null;
             return <button className={"category-tile tile-" + index} key={category.name} onClick={() => onNavigate("category:" + category.name)}>
               <img src={asset.url} alt={asset.altText} loading="lazy" /><span className="category-shade" />
               <span className="category-copy"><strong>{category.name}</strong><small>{category.description}</small></span><span className="category-arrow"><ArrowUpRight /></span>
@@ -106,7 +114,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
       </section>
 
       <section className="partner-banner page-wrap">
-        <div className="partner-art"><img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=85" alt="Travel journal and world map" loading="lazy" /><div className="partner-stamp"><HandHeart size={28} /><strong>Share<br />the joy</strong></div></div>
+        <div className="partner-art"><img src={mediaFor("home-partner")?.url ?? heroMedia?.url ?? ""} alt={mediaFor("home-partner")?.altText ?? "Travel inspiration"} loading="lazy" /><div className="partner-stamp"><HandHeart size={28} /><strong>Share<br />the joy</strong></div></div>
         <div className="partner-copy"><span className="eyebrow">GOOD TRIPS TRAVEL BY WORD OF MOUTH</span><h2>{t.partner}</h2><p>Know someone planning a holiday? Recommend a Happy Holidays Asia journey. When an eligible booking is completed, you can receive a referral reward.</p><div className="partner-points"><span><CheckCircle /> No joining fee</span><span><CheckCircle /> Simple sharing links</span><span><CheckCircle /> Clear reward rules</span></div><button className="btn btn-dark" onClick={() => onNavigate("partner")}>Explore the partner program <ArrowUpRight /></button></div>
       </section>
 

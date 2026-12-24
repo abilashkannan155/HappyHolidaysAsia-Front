@@ -1204,7 +1204,7 @@ body { color:var(--ink); background:var(--canvas); }
 .site-header.home-header.is-scrolled{position:fixed;background:#0756a4;border-bottom-color:#ffffff22;box-shadow:0 8px 28px #061b3240}
 .site-header.home-header.is-scrolled .header-cta{background:#fff;color:#0756a4;border-color:#fff}
 .global-hero{min-height:850px;position:relative;overflow:hidden;background:#061421;color:#fff;padding:145px 0 28px}
-.global-hero-background{position:absolute;inset:0;background-image:url('/images/global-travel-hero.webp'),url('https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=2200&q=85');background-size:cover;background-position:center;background-repeat:no-repeat;transform:scale(1.01)}
+.global-hero-background{position:absolute;inset:0;background-color:#173d32;background-size:cover;background-position:center;background-repeat:no-repeat;transform:scale(1.01)}
 .global-hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,15,26,.92) 0%,rgba(3,15,26,.75) 38%,rgba(3,15,26,.12) 75%),linear-gradient(0deg,rgba(3,13,23,.94) 0%,transparent 48%,rgba(3,13,23,.24) 100%)}
 .global-hero-content{position:relative;z-index:1;display:flex;flex-direction:column;min-height:675px}
 .global-hero-kicker{display:flex;align-items:center;gap:12px;color:#f4c978;font-size:10px;font-weight:800;letter-spacing:.22em}.global-hero-kicker span{width:30px;height:1px;background:#e7bd73}
