@@ -34,9 +34,9 @@ function isMediaAsset(value: unknown): value is MediaAsset {
 }
 
 function mergeMedia(remote: unknown): MediaAsset[] {
-  if (!Array.isArray(remote)) return demoMedia;
+  if (!Array.isArray(remote)) return getDemoHomeContent().media;
   const valid = remote.filter(isMediaAsset);
-  if (!valid.length) return demoMedia;
+  if (!valid.length) return getDemoHomeContent().media;
   const byId = new Map(getDemoHomeContent().media.map(asset => [asset.id, asset]));
   valid.forEach(asset => byId.set(asset.id, asset));
   return [...byId.values()];
