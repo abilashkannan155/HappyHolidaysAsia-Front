@@ -77,3 +77,29 @@ test("destination guide uses validated CMS editorial content when the API respon
   await expect(page.getByRole("img", { name: "CMS-managed Kerala gallery" })).toBeVisible();
   await expect(page.getByText("CMS-managed local travel tip.")).toBeVisible();
 });
+
+
+test("invalid destination guide payload falls back to reviewed demo content", async ({ page }) => {
+  await page.route("**/api/public/destinations/Kerala/guide", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      data: {
+        name: "Kerala",
+        lead: "Untrusted remote content.",
+        culture: "Culture",
+        food: "Food",
+        heritage: "Heritage",
+        stay: "Stay",
+        gallery: [{ url: "http://insecure.example/image.jpg", alt: "Insecure image" }],
+        history: "History",
+        tips: ["Tip"],
+        seasons: [{ label: "Season", period: "Period", detail: "Detail" }],
+        essentials: [{ label: "Essential", value: "Value" }]
+      }
+    })
+  }));
+  await page.goto("/destination/Kerala");
+  await expect(page.getByTestId("destination-guide-source")).toHaveText("DEMO EDITORIAL");
+  await expect(page.getByText(/A journey through green hill country/)).toBeVisible();
+});
