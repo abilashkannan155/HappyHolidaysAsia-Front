@@ -44,6 +44,7 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
               </section>
             </div>
           </div>
+          <button onClick={() => navigate("travel-history")}>The Story of Travel</button>
           <button onClick={() => navigate("journal")}>Journal</button>
           <button onClick={() => navigate("offers")}>Offers</button>
           <button onClick={() => navigate("gallery")}>Gallery</button>
