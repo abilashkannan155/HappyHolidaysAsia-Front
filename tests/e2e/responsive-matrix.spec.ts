@@ -27,10 +27,18 @@ for (const route of routes) {
       const dimensions = await page.evaluate(() => ({
         viewport: document.documentElement.clientWidth,
         content: document.documentElement.scrollWidth,
+        offenders: Array.from(document.body.querySelectorAll("*"))
+          .map(element => {
+            const rect = element.getBoundingClientRect();
+            return { tag: element.tagName, className: typeof element.className === "string" ? element.className : "", left: Math.round(rect.left), right: Math.round(rect.right), width: Math.round(rect.width) };
+          })
+          .filter(element => element.width > 0 && (element.left < -2 || element.right > document.documentElement.clientWidth + 2))
+          .sort((a, b) => b.right - a.right)
+          .slice(0, 5),
       }));
       expect(
         dimensions.content,
-        route.path + " overflows at " + width + "px (" + dimensions.content + "px content / " + dimensions.viewport + "px viewport)",
+        route.path + " overflows at " + width + "px (" + dimensions.content + "px content / " + dimensions.viewport + "px viewport): " + JSON.stringify(dimensions.offenders),
       ).toBeLessThanOrEqual(dimensions.viewport);
     }
   });
