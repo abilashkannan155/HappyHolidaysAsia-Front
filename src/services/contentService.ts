@@ -105,3 +105,141 @@ export async function getHomeContent(signal?: AbortSignal): Promise<{ content: H
 export function findHomeTour(id: string | undefined): Tour | undefined {
   return id ? tours.find(tour => tour.id === id) : undefined;
 }
+
+export type PublicDestination = {
+  name: string;
+  country: string;
+  count: number;
+  image: string;
+  note: string;
+};
+
+export type TourQuery = {
+  page: number;
+  pageSize: number;
+  search?: string;
+  category?: string;
+  sort?: "recommended" | "price-low" | "price-high" | "rating";
+  destination?: string;
+};
+
+export type TourPage = {
+  items: Tour[];
+  page: number;
+  pageSize: number;
+  totalItems: number;
+  totalPages: number;
+};
+
+export type PublicResult<T> = {
+  items: T[];
+  source: "api" | "demo";
+  page?: TourPage;
+};
+
+function isTour(value: unknown): value is Tour {
+  return isRecord(value)
+    && typeof value.id === "string"
+    && typeof value.slug === "string"
+    && typeof value.title === "string"
+    && typeof value.location === "string"
+    && typeof value.country === "string"
+    && typeof value.category === "string"
+    && typeof value.duration === "string"
+    && typeof value.price === "number"
+    && typeof value.image === "string"
+    && typeof value.imageAlt === "string"
+    && typeof value.summary === "string"
+    && Array.isArray(value.highlights)
+    && Array.isArray(value.itinerary)
+    && Array.isArray(value.includes);
+}
+
+function isPublicDestination(value: unknown): value is PublicDestination {
+  return isRecord(value)
+    && typeof value.name === "string"
+    && typeof value.country === "string"
+    && typeof value.count === "number"
+    && typeof value.image === "string"
+    && typeof value.note === "string";
+}
+
+function endpoint(path: string) {
+  return `${apiBase}${path}`;
+}
+
+function readTourPage(payload: unknown, query: TourQuery): TourPage | null {
+  if (!isRecord(payload)) return null;
+  const data = isRecord(payload.data) ? payload.data : payload;
+  if (!isRecord(data) || !Array.isArray(data.items)) return null;
+  const items = data.items.filter(isTour);
+  const page = typeof data.page === "number" ? data.page : query.page;
+  const pageSize = typeof data.pageSize === "number" ? data.pageSize : query.pageSize;
+  const totalItems = typeof data.totalItems === "number" ? data.totalItems : items.length;
+  const totalPages = typeof data.totalPages === "number" ? data.totalPages : Math.ceil(totalItems / Math.max(1, pageSize));
+  return { items, page, pageSize, totalItems, totalPages };
+}
+
+function filterDemoTours(query: TourQuery): TourPage {
+  let items = [...tours];
+  if (query.search) {
+    const term = query.search.toLocaleLowerCase();
+    items = items.filter(tour => [tour.title, tour.location, tour.country, tour.summary].join(" ").toLocaleLowerCase().includes(term));
+  }
+  if (query.category && query.category !== "All journeys") items = items.filter(tour => tour.category === query.category);
+  if (query.destination) {
+    const destination = query.destination.toLocaleLowerCase();
+    items = items.filter(tour => tour.location.toLocaleLowerCase().includes(destination) || tour.country.toLocaleLowerCase() === destination);
+  }
+  if (query.sort === "price-low") items.sort((a,b)=>a.price-b.price);
+  else if (query.sort === "price-high") items.sort((a,b)=>b.price-a.price);
+  else if (query.sort === "rating") items.sort((a,b)=>b.rating-a.rating);
+  const totalItems = items.length;
+  const pageSize = Math.min(48, Math.max(1, query.pageSize));
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const page = Math.min(Math.max(1, query.page), totalPages);
+  return { items: items.slice((page-1)*pageSize, page*pageSize), page, pageSize, totalItems, totalPages };
+}
+
+export async function getPublicTours(query: TourQuery, signal?: AbortSignal): Promise<PublicResult<Tour>> {
+  const params = new URLSearchParams({
+    page: String(query.page),
+    pageSize: String(query.pageSize),
+    sort: query.sort ?? "recommended",
+  });
+  if (query.search) params.set("search", query.search);
+  if (query.category && query.category !== "All journeys") params.set("category", query.category);
+  if (query.destination) params.set("destination", query.destination);
+  try {
+    const response = await fetch(`${endpoint("/api/public/tours")}?${params.toString()}`, {
+      headers: { Accept: "application/json" }, signal,
+    });
+    if (!response.ok) return { items: filterDemoTours(query).items, page: filterDemoTours(query), source: "demo" };
+    const payload: unknown = await response.json();
+    const result = readTourPage(payload, query);
+    if (!result) return { items: filterDemoTours(query).items, page: filterDemoTours(query), source: "demo" };
+    return { items: result.items, page: result, source: "api" };
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") throw error;
+    const page = filterDemoTours(query);
+    return { items: page.items, page, source: "demo" };
+  }
+}
+
+export async function getPublicDestinations(signal?: AbortSignal): Promise<PublicResult<PublicDestination>> {
+  try {
+    const response = await fetch(endpoint("/api/public/destinations"), {
+      headers: { Accept: "application/json" }, signal,
+    });
+    if (!response.ok) return { items: demoDestinations, source: "demo" };
+    const payload: unknown = await response.json();
+    const data = isRecord(payload) && isRecord(payload.data) ? payload.data : payload;
+    const list = Array.isArray(data) ? data : isRecord(data) ? data.items : null;
+    if (!Array.isArray(list)) return { items: demoDestinations, source: "demo" };
+    const items = list.filter(isPublicDestination);
+    return { items: items.length ? items : demoDestinations, source: "api" };
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") throw error;
+    return { items: demoDestinations, source: "demo" };
+  }
+}
