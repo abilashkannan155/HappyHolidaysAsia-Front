@@ -23,7 +23,7 @@ audit:[{id:"AUD-001",name:"Content workspace created",status:"Recorded",detail:"
 };
 const groups:[string,{id:Tab;label:string}[]][]=[
 ["WORKSPACE",[{id:"overview",label:"Overview"}]],
-["CONTENT",[{id:"packages",label:"Packages & itineraries"},{id:"destinations",label:"Destinations"},{id:"categories",label:"Categories"},{id:"media",label:"Media library"},{id:"homepage",label:"Homepage builder"},{id:"navigation",label:"Menus & sidebar"}]],
+["CONTENT",[{id:"packages",label:"Packages & itineraries"},{id:"destinations",label:"Destinations"},{id:"categories",label:"Categories"},{id:"stories",label:"Traveller stories"},{id:"media",label:"Media library"},{id:"homepage",label:"Homepage builder"},{id:"navigation",label:"Menus & sidebar"}]],
 ["SALES",[{id:"offers",label:"Offers & campaigns"},{id:"enquiries",label:"CRM & enquiries"},{id:"bookings",label:"Bookings"},{id:"quotations",label:"Quotations"},{id:"partners",label:"Referral partners"}]],
 ["OPERATIONS",[{id:"departures",label:"Departures & manifests"},{id:"suppliers",label:"Suppliers & hotels"}]],
 ["FINANCE & INSIGHTS",[{id:"finance",label:"Finance & payouts"},{id:"reports",label:"Reports & exports"}]],
