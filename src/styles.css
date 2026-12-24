@@ -1944,3 +1944,116 @@ body { color:var(--ink); background:var(--canvas); }
 .matchmaker-compare-heading{flex-wrap:wrap}
 .matchmaker-discuss{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:10px 14px;border:0;border-radius:999px;background:#292722;color:#fff;font:inherit;font-size:11px;cursor:pointer}
 .matchmaker-discuss:hover{background:#51483c}
+
+
+/* =========================================================
+   HAPPY HOLIDAYS ASIA — PHASE 1 VISUAL SYSTEM
+   Shared tokens and cross-page finishing layer.
+   Keeps existing page layouts and feature-specific styling.
+   ========================================================= */
+:root {
+  --ink: #202b26;
+  --muted: #68756f;
+  --line: #e5e9e4;
+  --surface: #ffffff;
+  --canvas: #f7f8f5;
+  --green: #174c3c;
+  --green-deep: #10382d;
+  --green-soft: #e9f0eb;
+  --coral: #c9785f;
+  --coral-dark: #ad5d47;
+  --radius: 18px;
+  --radius-sm: 11px;
+  --shadow-soft: 0 12px 34px rgba(26, 48, 37, .07);
+  --shadow-card: 0 18px 48px rgba(26, 48, 37, .10);
+  --content-width: 1240px;
+}
+html { scroll-padding-top: 92px; }
+body {
+  color: var(--ink);
+  background: var(--canvas);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { color: #fff; background: #315d49; }
+.page-wrap { width: min(var(--content-width), calc(100% - 64px)); }
+.inner-page { padding-top: clamp(38px, 5vw, 68px); padding-bottom: clamp(64px, 8vw, 104px); }
+.page-intro h1, .global-hero-main, .section-heading h2 {
+  text-wrap: balance;
+}
+.page-intro p, .global-hero-copy, .section-heading p {
+  text-wrap: pretty;
+}
+.site-header {
+  border-bottom-color: rgba(224, 231, 225, .88);
+  box-shadow: 0 4px 18px rgba(20, 45, 32, .025);
+  transition: box-shadow .25s ease, background .25s ease;
+}
+.site-header.is-scrolled {
+  background: rgba(255,255,255,.94);
+  box-shadow: 0 8px 28px rgba(20, 45, 32, .08);
+}
+.header-inner { max-width: var(--content-width); }
+.brand-mark { transition: transform .25s ease; }
+.brand:hover .brand-mark { transform: rotate(-5deg); }
+.main-nav > button, .nav-dropdown > button {
+  transition: color .18s ease, opacity .18s ease;
+}
+.main-nav > button:hover, .nav-dropdown > button:hover { color: var(--coral-dark); }
+.btn {
+  min-height: 46px;
+  padding: 13px 20px;
+  font-weight: 720;
+  letter-spacing: .005em;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+.btn-dark { box-shadow: 0 5px 14px rgba(23, 76, 60, .13); }
+.btn-dark:hover { box-shadow: 0 9px 22px rgba(23, 76, 60, .19); }
+button:not(:disabled) { -webkit-tap-highlight-color: transparent; }
+button:disabled { cursor: not-allowed; opacity: .48; }
+input, select, textarea {
+  accent-color: var(--green);
+}
+input:not([type="checkbox"]):not([type="radio"]),
+select, textarea {
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus, textarea:focus {
+  border-color: #789482;
+  box-shadow: 0 0 0 3px rgba(49, 93, 73, .10);
+  outline: none;
+}
+.tour-card, .destination-card, .pathway-card, .category-card,
+.matchmaker-result, .journey-card, .story-card {
+  box-shadow: 0 2px 8px rgba(24, 49, 35, .025);
+}
+.tour-card:hover, .destination-card:hover, .pathway-card:hover,
+.category-card:hover, .story-card:hover {
+  box-shadow: var(--shadow-card);
+}
+.section { padding-top: clamp(48px, 6vw, 78px); padding-bottom: clamp(48px, 6vw, 78px); }
+.section-heading { margin-bottom: clamp(22px, 3vw, 32px); }
+.eyebrow { letter-spacing: .18em; }
+img { color: transparent; }
+a, button { touch-action: manipulation; }
+:focus-visible { scroll-margin-block: 110px; }
+@media (max-width: 900px) {
+  .page-wrap { width: min(var(--content-width), calc(100% - 40px)); }
+  .inner-page { padding-top: 42px; }
+}
+@media (max-width: 560px) {
+  .page-wrap { width: calc(100% - 32px); }
+  .inner-page { padding-top: 30px; padding-bottom: 60px; }
+  .section { padding-top: 46px; padding-bottom: 46px; }
+  .section-heading { align-items: flex-start; }
+  .btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
