@@ -198,3 +198,32 @@ Backend requirements:
 - Add integration tests for valid requests, invalid email/phone/date, excessive travellers, missing consent, duplicate submissions, rate limits, persistence and notification retry.
 
 No availability endpoint, reservation hold, inventory allocation, payment checkout or live booking confirmation is implemented by this frontend change. Those require separate backend contracts.
+
+
+## Travel history timeline
+
+### `GET /api/public/travel-stories/timeline`
+
+The Story of Travel page reads a curated, administrator-managed timeline from this public endpoint. Until the API is available, the frontend uses clearly labelled editorial demo content.
+
+Response may be a direct array or `{ "data": [...] }`. Each published item must include:
+
+- `id`, `period`, `title`, `summary`, `story`
+- `route`: historically cautious route/network description; avoid implying a single fixed route where networks changed over time
+- `destination`, `destinationView`: internal destination discovery target
+- `image`, `imageAlt`
+- `sourceTitle`, `sourceUrl`: verifiable historical reference
+
+Editorial governance:
+- Publish only fact-checked copy with a named source and editorial reviewer.
+- Distinguish migration, trade, pilgrimage and exploration from leisure tourism; do not project modern tourism categories onto ancient movement.
+- Describe Thomas Cook's 1841 Leicester–Loughborough excursion as an important milestone in organised commercial travel, not the beginning of all travel or the first-ever leisure excursion.
+- Treat the Silk Roads as changing networks of land and maritime routes, not one fixed road.
+- Require image rights, provenance, captions and accessibility text.
+- Keep source URLs visible to visitors and revalidate them during editorial review.
+
+## API coverage and implementation status
+
+The frontend currently has public adapters for homepage content, tour catalogue, destination catalogue, tour details, booking enquiries and the travel-history timeline. Each adapter has a demo fallback. Demo fallback is not evidence that a live backend endpoint exists.
+
+The following remain separate backend contracts and must not be simulated as confirmed transactions: departure inventory and availability holds, live quotes, reservation/booking confirmation, payment checkout, customer account authentication, community story/media upload and moderation, referral attribution and reward settlement, destination/experience detail CMS, translations and dynamic navigation.
