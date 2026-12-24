@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Compass, Heart, ShieldCheck, Sparkle, GlobeHemisphereWest, HandHeart, CheckCircle, MapPin, CalendarBlank, Users } from "@phosphor-icons/react";
-import { demoMedia, tours, translations } from "../data";
+import { demoMedia, tours } from "../data";
+import { getTranslations } from "../i18n";
 import JourneyCarousel from "../components/JourneyCarousel";
 
 import Countdown from "../components/Countdown";
@@ -10,7 +11,7 @@ const CalendarIcon = () => <CalendarBlank size={19}/>;
 import { findHomeTour, getDemoHomeContent, getHomeContent } from "../services/contentService";
 
 export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanWithDisha }: { locale: string; onNavigate: (view: string) => void; onTour: (tour: Tour) => void; onSearch: (filters: { destination: string; traveller: string; when: string }) => void; onPlanWithDisha: (filters: { destination: string; traveller: string; when: string }) => void }) {
-  const t = translations[locale] ?? translations.en;
+  const t = getTranslations(locale);
   const [homeContent, setHomeContent] = useState(getDemoHomeContent);
   const [heroDestination, setHeroDestination] = useState("Europe");
   const [travellerType, setTravellerType] = useState("Couples & friends");

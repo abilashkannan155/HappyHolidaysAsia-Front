@@ -103,3 +103,27 @@ test("invalid destination guide payload falls back to reviewed demo content", as
   await expect(page.getByTestId("destination-guide-source")).toHaveText("DEMO EDITORIAL");
   await expect(page.getByText(/A journey through green hill country/)).toBeVisible();
 });
+
+
+test("header footer and Disha follow Malayalam and Arabic locale changes", async ({ page }) => {
+  await page.goto("/");
+  const locale = page.locator(".locale-select select");
+  await locale.selectOption("ml");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ml");
+  await expect(page.locator(".site-header .main-nav").getByRole("button", { name: "യാത്രാ രീതികൾ" })).toBeVisible();
+  await expect(page.locator(".footer")).toContainText("ഞങ്ങളോടൊപ്പം യാത്ര ചെയ്യൂ");
+  await page.getByRole("button", { name: /ദിഷ AI-യോട് ചോദിക്കൂ/i }).click();
+  await expect(page.locator(".disha-messages")).toContainText("നമസ്കാരം");
+
+  await locale.selectOption("ar");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator(".site-header .main-nav").getByRole("button", { name: "طرق السفر" })).toBeVisible();
+  await expect(page.locator(".disha-messages")).toContainText("مرحباً");
+
+  await locale.selectOption("hi");
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await expect(page.locator(".site-header .main-nav").getByRole("button", { name: "यात्रा के तरीके" })).toBeVisible();
+  await expect(page.locator(".disha-messages")).toContainText("नमस्ते");
+});
