@@ -1499,3 +1499,42 @@ body { color:var(--ink); background:var(--canvas); }
 .tour-comparison-note{display:flex;align-items:flex-start;gap:9px;margin:16px 0 0;color:#778078;font-size:10px;line-height:1.7}
 .tour-comparison-note svg{flex:0 0 auto;color:#38836e;font-size:16px}
 @media(max-width:600px){.tour-compare-dock{bottom:8px;gap:8px;padding:11px}.tour-compare-dock>div>svg{font-size:20px}.tour-compare-dock strong{font-size:14px}.tour-compare-dock small{font-size:8px}.tour-compare-dock .btn{padding:11px 9px;font-size:8px;white-space:nowrap}.tour-compare-clear{font-size:9px;padding:5px}.tour-comparison-panel{padding:20px 12px;margin:25px 0 40px}.tour-comparison-heading h2{font-size:30px}}
+
+/* Interactive sample departure calendar */
+.tour-departure-explorer{display:grid;gap:25px}
+.tour-departure-explorer>.tour-section-heading p{max-width:680px;color:#788078;font-size:12px;line-height:1.8}
+.tour-calendar-layout{display:grid;grid-template-columns:1.1fr .8fr;gap:24px;align-items:stretch}
+.tour-calendar-card{padding:25px;background:#fff;border:1px solid #dedfd7;box-shadow:0 12px 34px #1d33280a}
+.tour-calendar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.tour-calendar-head strong{font:400 22px Georgia,serif;color:#26372f}
+.tour-calendar-head button{display:grid;place-items:center;width:34px;height:34px;border:1px solid #e0e3dc;background:#fff;color:#405449;cursor:pointer}
+.tour-calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.tour-calendar-weekdays{margin-bottom:8px}
+.tour-calendar-weekdays span{text-align:center;color:#90978e;font-size:9px;font-weight:800}
+.tour-calendar-grid>button,.tour-calendar-grid>span{display:grid;place-items:center;min-height:42px;border:1px solid transparent;background:#f7f7f2;color:#9da39a;font-size:11px}
+.tour-calendar-grid>button{cursor:pointer}
+.tour-calendar-grid>button.has-demo-date{border-color:#b9d2c7;background:#eef6f1;color:#23634f;font-weight:800}
+.tour-calendar-grid>button.has-demo-date:after{content:"";width:4px;height:4px;margin-top:-7px;border-radius:50%;background:#39836d}
+.tour-calendar-grid>button.selected{border-color:#1764a7;background:#1764a7;color:#fff;box-shadow:0 5px 14px #1764a733}
+.tour-calendar-grid>button:disabled{cursor:not-allowed;opacity:.55}
+.tour-calendar-legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:20px}
+.tour-calendar-legend span{display:flex;align-items:center;gap:7px;color:#798179;font-size:9px}
+.tour-calendar-legend i{width:8px;height:8px;border:1px solid #b9d2c7;background:#eef6f1}
+.tour-calendar-legend span+span i{border-color:#e4e5df;background:#f7f7f2}
+.tour-calendar-disclaimer{margin-top:17px;padding-top:13px;border-top:1px solid #e8e9e2;color:#92978f;font-size:9px;line-height:1.7}
+.tour-date-summary{display:flex;flex-direction:column;gap:18px;padding:27px;background:#f3f3ec;border:1px solid #e3e3d9}
+.tour-selected-date{display:flex;align-items:center;gap:13px;padding:16px;background:#fff;border:1px solid #e1e4dc}
+.tour-selected-date>svg{font-size:25px;color:#1764a7}
+.tour-selected-date span{display:grid;gap:5px}
+.tour-selected-date small{color:#899087;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.tour-selected-date strong{color:#2e4237;font:400 17px Georgia,serif}
+.tour-traveller-count{display:flex;align-items:center;justify-content:space-between;gap:15px;color:#536157;font-size:11px}
+.tour-traveller-count>span{display:flex;align-items:center;gap:8px}
+.tour-traveller-count svg{font-size:18px;color:#1764a7}
+.tour-traveller-count select{min-width:130px;padding:10px;border:1px solid #d9ddd5;background:#fff;color:#35483d;font:inherit}
+.tour-date-note{display:flex;align-items:flex-start;gap:10px;padding:13px;background:#fff;border-left:2px solid #b68b4b}
+.tour-date-note svg{flex:0 0 auto;color:#9a793f;font-size:17px}
+.tour-date-note p{margin:0;color:#778078;font-size:10px;line-height:1.7}
+.tour-date-selection-footnote{color:#90968e;font-size:9px;line-height:1.6}
+@media(max-width:800px){.tour-calendar-layout{grid-template-columns:1fr}.tour-date-summary{gap:14px}}
+@media(max-width:480px){.tour-calendar-card{padding:17px 12px}.tour-calendar-grid{gap:4px}.tour-calendar-grid>button,.tour-calendar-grid>span{min-height:37px;font-size:10px}.tour-calendar-head strong{font-size:19px}.tour-date-summary{padding:20px 16px}}
