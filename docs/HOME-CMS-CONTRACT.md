@@ -57,3 +57,65 @@ The endpoint is read-only and must return only published, public content. The fr
 - The request is cancelled when the homepage unmounts.
 - This is a frontend integration contract only. The CMS endpoint, database, media storage, authentication and publishing workflow still need backend implementation.
 - The tour catalogue itself remains local demo data. A separate paginated public tours API and validated tour DTO are required before tours can be managed end-to-end from the CMS.
+
+## Additional public discovery endpoints
+
+### `GET /api/public/tours`
+
+Query parameters:
+- `page` (1-based integer)
+- `pageSize` (integer; frontend requests 9 for the catalogue and up to 48 for a destination guide)
+- `search` (optional text across title, location, country and summary)
+- `category` (optional published category)
+- `sort` (`recommended`, `price-low`, `price-high`, `rating`)
+- `destination` (optional destination name; match destination locations and country)
+
+Expected response:
+
+```json
+{
+  "data": {
+    "items": [
+      {
+        "id": "tour-001",
+        "slug": "kerala-backwater-and-hills",
+        "title": "Kerala, slowly and beautifully",
+        "location": "Munnar · Alleppey · Kumarakom",
+        "country": "India",
+        "category": "Holiday packages",
+        "duration": "6 days · 5 nights",
+        "price": 24999,
+        "rating": 4.9,
+        "reviewCount": 126,
+        "image": "https://cdn.example.com/tours/kerala.webp",
+        "imageAlt": "Kerala backwaters and palm trees",
+        "summary": "A considered journey through Kerala.",
+        "highlights": ["Tea gardens", "Backwater houseboat"],
+        "itinerary": [{"day":"Day 1","title":"Arrival","detail":"Arrive and settle in."}],
+        "includes": ["Accommodation", "Breakfast"]
+      }
+    ],
+    "page": 1,
+    "pageSize": 9,
+    "totalItems": 24,
+    "totalPages": 3
+  }
+}
+```
+
+The frontend validates essential tour fields and falls back to the local sample catalogue if the endpoint is unavailable or malformed. Production API validation must be stricter and must validate every itinerary and inclusion item.
+
+### `GET /api/public/destinations`
+
+Return either an array or a paged envelope with `items`. Each destination includes `name`, `country`, `count`, `image` and `note`. The destination `count` is descriptive metadata, not live departure capacity.
+
+## Backend acceptance requirements
+
+- Only published and currently visible records may be returned.
+- Enforce bounded `pageSize` server-side (maximum 48 or lower).
+- Whitelist sort values and parameterize all search filters.
+- Use stable ordering with a unique tie-breaker so paging does not duplicate or skip records.
+- Return total counts consistent with the same filters.
+- Do not treat a displayed price or sample rating as a confirmed quotation or availability guarantee.
+- Serve images through approved public CDN/storage URLs; never expose private storage keys or customer data.
+- Add contract tests for empty results, invalid filters, pagination boundaries, unpublished records, and API failure handling.
