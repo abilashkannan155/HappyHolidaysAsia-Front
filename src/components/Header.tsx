@@ -6,8 +6,9 @@ type Props = { locale: string; setLocale: (value: string) => void; onNavigate: (
 
 export default function Header({ locale, setLocale, onNavigate }: Props) {
   const [open, setOpen] = useState(false);
+  const [experienceOpen, setExperienceOpen] = useState(false);
   const t = translations[locale] ?? translations.en;
-  const navigate = (view: string) => { onNavigate(view); setOpen(false); };
+  const navigate = (view: string) => { onNavigate(view); setOpen(false); setExperienceOpen(false); };
 
   return (
     <header className="site-header">
@@ -19,7 +20,7 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
         <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
           <button onClick={() => navigate("tours")}>{t.explore}</button>
           <button onClick={() => navigate("destinations")}>{t.destinations}</button>
-          <div className="nav-dropdown">
+          <div className={experienceOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"} onMouseEnter={() => setExperienceOpen(true)} onMouseLeave={() => setExperienceOpen(false)}>
             <button aria-haspopup="true" onClick={() => navigate("categories")}>{t.experiences} <CaretDown size={14} /></button>
             <div className="dropdown-panel mega-menu">
               <section className="mega-menu-intro">
