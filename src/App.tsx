@@ -27,7 +27,22 @@ export default function App() {
   const initialRoute = resolveRoute(window.location.pathname, window.location.search);
   const initialTour = initialRoute.tourSlug ? tours.find(tour => tour.slug === initialRoute.tourSlug) ?? null : null;
   const previousViewRef = useRef(initialRoute.view === "tours" ? "tours" : initialRoute.view);
-  const [locale, setLocale] = useState("en");
+  const [locale, setLocale] = useState<string>(() => {
+    const supported = ["en", "ml", "ar", "hi"];
+    try {
+      const saved = window.localStorage.getItem("hha-locale");
+      if (saved && supported.includes(saved)) return saved;
+    } catch {
+      // Continue with the browser language when storage is unavailable.
+    }
+    const browserLanguage = window.navigator.language.split("-")[0];
+    return supported.includes(browserLanguage) ? browserLanguage : "en";
+  });
+  useEffect(() => {
+    try { window.localStorage.setItem("hha-locale", locale); } catch {
+      // Locale selection remains available for this session without storage.
+    }
+  }, [locale]);
   const [homeSearch, setHomeSearch] = useState<{ destination: string; traveller: string; when: string }>(() => ({ destination: initialRoute.view.startsWith("tours:") ? initialRoute.view.slice("tours:".length) : "", traveller: "Couples & friends", when: "Any time" }));
   const [view, setView] = useState(initialRoute.view);
   const [selectedTour, setSelectedTour] = useState<Tour | null>(initialTour);
