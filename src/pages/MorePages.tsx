@@ -10,6 +10,7 @@ export function DestinationsPage({ onNavigate }: { onNavigate: (view: string) =>
   const [country,setCountry]=useState("All countries");
   const [region,setRegion]=useState("All Asia");
   const [sort,setSort]=useState<"featured"|"az"|"journeys">("featured");
+  const [atlasSelection,setAtlasSelection]=useState<string>("");
   const [items,setItems]=useState<PublicDestination[]>(demoDestinations);
   const [loading,setLoading]=useState(true);
   const [source,setSource]=useState<"api"|"demo">("demo");
@@ -32,6 +33,28 @@ export function DestinationsPage({ onNavigate }: { onNavigate: (view: string) =>
     <section className="destination-discovery-toolbar" aria-label="Find destinations">
       <label className="destination-search"><MagnifyingGlass/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search places, countries or experiences" aria-label="Search destinations"/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label="Clear destination search"><X/></button>}</label>
       <label className="destination-country-select"><span>Country</span><select value={country} onChange={e=>setCountry(e.target.value)}>{countries.map(value=><option key={value}>{value}</option>)}</select></label>
+    </section>
+    <section className="asia-destination-atlas" aria-label="Interactive Asia destination atlas">
+      <div className="asia-atlas-heading"><div><span className="eyebrow">THE ASIA ATLAS</span><h2>Explore the map. Find your next story.</h2><p>Select a destination on the map to bring its journeys into focus.</p></div><span className="asia-atlas-legend"><i/> Featured destinations</span></div>
+      <div className="asia-atlas-layout">
+        <div className="asia-atlas-map" role="group" aria-label="Featured destinations in Asia">
+          <svg className="asia-atlas-land" viewBox="0 0 760 430" role="img" aria-label="Illustrative map of Asia, not for navigation" preserveAspectRatio="xMidYMid meet">
+            <defs><pattern id="atlas-grid" width="38" height="38" patternUnits="userSpaceOnUse"><path d="M 38 0 L 0 0 0 38" fill="none" stroke="currentColor" strokeOpacity=".12" strokeWidth="1"/></pattern></defs>
+            <rect width="760" height="430" fill="url(#atlas-grid)"/>
+            <g fill="#d7e4d5" stroke="#9fb8a5" strokeWidth="2" strokeLinejoin="round">
+              <path d="M83 94 126 61 183 70 212 42 270 56 298 88 342 77 375 103 424 95 461 122 510 110 545 139 598 132 635 164 687 170 715 204 685 233 643 227 616 254 574 245 544 274 506 265 481 291 448 279 416 304 388 287 366 313 338 295 320 266 285 253 269 221 234 218 207 190 174 192 148 164 111 165 93 135Z"/>
+              <path d="M281 254 314 268 332 302 320 341 300 368 282 346 273 309Z"/><path d="M356 309 385 320 400 351 386 378 363 365 348 337Z"/><path d="M431 314 456 321 472 343 460 361 438 352Z"/><path d="M506 300 527 308 535 327 519 340 502 326Z"/><path d="M583 293 610 303 623 326 604 339 582 323Z"/><path d="M635 273 657 282 667 300 651 311 632 297Z"/>
+            </g>
+            <g fill="none" stroke="#9bb6a1" strokeWidth="1.5" strokeDasharray="5 7" opacity=".7"><path d="M35 215H725M380 25V405"/><path d="M105 35Q380 210 655 395M655 35Q380 210 105 395"/></g>
+            <text x="385" y="210" fill="#718b78" fontSize="18" letterSpacing="7" textAnchor="middle">ASIA</text><text x="650" y="402" fill="#82968a" fontSize="9" letterSpacing="2" textAnchor="end">ILLUSTRATIVE · NOT TO SCALE</text>
+          </svg>
+          <button type="button" className={"asia-atlas-pin pin-nepal"+(atlasSelection==="Nepal"?" active":"")} style={{left:"36%",top:"34%"}} onClick={()=>{setAtlasSelection("Nepal");setQuery("Nepal");setCountry("Nepal");setRegion("South Asia");}} aria-pressed={atlasSelection==="Nepal"} aria-label="Explore Nepal"><i/><span>Nepal</span></button>
+          <button type="button" className={"asia-atlas-pin pin-japan"+(atlasSelection==="Japan"?" active":"")} style={{left:"82%",top:"38%"}} onClick={()=>{setAtlasSelection("Japan");setQuery("Japan");setCountry("Japan");setRegion("East Asia");}} aria-pressed={atlasSelection==="Japan"} aria-label="Explore Japan"><i/><span>Japan</span></button>
+          <button type="button" className={"asia-atlas-pin pin-kerala"+(atlasSelection==="Kerala"?" active":"")} style={{left:"39%",top:"70%"}} onClick={()=>{setAtlasSelection("Kerala");setQuery("Kerala");setCountry("India");setRegion("South Asia");}} aria-pressed={atlasSelection==="Kerala"} aria-label="Explore Kerala"><i/><span>Kerala</span></button>
+          <button type="button" className={"asia-atlas-pin pin-bali"+(atlasSelection==="Bali"?" active":"")} style={{left:"68%",top:"78%"}} onClick={()=>{setAtlasSelection("Bali");setQuery("Bali");setCountry("Indonesia");setRegion("Southeast Asia");}} aria-pressed={atlasSelection==="Bali"} aria-label="Explore Bali"><i/><span>Bali</span></button>
+        </div>
+        <aside className="asia-atlas-aside"><span className="eyebrow">A FEW PLACES TO BEGIN</span><div className="asia-atlas-place-list">{items.filter(d=>["Kerala","Bali","Japan","Nepal"].includes(d.name)).map(place=><button type="button" key={place.name} className={atlasSelection===place.name?"active":""} onClick={()=>{setAtlasSelection(place.name);setQuery(place.name);setCountry(place.country);setRegion(regionForCountry(place.country));}}><img src={place.image} alt="" loading="lazy"/><span><strong>{place.name}</strong><small>{place.country} · {regionForCountry(place.country)}</small></span><b>↗</b></button>)}</div><button type="button" className="asia-atlas-reset" onClick={()=>{setAtlasSelection("");clearFilters();}}>Reset atlas filters</button></aside>
+      </div>
     </section>
     <section className="destination-region-explorer" aria-label="Explore Asian regions"><div><span className="eyebrow">EXPLORE BY REGION</span><p>Begin with a part of Asia, then narrow your search.</p></div><div className="destination-region-chips">{regionOptions.map(value=><button type="button" key={value} className={region===value?"active":""} aria-pressed={region===value} onClick={()=>{setRegion(value);setCountry("All countries");}}>{value}</button>)}</div></section>
     <div className="destination-results-meta"><span>{loading?"Loading destinations…":`${filtered.length} of ${items.length} destinations`}</span><label className="destination-sort">Sort <select value={sort} onChange={e=>setSort(e.target.value as typeof sort)}><option value="featured">Featured</option><option value="az">Name A–Z</option><option value="journeys">Most sample journeys</option></select></label><span>{source==="demo"?"Preview content":"Published destinations"}</span></div>
