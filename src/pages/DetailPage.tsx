@@ -6,7 +6,7 @@ import TourBookingExperience from "../components/TourBookingExperience";
 import { getPublicTourBySlug } from "../services/contentService";
 import RouteExplorer from "../components/RouteExplorer";
 
-export default function DetailPage({tour,onBack,onEnquire}:{tour:Tour;onBack:()=>void;onEnquire:(tour:Tour)=>void}) {
+export default function DetailPage({tour,onBack,onEnquire,onPlanWithDisha}:{tour:Tour;onBack:()=>void;onEnquire:(tour:Tour)=>void;onPlanWithDisha:(tour:Tour)=>void}) {
   const [current,setCurrent]=useState(tour);
   const [source,setSource]=useState<"api"|"demo">("demo");
   const [loading,setLoading]=useState(true);
@@ -58,7 +58,7 @@ export default function DetailPage({tour,onBack,onEnquire}:{tour:Tour;onBack:()=
     </div><aside className="booking-panel"><div className="booking-price"><small>Starting from</small><strong>₹{current.price.toLocaleString("en-IN")}</strong><span>per person</span>{current.oldPrice&&<del>₹{current.oldPrice.toLocaleString("en-IN")}</del>}</div>
       {current.departure&&<div className="departure-box"><CalendarBlank/><span><small>Next departure</small><strong>{current.departure}</strong></span></div>}
       {current.offerEndsAt&&<Countdown until={current.offerEndsAt}/>}
-      <button className="btn btn-dark full-btn" onClick={()=>onEnquire(current)}>Enquire about this trip</button><p className="booking-note"><UsersThree/> Speak with a travel specialist before confirming.</p>
+      <button className="btn btn-dark full-btn" onClick={()=>onEnquire(current)}>Enquire about this trip</button><button className="btn btn-outline full-btn detail-disha-cta" onClick={()=>onPlanWithDisha(current)}>Personalise with Disha <ArrowUpRight/></button><p className="booking-note"><UsersThree/> Speak with a travel specialist before confirming.</p>
       <p className="detail-price-disclaimer">Displayed price is indicative and subject to confirmation for your dates, group size and inclusions.</p>
     </aside></div>
     <section className="detail-bottom-cta"><div><span className="eyebrow">MAKE IT YOURS</span><h2>Need a different pace or travel date?</h2><p>Tell us what you need. Our team can discuss a tailored version of this journey.</p></div><button className="btn btn-dark" onClick={()=>onEnquire(current)}>Ask about a tailored trip <ArrowUpRight/></button></section>
