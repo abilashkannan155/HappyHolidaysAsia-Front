@@ -1545,3 +1545,27 @@ body { color:var(--ink); background:var(--canvas); }
 .enquiry-review-card>div>strong{display:block;overflow-wrap:anywhere;color:#34473c;font-size:12px}
 .enquiry-review-card>div{padding:10px 0;border-bottom:1px solid #e9ebe5}
 @media(max-width:620px){.form-three{grid-template-columns:1fr 1fr;gap:10px}.form-three label:last-child{grid-column:1/-1}}
+
+/* Editorial day-by-day itinerary and transparent inclusions */
+.detail-section-intro{max-width:700px;margin:-5px 0 18px;color:#798178;font-size:12px;line-height:1.8}
+.itinerary{position:relative;display:grid;gap:0;margin:20px 0 38px}
+.itinerary-day-card{display:grid;grid-template-columns:58px 1fr;gap:17px;position:relative}
+.itinerary-day-marker{display:flex;flex-direction:column;align-items:center}
+.itinerary-day-marker span{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#173f35;color:#f0d39d;font:400 14px Georgia,serif}
+.itinerary-day-marker i{width:1px;flex:1;min-height:34px;background:#d9dfd5}
+.itinerary-day-card:last-child .itinerary-day-marker i{display:none}
+.itinerary-day-card>section{padding:2px 0 30px}
+.itinerary-day-card>section>small{display:block;margin:2px 0 7px;color:#a17b43;font-size:9px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.itinerary-day-card>section>strong{display:block;color:#293b32;font:400 22px/1.25 Georgia,serif}
+.itinerary-day-card>section>p{max-width:720px;margin:9px 0 12px;color:#68746b;font-size:12px;line-height:1.85}
+.itinerary-day-meta{display:flex;gap:9px;flex-wrap:wrap}
+.itinerary-day-meta span{display:inline-flex;align-items:center;gap:6px;padding:7px 9px;background:#f3f4ee;color:#7c857c;font-size:9px}
+.itinerary-day-meta svg{font-size:13px;color:#1764a7}
+.detail-exclusions{margin:34px 0;padding:25px;background:#f5f4ed;border:1px solid #e4e3d9}
+.detail-exclusions h2{margin-top:0}
+.detail-exclusions>p{color:#6f796f;font-size:12px;line-height:1.8}
+.detail-exclusion-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:18px 0}
+.detail-exclusion-list span{position:relative;padding-left:18px;color:#59675d;font-size:11px;line-height:1.6}
+.detail-exclusion-list span:before{content:"–";position:absolute;left:0;color:#a47b42;font-weight:800}
+.detail-exclusions>small{display:block;padding-top:13px;border-top:1px solid #e2e1d7;color:#90968e;font-size:9px;line-height:1.7}
+@media(max-width:600px){.itinerary-day-card{grid-template-columns:42px 1fr;gap:12px}.itinerary-day-marker span{width:34px;height:34px;font-size:12px}.itinerary-day-card>section>strong{font-size:19px}.detail-exclusions{padding:20px 16px}.detail-exclusion-list{grid-template-columns:1fr;gap:9px}}
