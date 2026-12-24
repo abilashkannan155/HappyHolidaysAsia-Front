@@ -17,8 +17,9 @@ export type EnquiryPayload = {
   tourId?: string;
 };
 
-export default function EnquiryModal({ tour, onClose, onSubmit }: {
+export default function EnquiryModal({ tour, initialBrief, onClose, onSubmit }: {
   tour?: Tour | null;
+  initialBrief?: string;
   onClose: () => void;
   onSubmit: (payload: EnquiryPayload) => Promise<{ reference?: string }>;
 }) {
