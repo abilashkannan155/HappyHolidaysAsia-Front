@@ -2489,3 +2489,8 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
 .trip-planner-preview-foot > span { color: #536158; }
 .trip-planner-disclaimer { color: #536158; }
 .trip-planner-bottom > div > p { color: #4f5d54; }
+
+#destination-journeys > p,
+.destination-results-meta > span,
+.destination-category-filter > span,
+.empty-state > p { color: #4f5d54; }
