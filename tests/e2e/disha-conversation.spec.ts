@@ -9,11 +9,15 @@ test("Disha updates traveller, budget and date preferences from a natural-langua
   await panel.getByRole("button", { name: "Send message" }).click();
 
   await expect(panel.getByText(/I’ve updated your trip/i)).toBeVisible();
-  await expect(panel.getByLabel("Traveller type")).toHaveValue("Family");
-  await expect(panel.getByLabel("Adults")).toHaveValue("4");
-  await expect(panel.getByLabel("Children")).toHaveValue("2");
-  await expect(panel.getByLabel("Trip length")).toHaveValue("4–6 days");
-  await expect(panel.getByLabel("Budget per person")).toHaveValue("₹35,000–₹75,000");
+  const planner = panel.locator(".disha-planner");
+  await expect(planner).toBeVisible();
+  const fields = planner.locator("select");
+  await expect(fields.nth(0)).toHaveValue("Family");
+  await expect(fields.nth(2)).toHaveValue("4");
+  await expect(fields.nth(3)).toHaveValue("2");
+  await expect(fields.nth(4)).toHaveValue("4–6 days");
+  await expect(fields.nth(6)).toHaveValue("₹35,000–₹75,000");
+  await expect(planner.locator(".disha-budget-controls input[type=number]")).toHaveValue("50000");
   await expect(panel.locator('input[type="date"]').nth(0)).toHaveValue("2027-03-10");
   await expect(panel.locator('input[type="date"]').nth(1)).toHaveValue("2027-03-16");
 });
