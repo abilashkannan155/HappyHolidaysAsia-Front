@@ -7,13 +7,11 @@ export default function TourBookingExperience({ tour, onEnquire }: { tour: Tour;
   const [calendarMonth, setCalendarMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
   const [selectedDate, setSelectedDate] = useState<string | null>(null);
   const [travellers, setTravellers] = useState(2);
-  const [showAllMonths, setShowAllMonths] = useState(false);
   const monthly = useMemo(() => Math.ceil(tour.price / months), [tour.price, months]);
   const calendarDays = useMemo(() => {
     const year = calendarMonth.getFullYear(); const month = calendarMonth.getMonth();
     const firstWeekday = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const today = new Date(); today.setHours(0,0,0,0);
     return [...Array(firstWeekday).fill(null), ...Array.from({length:daysInMonth},(_,index)=>index+1)];
   }, [calendarMonth]);
   const monthLabel = calendarMonth.toLocaleDateString("en-IN", {month:"long",year:"numeric"});
@@ -55,7 +53,7 @@ export default function TourBookingExperience({ tour, onEnquire }: { tour: Tour;
           <span className="eyebrow">YOUR TRIP PREFERENCE</span><div className="tour-selected-date"><CalendarBlank/><span><small>Selected date</small><strong>{selectedLabel}</strong></span></div>
           <label className="tour-traveller-count"><span><UsersThree/> Travellers</span><select value={travellers} onChange={event=>setTravellers(Number(event.target.value))}>{[1,2,3,4,5,6,7,8,9,10].map(count=><option key={count} value={count}>{count} {count===1?"traveller":"travellers"}</option>)}</select></label>
           <div className="tour-date-note"><Info/><p>Our team will confirm actual departure dates, group size, availability and the final price before any booking is accepted.</p></div>
-          <button type="button" className="btn btn-dark full-btn" onClick={()=>onEnquire(tour)}>Enquire about this date</button>
+          <button type="button" className="btn btn-dark full-btn" onClick={()=>onEnquire({...tour, preferredTravelDate:selectedDate ?? "", preferredTravellers:String(travellers) })}>Enquire about this date</button>
           <small className="tour-date-selection-footnote">Your selection is a planning preference only and is not reserved or submitted until you contact our team.</small>
         </div>
       </div>
