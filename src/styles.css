@@ -2379,3 +2379,11 @@ a, button { touch-action: manipulation; }
 @media(max-width:600px){.disha-readiness{padding:12px}.disha-readiness-list label{grid-template-columns:16px minmax(0,1fr)}.disha-readiness-list label em{grid-column:2;justify-self:start}.disha-readiness-footer{flex-direction:column}.disha-readiness-footer small{max-width:none}}
 
 .disha-activity-match{display:inline-flex;margin-top:6px;padding:4px 7px;border-radius:7px;background:#edf4ee;color:#496d50;font-size:9px;font-weight:650;line-height:1.35;width:fit-content;max-width:100%}
+
+/* Destination experience taxonomy: spacious three-column editorial rhythm with clear keyboard focus. */
+.destination-experience-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.destination-experience-grid article { transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease; }
+.destination-experience-grid article:hover { transform:translateY(-3px); border-color:rgba(69,105,80,.32); box-shadow:0 12px 30px rgba(31,54,40,.07); }
+.destination-experience-grid button:focus-visible { outline:2px solid var(--green); outline-offset:4px; border-radius:3px; }
+@media(max-width:800px) { .destination-experience-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:480px) { .destination-experience-grid { grid-template-columns:1fr; } .destination-experience-grid article { min-height:190px; padding:20px; } }
