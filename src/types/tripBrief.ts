@@ -9,7 +9,7 @@ export type TripBrief = {
   budget: string;
   travelPeriod: string;
   route: { destination: string; days: number }[];
-  itinerary: { day: number; destination: string; title: string; detail: string }[];
+  itinerary: { day: number; destination: string; title: string; detail: string }[];\n  comparedJourneys?: string[];
 };
 
 export function formatTripBrief(brief: TripBrief): string {
@@ -24,6 +24,6 @@ export function formatTripBrief(brief: TripBrief): string {
     "Budget per person: " + brief.budget,
     "Travel period: " + brief.travelPeriod,
     "Route: " + (brief.route.length ? brief.route.map(stop => stop.destination + " (" + stop.days + " days)").join(" → ") : "To be decided"),
-    "Itinerary: " + (brief.itinerary.length ? brief.itinerary.map(day => "Day " + day.day + " - " + day.destination + ": " + day.title + (day.detail ? " — " + day.detail : "")).join(" | ") : "To be planned")
+    "Itinerary: " + (brief.itinerary.length ? brief.itinerary.map(day => "Day " + day.day + " - " + day.destination + ": " + day.title + (day.detail ? " — " + day.detail : "")).join(" | ") : "To be planned"),\n    "Shortlisted journeys: " + (brief.comparedJourneys?.length ? brief.comparedJourneys.join(" | ") : "None selected")
   ].join("\\n");
 }
