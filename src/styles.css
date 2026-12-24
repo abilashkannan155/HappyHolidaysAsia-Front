@@ -1267,7 +1267,7 @@ body { color:var(--ink); background:var(--canvas); }
 .global-hero-background{background-image:radial-gradient(ellipse at 72% 46%,rgba(190,126,42,.13),transparent 28%),radial-gradient(ellipse at 48% 50%,rgba(221,165,79,.10),transparent 38%),linear-gradient(125deg,#07131b 0%,#101a1e 48%,#08121b 100%);transform:none}
 .global-hero-shade{background:linear-gradient(90deg,rgba(3,12,20,.88),rgba(3,12,20,.38) 62%,rgba(3,12,20,.25)),linear-gradient(0deg,rgba(3,12,20,.85),transparent 52%)}
 .nav-dropdown .dropdown-panel{visibility:hidden;opacity:0;pointer-events:none;transform:translateY(9px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
-.nav-dropdown.is-menu-open .dropdown-panel,.nav-dropdown:hover .dropdown-panel,.nav-dropdown:focus-within .dropdown-panel{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0)}
+.nav-dropdown.is-menu-open .dropdown-panel,.nav-dropdown:focus-within .dropdown-panel{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0)}
 .nav-dropdown.is-menu-open>button svg{transform:rotate(180deg)}
 .nav-dropdown>button svg{transition:transform .18s ease}
 @media(min-width:761px) and (max-height:820px){.global-hero{min-height:620px;padding-top:112px;padding-bottom:14px}.global-hero-main{padding:14px 0 18px}.global-hero-copy h1{font-size:clamp(50px,6.3vw,82px);margin:14px 0 17px}.global-hero-copy>p{font-size:13px}.global-hero-action-row{margin-top:20px}.global-discovery{margin-top:10px}.global-hero-caption{margin-top:10px}}
