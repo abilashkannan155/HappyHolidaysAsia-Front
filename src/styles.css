@@ -1742,3 +1742,18 @@ body { color:var(--ink); background:var(--canvas); }
 .disha-footer-actions a{color:#198454}
 .disha-disclaimer{margin:0;padding:0 13px 10px;background:#f0f4ef;color:#7c887e;font-size:9px;line-height:1.5}
 @media(max-width:520px){.disha-launcher{right:13px;bottom:14px;padding:9px 13px 9px 9px}.disha-panel{right:7px;bottom:7px;width:calc(100vw - 14px);height:min(760px,calc(100dvh - 14px));border-radius:15px}.disha-field-row{gap:7px}.disha-header{padding:11px}.disha-footer-actions{padding:8px 10px}.disha-footer-actions button,.disha-footer-actions a,.disha-footer-actions span{font-size:9px}}
+
+
+/* Disha planner: multi-stop input and readable itinerary preview */
+.disha-field-help,.disha-planner-note { display:block; color:var(--muted); font-size:10px; line-height:1.5; margin-top:5px; }
+.disha-planner-note { align-self:center; padding:8px 10px; background:#f5f8f5; border-radius:9px; }
+.disha-itinerary { margin-top:14px; padding:14px; background:#f7f9f7; border:1px solid var(--line); border-radius:12px; }
+.disha-itinerary>strong { display:block; color:var(--ink); font-size:12px; }
+.disha-itinerary>p { margin:5px 0 12px; color:var(--muted); font-size:10px; line-height:1.5; }
+.disha-itinerary-day { display:grid; grid-template-columns:28px 1fr; gap:9px; padding:9px 0; border-top:1px solid #e5ebe6; }
+.disha-itinerary-day>span { color:var(--coral-dark); font-size:10px; font-weight:800; }
+.disha-itinerary-day b,.disha-itinerary-day small { display:block; }
+.disha-itinerary-day b { color:var(--ink); font-size:11px; }
+.disha-itinerary-day small { margin-top:3px; color:var(--muted); font-size:10px; line-height:1.45; }
+.disha-match-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:7px; }
+@media (max-width:560px) { .disha-planner-note { font-size:9px; } .disha-itinerary { padding:11px; } }
