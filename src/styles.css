@@ -1668,3 +1668,23 @@ body { color:var(--ink); background:var(--canvas); }
 .destination-intelligence-disclaimer{margin:24px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
 @media(max-width:800px){.destination-intelligence{padding:54px 0}.destination-season-panel,.destination-essentials{grid-template-columns:1fr;gap:20px}.destination-season-panel{padding:22px}.destination-essentials{margin-top:38px}}
 @media(max-width:520px){.destination-season-cards,.destination-essential-grid{grid-template-columns:1fr}.destination-season-cards article,.destination-essential-grid article{padding:17px}}
+
+
+/* Destination discovery refinement */
+.destination-country-select{display:flex;align-items:center;gap:12px;min-width:190px;color:var(--muted);font-size:12px}
+.destination-country-select select,.destination-sort select{min-height:40px;padding:0 34px 0 12px;border:1px solid #e3e9e1;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
+.destination-region-explorer{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:25px 4px 18px;border-bottom:1px solid var(--line)}
+.destination-region-explorer .eyebrow{color:var(--coral-dark)}
+.destination-region-explorer p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.destination-region-chips{display:flex;flex-wrap:wrap;gap:8px}
+.destination-region-chips button{padding:10px 15px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--muted);font-size:12px;font-weight:650}
+.destination-region-chips button.active{background:#244f3a;border-color:#244f3a;color:#fff}
+.destination-results-meta{align-items:center}
+.destination-sort{display:flex;align-items:center;gap:8px;color:var(--muted)}
+.destination-sort select{min-height:34px;font-size:11px}
+.destination-discovery-cta{display:flex;align-items:center;justify-content:space-between;gap:30px;margin:76px 0 24px;padding:clamp(26px,5vw,54px);border-radius:17px;background:#f2f3ed}
+.destination-discovery-cta>div{max-width:600px}
+.destination-discovery-cta h2{font:400 clamp(29px,4vw,44px)/1.12 Georgia,serif;letter-spacing:-.035em;margin:13px 0}
+.destination-discovery-cta p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
+@media(max-width:800px){.destination-region-explorer{align-items:flex-start;flex-direction:column;gap:15px}.destination-country-select{width:100%;justify-content:space-between}.destination-country-select select{flex:1}.destination-discovery-cta{align-items:flex-start;flex-direction:column;margin-top:52px}}
+@media(max-width:520px){.destination-region-chips{flex-wrap:nowrap;max-width:100%;overflow-x:auto;padding-bottom:4px}.destination-region-chips button{flex:0 0 auto}.destination-results-meta{flex-wrap:wrap}.destination-sort{order:3;width:100%;justify-content:flex-end}}
