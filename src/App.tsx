@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUp, CheckCircle, X } from "@phosphor-icons/react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
@@ -10,7 +10,8 @@ import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
 import DishaAssistant from "./components/DishaAssistant";
 import TripPlanner from "./components/TripPlanner";
 import HolidayMatchmaker from "./components/HolidayMatchmaker";
-import type { Tour } from "./data";
+import { tours, type Tour } from "./data";
+import { pathForTour, pathForView, resolveRoute } from "./routing";
 import type { TripBrief } from "./types/tripBrief";
 
 import { submitPublicBookingEnquiry } from "./services/contentService";
@@ -34,15 +35,39 @@ export default function App() {
   const [dishaContext, setDishaContext] = useState<Record<string,string> | null>(null);
 
   const rtl = locale === "ar";
-  const navigate = (next: string) => {
+  const navigate = (next: string, replace = false) => {
     setSelectedTour(null);
     setView(next);
+    const nextPath = pathForView(next);
+    if (window.location.pathname + window.location.search !== nextPath) {
+      window.history[replace ? "replaceState" : "pushState"]({ view: next }, "", nextPath);
+    }
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const openTour = (tour: Tour) => {
+    previousViewRef.current = view.startsWith("tours:") ? "tours" : view;
     setSelectedTour(tour);
+    const nextPath = pathForTour(tour.slug);
+    if (window.location.pathname !== nextPath) window.history.pushState({ view: "tour", slug: tour.slug }, "", nextPath);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
+
+  useEffect(() => {
+    const syncRoute = () => {
+      const route = resolveRoute(window.location.pathname, window.location.search);
+      setView(route.view);
+      setHomeSearch(current => ({ ...current, destination: route.view.startsWith("tours:") ? route.view.slice("tours:".length) : current.destination }));
+      const routeTour = route.tourSlug ? tours.find(tour => tour.slug === route.tourSlug) ?? null : null;
+      setSelectedTour(routeTour);
+      previousViewRef.current = route.view;
+      if (route.tourSlug && !routeTour) {
+        window.history.replaceState({ view: "tours" }, "", pathForView("tours"));
+        setView("tours");
+      }
+    };
+    window.addEventListener("popstate", syncRoute);
+    return () => window.removeEventListener("popstate", syncRoute);
+  }, []);
   const openEnquiry = (tour?: Tour | null, brief?: TripBrief) => {
     const tourBrief: TripBrief | undefined = tour ? {
       destination: tour.location || tour.country,
@@ -76,7 +101,7 @@ export default function App() {
 
   const page = (() => {
     if (view === "admin") return <AdminPage onExit={() => navigate("home")} />;
-    if (selectedTour) return <DetailPage tour={selectedTour} onBack={() => setSelectedTour(null)} onEnquire={(tour) => openEnquiry(tour)} onPlanWithDisha={(tour) => { setDishaContext({ destination: tour.location || tour.country, tourTitle: tour.title, when: "Flexible", source: "Journey detail" }); setSelectedTour(null); navigate("home"); }} />;
+    if (selectedTour) return <DetailPage tour={selectedTour} onBack={() => navigate(previousViewRef.current || "tours", true)} onEnquire={(tour) => openEnquiry(tour)} onPlanWithDisha={(tour) => { setDishaContext({ destination: tour.location || tour.country, tourTitle: tour.title, when: "Flexible", source: "Journey detail" }); setSelectedTour(null); navigate("home"); }} />;
     if (view === "home") return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} onSearch={(filters) => { setHomeSearch(filters); navigate("tours"); }} onPlanWithDisha={(filters) => { setDishaContext({destination:filters.destination,travellers:filters.traveller,when:filters.when,source:"Homepage search"}); navigate("home"); }} />;
     if (view === "tours") return <ToursPage key={JSON.stringify(homeSearch)} onTour={openTour} initialQuery={homeSearch.destination} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
     if (view.startsWith("tours:")) return <ToursPage key={view} onTour={openTour} initialQuery={view.slice("tours:".length)} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
