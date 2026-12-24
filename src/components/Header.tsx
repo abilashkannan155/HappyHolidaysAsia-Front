@@ -21,7 +21,7 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
   return (
     <header className={"site-header" + (scrolled ? " is-scrolled" : "") + (window.location.pathname === "/" ? " home-header" : "")}>
       <div className="header-inner">
-        <button className="brand" onClick={() => navigate("home")} aria-label="Happy Holidays Asia home">
+        <button className="brand" onClick={() => navigate("home")} aria-label="happy holidays ASIA">
           <span className="brand-mark"><span>H</span><i /></span>
           <span className="brand-copy"><strong>happy holidays</strong><small>ASIA · TRAVEL WITH FEELING</small></span>
         </button>
