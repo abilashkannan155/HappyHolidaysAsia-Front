@@ -275,7 +275,7 @@ export async function getPublicTours(query: TourQuery, signal?: AbortSignal): Pr
 }
 
 export async function getPublicDestinationGuide(name: string, signal?: AbortSignal): Promise<PublicDestinationGuide | null> {
-  if (!apiBase || !name.trim()) return null;
+  if (!name.trim()) return null;
   try {
     const response = await fetch(endpoint(`/api/public/destinations/${encodeURIComponent(name.trim())}/guide`), {
       headers: { Accept: "application/json" },
