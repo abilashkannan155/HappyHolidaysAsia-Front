@@ -63,7 +63,7 @@ export default function App() {
     if (view === "offers") return <OffersPage onTour={openTour} />;
     if (view === "journal") return <JournalPage onNavigate={navigate} />;
     if (view === "travel-history") return <TravelHistoryPage onNavigate={navigate} />;
-    if (view === "gallery") return <GalleryPage />;
+    if (view === "gallery") return <GalleryPage onNavigate={navigate} />;
     if (view === "customer-login") return <AccountExperiencePage kind="traveller" />;
     if (view === "partner-login") return <AccountExperiencePage kind="partner" />;
     if (view === "partner") return <PartnerPage onRegister={() => setPartnerDialog(true)} />;
