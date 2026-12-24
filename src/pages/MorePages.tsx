@@ -14,6 +14,7 @@ export function DestinationsPage({ onNavigate }: { onNavigate: (view: string) =>
   useEffect(()=>{
     const controller=new AbortController();
     getPublicDestinations(controller.signal).then(result=>{if(!controller.signal.aborted){setItems(result.items);setSource(result.source);}})
+      .catch(()=>undefined)
       .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
     return ()=>controller.abort();
   },[]);
@@ -76,10 +77,11 @@ export function DestinationTours({ name, onTour, onNavigate }: { name: string; o
     setLoading(true);
     getPublicTours({page:1,pageSize:48,search:query.trim(),category,destination:name,sort:"recommended"},controller.signal)
       .then(response=>{if(!controller.signal.aborted&&response.page){setResult(response.page);setSource(response.source);}})
+      .catch(()=>undefined)
       .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
     return ()=>controller.abort();
   },[name,query,category]);
-  const availableCategories=Array.from(new Set(tours.filter(t=>(t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===name.toLowerCase())).map(t=>t.category)));
+  const availableCategories=Array.from(new Set([...tours.filter(t=>(t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===name.toLowerCase())).map(t=>t.category),...result.items.map(t=>t.category)]));
   return <main className="inner-page page-wrap destination-detail-page">
     <button className="destination-back" onClick={()=>onNavigate("destinations")}>← All destinations</button>
     <div className="destination-detail-heading"><span className="eyebrow">DESTINATION GUIDE</span><h1>{name}, waiting to be discovered.</h1><p>Explore available sample journeys, or ask our specialists to create a route around your interests.</p></div>
