@@ -1101,3 +1101,48 @@ body { color:var(--ink); background:var(--canvas); }
 .history-present-links button{display:flex;align-items:center;justify-content:space-between;gap:15px;text-align:left;border:0;border-bottom:1px solid #dce2da;background:none;padding:17px 2px;color:#214b3c;font-size:12px;font-weight:700}
 .history-present-links button:hover{padding-inline:8px;color:#9a7048}
 @media(max-width:700px){.history-lenses{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}.history-lenses button{flex:0 0 auto}.history-present{grid-template-columns:1fr;gap:25px;padding-block:55px}}
+
+
+/* Traveller stories — editorial community preview */
+.traveller-stories-page{padding-bottom:90px}
+.traveller-stories-hero{display:grid;grid-template-columns:.92fr 1.08fr;min-height:500px;align-items:center;gap:55px;padding:35px 0 65px}
+.traveller-stories-hero>div{max-width:560px}
+.traveller-stories-hero h1,.traveller-stories-intro h2,.traveller-story-cta h2,.share-story-section h2{font:400 clamp(38px,5.1vw,66px)/1.04 Georgia,serif;letter-spacing:-.045em;margin:18px 0}
+.traveller-stories-hero p,.traveller-stories-intro>p,.traveller-story-cta p,.share-story-section>div>p{font-size:14px;line-height:1.85;color:var(--muted)}
+.traveller-stories-hero img{width:100%;height:430px;object-fit:cover;border-radius:4px}
+.traveller-stories-hero .btn{margin-top:20px}
+.traveller-stories-intro{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;padding:45px 0 30px;border-top:1px solid var(--line)}
+.traveller-stories-intro h2{font-size:clamp(32px,4vw,48px);max-width:490px}
+.traveller-story-filters{display:flex;gap:8px;flex-wrap:wrap;padding:20px 0 28px}
+.traveller-story-filters button{border:1px solid var(--line);border-radius:30px;background:transparent;padding:10px 15px;color:var(--muted);font-size:11px;font-weight:700}
+.traveller-story-filters button.active{background:var(--green);border-color:var(--green);color:#fff}
+.traveller-story-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 22px}
+.traveller-story-card{background:#fff;border:1px solid var(--line);min-width:0}
+.traveller-story-image{position:relative;display:block;width:100%;height:290px;border:0;padding:0;overflow:hidden;background:#e5e9e4;text-align:left}
+.traveller-story-image img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.traveller-story-image:hover img{transform:scale(1.04)}
+.traveller-story-image span{position:absolute;left:16px;top:16px;background:#f8f7f0;color:#33483b;padding:8px 11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+.traveller-story-copy{padding:22px 24px 25px}
+.traveller-story-copy>small{color:#8a7860;font-size:10px;letter-spacing:.08em}
+.traveller-story-copy h2{font:400 29px/1.12 Georgia,serif;margin:12px 0}
+.traveller-story-copy>p,.traveller-story-full p{font-size:13px;line-height:1.8;color:var(--muted)}
+.traveller-story-read,.traveller-story-full button{display:inline-flex;align-items:center;gap:8px;border:0;border-bottom:1px solid #b9c4b9;background:none;color:var(--green);padding:8px 0;font-size:11px;font-weight:700}
+.traveller-story-full{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.traveller-story-cta{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:65px 0;border-bottom:1px solid var(--line)}
+.traveller-story-cta h2{font-size:clamp(32px,4vw,48px);margin:12px 0}
+.traveller-story-cta>div{max-width:620px}
+.share-story-section{display:grid;grid-template-columns:.75fr 1.25fr;gap:55px;padding-top:75px;scroll-margin-top:30px}
+.share-story-section h2{font-size:clamp(34px,4vw,50px)}
+.share-story-form{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.share-story-form label{display:grid;gap:7px;font-size:11px;font-weight:700;color:#536158}
+.share-story-form input,.share-story-form textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:3px;background:#fff;padding:12px 13px;font:400 13px inherit;color:var(--ink);outline-offset:2px}
+.share-story-form textarea{resize:vertical}
+.share-story-wide,.share-story-consent{grid-column:1/-1}
+.share-story-consent{font-size:10px;line-height:1.7;color:var(--muted);margin:0}
+.share-story-form .btn{justify-self:start}
+.share-story-success{align-self:start;display:grid;gap:12px;padding:25px;border:1px solid #cfdccf;background:#f4f7f1;color:#365441}
+.share-story-success>svg{font-size:28px}
+.share-story-success span{font-size:12px;line-height:1.7;color:#65756a}
+.share-story-success button{justify-self:start;border:0;border-bottom:1px solid #9aac9c;background:none;color:#365441;padding:6px 0;font-size:11px;font-weight:700}
+@media(max-width:800px){.traveller-stories-hero{grid-template-columns:1fr;gap:25px;padding-top:15px}.traveller-stories-hero img{height:340px}.traveller-stories-intro{grid-template-columns:1fr;gap:8px}.share-story-section{grid-template-columns:1fr;gap:20px}}
+@media(max-width:560px){.traveller-stories-hero{padding-bottom:40px}.traveller-stories-hero h1{font-size:45px}.traveller-stories-hero img{height:260px}.traveller-story-grid{grid-template-columns:1fr;gap:17px}.traveller-story-image{height:245px}.traveller-story-copy{padding:19px}.traveller-story-cta{align-items:flex-start;flex-direction:column;padding:45px 0}.share-story-form{grid-template-columns:1fr}.share-story-wide,.share-story-consent{grid-column:auto}}
