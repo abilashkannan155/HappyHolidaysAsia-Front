@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Globe, List, X, CaretDown, UserCircle } from "@phosphor-icons/react";
 import { translations } from "../data";
 
@@ -8,7 +8,9 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
   const [open, setOpen] = useState(false);
   const [experienceOpen, setExperienceOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  useEffect(() => { const onScroll = () => setScrolled(window.scrollY > 80); onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
+  const experienceRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { const onScroll = () => { setScrolled(window.scrollY > 80); setExperienceOpen(false); }; onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
+  useEffect(() => { const onPointerDown = (event: PointerEvent) => { if (experienceRef.current && !experienceRef.current.contains(event.target as Node)) setExperienceOpen(false); }; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") { setExperienceOpen(false); setOpen(false); } }; document.addEventListener("pointerdown", onPointerDown); document.addEventListener("keydown", onKeyDown); return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); }; }, []);
   const t = translations[locale] ?? translations.en;
   const navigate = (view: string) => { onNavigate(view); setOpen(false); setExperienceOpen(false); };
 
@@ -22,8 +24,8 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
         <nav className={open ? "main-nav is-open" : "main-nav"} aria-label="Main navigation">
           <button onClick={() => navigate("tours")}>Ways to Travel</button>
           <button onClick={() => navigate("destinations")}>{t.destinations}</button>
-          <div className={experienceOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"} onMouseEnter={() => setExperienceOpen(true)} onMouseLeave={() => setExperienceOpen(false)}>
-            <button aria-haspopup="true" onClick={() => navigate("categories")}>{t.experiences} <CaretDown size={14} /></button>
+          <div ref={experienceRef} className={experienceOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"} onMouseEnter={() => setExperienceOpen(true)} onMouseLeave={() => setExperienceOpen(false)}>
+            <button aria-haspopup="true" aria-expanded={experienceOpen} onClick={() => setExperienceOpen(value => !value)}>{t.experiences} <CaretDown size={14} /></button>
             <div className="dropdown-panel mega-menu">
               <section className="mega-menu-intro">
                 <span className="eyebrow">FIND YOUR WAY TO GO</span>
