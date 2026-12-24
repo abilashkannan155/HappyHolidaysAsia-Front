@@ -56,8 +56,8 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire }: Props)
       setMessages(prev=>[...prev,{role:"disha",text:"Lovely choices: "+names.join(" and ")+". I’ve added them to your planner. You can now refine your group, interests, trip length and budget, then compare the sample journeys."}]);
       setShowPlanner(true);return;
     }
-    const adultsMatch=lower.match(/(\\d+)\\s*(?:adult|adults|people|persons|travellers|travelers)/);
-    const childrenMatch=lower.match(/(\\d+)\\s*(?:child|children|kids)/);
+    const adultsMatch=lower.match(/(\d+)\s*(?:adult|adults|people|persons|travellers|travelers)/);
+    const childrenMatch=lower.match(/(\d+)\s*(?:child|children|kids)/);
     if(adultsMatch)setTravellers(adultsMatch[1]);
     if(childrenMatch)setChildren(childrenMatch[1]);
     if(/family|kids|children/i.test(lower)&&!childrenMatch){setChildren("2");setMessages(prev=>[...prev,{role:"disha",text:"I’ve allowed for two children as a starting point. Please adjust the children field to match your family."}]);setShowPlanner(true);return;}
