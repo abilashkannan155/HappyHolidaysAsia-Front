@@ -18,6 +18,7 @@ import {
 
 export default function App() {
   const [locale, setLocale] = useState("en");
+  const [homeSearch, setHomeSearch] = useState<{ destination: string; traveller: string; when: string }>({ destination: "", traveller: "Couples & friends", when: "Any time" });
   const [view, setView] = useState(() => window.location.pathname.replace(/\/$/, "") === "/admin" ? "admin" : "home");
   const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
   const [enquiry, setEnquiry] = useState<{ open: boolean; tour?: Tour | null }>({ open: false });
@@ -49,8 +50,8 @@ export default function App() {
   const page = (() => {
     if (view === "admin") return <AdminPage onExit={() => navigate("home")} />;
     if (selectedTour) return <DetailPage tour={selectedTour} onBack={() => setSelectedTour(null)} onEnquire={(tour) => openEnquiry(tour)} />;
-    if (view === "home") return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} />;
-    if (view === "tours") return <ToursPage onTour={openTour} />;
+    if (view === "home") return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} onSearch={(filters) => { setHomeSearch(filters); navigate("tours"); }} />;
+    if (view === "tours") return <ToursPage key={JSON.stringify(homeSearch)} onTour={openTour} initialQuery={homeSearch.destination} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
     if (view === "destinations") return <DestinationsPage onNavigate={navigate} />;
     if (view === "categories") return <CategoriesPage onNavigate={navigate} />;
     if (view === "custom") return <SpecialistRequestPage kind="custom" />;
