@@ -20,3 +20,27 @@ test("Disha updates traveller, budget and date preferences from a natural-langua
   await expect(reply).toContainText("set departure date to 2027-03-10");
   await expect(reply).toContainText("set return date to 2027-03-16");
 });
+
+test("Disha edits route stops, stop duration and order through conversation", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Ask Disha AI/i }).click();
+  const panel = page.locator(".disha-panel");
+  const message = panel.getByRole("textbox", { name: "Message Disha" });
+  const send = async (value: string) => {
+    await message.fill(value);
+    await panel.getByRole("button", { name: "Send message" }).click();
+  };
+
+  await send("add Bali to my route");
+  await expect(panel.getByLabel("Destination stop 1")).toHaveValue("Bali");
+  await send("add Japan to my route");
+  await expect(panel.getByLabel("Destination stop 2")).toHaveValue("Japan");
+  await send("set Bali to 4 days");
+  await expect(panel.getByLabel("Days at stop 1")).toHaveValue("4");
+  await send("move Japan before Bali");
+  await expect(panel.getByLabel("Destination stop 1")).toHaveValue("Japan");
+  await expect(panel.getByLabel("Destination stop 2")).toHaveValue("Bali");
+  await send("remove Bali from my route");
+  await expect(panel.getByLabel("Destination stop 1")).toHaveValue("Japan");
+  await expect(panel.getByLabel("Destination stop 2")).toHaveCount(0);
+});
