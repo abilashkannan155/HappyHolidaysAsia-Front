@@ -2213,3 +2213,24 @@ a, button { touch-action: manipulation; }
 .disha-budget-row small{color:#829087;font-size:9px}
 .disha-budget-footnote{padding-top:12px;border-top:1px solid #e2eae2;color:#7b887e;font-size:9px;line-height:1.65}
 @media print{.disha-panel{position:static!important;width:100%!important;max-height:none!important;box-shadow:none!important}.disha-header,.disha-composer,.disha-footer-actions,.disha-planner-toggle,.disha-quick-prompts,.disha-itinerary-heading>button,.disha-day-tools,.disha-proposal-actions,.disha-review-actions{display:none!important}.disha-chat-body{overflow:visible!important}.disha-itinerary,.disha-proposal-review{break-inside:avoid}}
+
+
+/* Disha destination intelligence recommendations */
+.disha-destination-intel{margin:16px 0 20px;padding:15px;border:1px solid #e2e9e2;border-radius:15px;background:#f7faf6}
+.disha-destination-intel-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:13px}
+.disha-destination-intel-head>div{display:grid;gap:5px}
+.disha-destination-intel-head strong{color:#294535;font-size:12px}
+.disha-destination-intel-head p{margin:0;color:#7a887e;font-size:10px;line-height:1.5}
+.disha-destination-intel-head>span{padding:5px 8px;border-radius:99px;background:#e8f0e8;color:#55715a;font-size:8px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.disha-destination-intel-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.disha-destination-intel-card{min-width:0;overflow:hidden;border:1px solid #e3eae3;border-radius:12px;background:#fff}
+.disha-destination-intel-card>img{width:100%;height:90px;object-fit:cover}
+.disha-destination-intel-copy{display:grid;gap:5px;padding:10px}
+.disha-destination-intel-copy>small{color:#859187;font-size:9px}
+.disha-destination-intel-copy>strong{color:#294535;font:500 17px Georgia,serif}
+.disha-destination-intel-copy>p{min-height:28px;margin:0;color:#6e7e72;font-size:9px;line-height:1.5}
+.disha-destination-intel-copy>span{color:#89958b;font-size:8px}
+.disha-destination-intel-copy>button{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:4px;padding:8px 7px;border:1px solid #dbe6dc;border-radius:8px;background:#f2f6f1;color:#315b43;font-size:9px;font-weight:750;cursor:pointer}
+.disha-destination-intel-copy>button:hover{background:#e7f0e7}
+.disha-destination-intel-note{display:block;margin-top:12px;color:#89948b;font-size:8px;line-height:1.55}
+@media(max-width:520px){.disha-destination-intel{padding:11px}.disha-destination-intel-grid{grid-template-columns:1fr}.disha-destination-intel-card{display:grid;grid-template-columns:100px minmax(0,1fr)}.disha-destination-intel-card>img{height:100%;min-height:125px}.disha-destination-intel-copy>p{min-height:0}}
