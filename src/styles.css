@@ -2433,3 +2433,25 @@ a, button { touch-action: manipulation; }
 .journey-carousel-section .tour-route-stops .route-end { color: #34483d; }
 .journey-carousel-section .tour-card-section-label { color: #5b6258; }
 .journey-carousel-section .tour-card-departure small { color: #5d665e; }
+
+/* Additional WCAG AA text contrast corrections across public discovery pages. */
+.brand-copy small { color: #56645b; }
+.journey-carousel-foot { color: #536158; }
+.offer-copy > .eyebrow { color: #536258; }
+.offer-copy > p { color: #4f5d54; }
+.offer-price del { color: #62685f; }
+.countdown-label, .countdown-units small { color: #536158; }
+.destination-overview .eyebrow,
+.destination-guide-lead > .eyebrow,
+.destination-intelligence-heading > .eyebrow,
+.destination-season-panel .eyebrow { color: #536258; }
+.destination-guide-notes article > span { color: #75552e; }
+.experience-hero > div:first-child > .eyebrow,
+.experience-details > div > .eyebrow { color: #536258; }
+.experience-points b { color: #526b57; }
+.experience-points p { color: #4f5d54; }
+.trip-planner-section-head p,
+.trip-planner-empty span,
+.trip-planner-form-grid small,
+.trip-planner-preview > p,
+.trip-planner-preview-top > .eyebrow { color: #536158; }
