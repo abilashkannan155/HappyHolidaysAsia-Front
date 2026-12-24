@@ -16,6 +16,7 @@ export type Tour = {
   reviewCount: number;
   image: string;
   imageAlt: string;
+  gallery?: { url: string; altText: string }[];
   tag?: string;
   departure?: string;
   offerEndsAt?: string;
