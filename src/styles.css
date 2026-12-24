@@ -1688,3 +1688,57 @@ body { color:var(--ink); background:var(--canvas); }
 .destination-discovery-cta p{color:var(--muted);font-size:14px;line-height:1.8;margin:0}
 @media(max-width:800px){.destination-region-explorer{align-items:flex-start;flex-direction:column;gap:15px}.destination-country-select{width:100%;justify-content:space-between}.destination-country-select select{flex:1}.destination-discovery-cta{align-items:flex-start;flex-direction:column;margin-top:52px}}
 @media(max-width:520px){.destination-region-chips{flex-wrap:nowrap;max-width:100%;overflow-x:auto;padding-bottom:4px}.destination-region-chips button{flex:0 0 auto}.destination-results-meta{flex-wrap:wrap}.destination-sort{order:3;width:100%;justify-content:flex-end}}
+
+
+/* Disha AI — movable travel-planning companion */
+.disha-launcher{position:fixed;z-index:1200;right:24px;bottom:26px;display:flex;align-items:center;gap:11px;padding:11px 17px 11px 11px;border:1px solid #ffffff35;border-radius:999px;background:#173d30;color:#fff;box-shadow:0 14px 40px #102a2040;text-align:left;cursor:pointer}
+.disha-launcher-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;background:#d9a58b;color:#173d30}
+.disha-launcher strong,.disha-launcher small{display:block}.disha-launcher strong{font-size:13px}.disha-launcher small{margin-top:3px;color:#d9e5dc;font-size:10px}
+.disha-online-dot{width:7px;height:7px;display:inline-block;border-radius:50%;background:#75d69a;box-shadow:0 0 0 3px #75d69a22}
+.disha-launcher>.disha-online-dot{margin-left:5px}
+.disha-panel{position:fixed;z-index:1201;right:24px;bottom:24px;width:min(410px,calc(100vw - 28px));height:min(720px,calc(100dvh - 42px));display:flex;flex-direction:column;overflow:hidden;border:1px solid #dfe7df;border-radius:19px;background:#fbfcf9;color:#20382d;box-shadow:0 24px 80px #102a2040}
+.disha-panel.is-minimized{height:auto}
+.disha-header{display:flex;align-items:center;gap:10px;padding:13px 14px;background:#173d30;color:#fff;cursor:move;touch-action:none;user-select:none}
+.disha-avatar{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:#d9a58b;color:#173d30}
+.disha-heading{flex:1;min-width:0}.disha-heading strong{font:600 16px Georgia,serif}.disha-heading strong span{color:#efb99d;font:600 10px Arial,sans-serif;letter-spacing:.12em}.disha-heading small{display:block;margin-top:4px;color:#d3e0d6;font-size:10px}
+.disha-header button{width:29px;height:29px;display:grid;place-items:center;border:0;border-radius:50%;background:#ffffff18;color:#fff;cursor:pointer}
+.disha-drag-hint{color:#c9d8cd;display:grid;place-items:center}
+.disha-welcome-strip{display:flex;align-items:center;gap:8px;padding:9px 15px;border-bottom:1px solid #e8ede7;color:#728077;font-size:10px}
+.disha-chat-body{flex:1;min-height:0;overflow-y:auto;padding:13px 13px 8px}
+.disha-messages{display:flex;flex-direction:column;gap:10px}
+.disha-message{display:flex;align-items:flex-start;gap:7px;max-width:94%}
+.disha-message>span{flex:0 0 23px;width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:#e5eee7;color:#244f3a;font-size:9px;font-weight:700}
+.disha-message p{margin:0;padding:10px 12px;border-radius:4px 13px 13px 13px;background:#eef2ec;color:#46564c;font-size:11px;line-height:1.65}
+.disha-message.traveller{align-self:flex-end;flex-direction:row-reverse}
+.disha-message.traveller>span{background:#244f3a;color:#fff}
+.disha-message.traveller p{border-radius:13px 4px 13px 13px;background:#244f3a;color:#fff}
+.disha-quick-prompts{display:flex;gap:6px;overflow-x:auto;padding:12px 0 9px}
+.disha-quick-prompts button{flex:0 0 auto;padding:7px 10px;border:1px solid #dce5dc;border-radius:999px;background:#fff;color:#45604f;font-size:10px;cursor:pointer}
+.disha-planner-toggle{width:100%;display:flex;align-items:center;gap:8px;padding:10px 11px;border:1px solid #e1e8df;border-radius:10px;background:#fff;color:#244f3a;font-size:11px;font-weight:700;text-align:left;cursor:pointer}
+.disha-planner-toggle svg:last-child{margin-left:auto}
+.disha-planner{display:grid;gap:10px;padding:12px 0}
+.disha-planner label{display:grid;gap:5px;min-width:0}
+.disha-planner label>span{display:flex;align-items:center;gap:5px;color:#65746a;font-size:10px;font-weight:650}
+.disha-planner select,.disha-planner input{width:100%;min-width:0;height:36px;padding:0 9px;border:1px solid #dfe6dd;border-radius:8px;background:#fff;color:#283c31;font:inherit;font-size:11px}
+.disha-field-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.disha-plan-button{height:39px;display:flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;background:#d9a58b;color:#173d30;font-size:11px;font-weight:750;cursor:pointer}
+.disha-matches{display:grid;gap:8px;padding:7px 0 12px}
+.disha-match-heading{display:flex;justify-content:space-between;align-items:center;font-size:11px}
+.disha-match-heading button{border:0;background:none;color:#8b5b43;font-size:10px;cursor:pointer}
+.disha-match-card{display:grid;grid-template-columns:76px 1fr;gap:10px;padding:8px;border:1px solid #e2e9e0;border-radius:10px;background:#fff}
+.disha-match-card>img{width:76px;height:84px;object-fit:cover;border-radius:7px}
+.disha-match-card>div{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.disha-match-card strong{font:600 12px Georgia,serif}.disha-match-card small{color:#758177;font-size:9px}.disha-match-card b{font-size:10px;color:#244f3a}
+.disha-match-card button{display:flex;align-items:center;gap:4px;margin-top:auto;padding:0;border:0;background:none;color:#9b6047;font-size:10px;font-weight:700;cursor:pointer}
+.disha-no-match{margin:0;color:#758177;font-size:11px;line-height:1.6}
+.disha-composer{display:flex;gap:8px;padding:10px 12px;border-top:1px solid #e4eae2;background:#fff}
+.disha-composer input{flex:1;min-width:0;height:39px;padding:0 12px;border:1px solid #e0e7de;border-radius:999px;outline:none;font:inherit;font-size:11px}
+.disha-composer input:focus{border-color:#789582}
+.disha-composer button{width:39px;height:39px;display:grid;place-items:center;border:0;border-radius:50%;background:#244f3a;color:#fff;cursor:pointer}
+.disha-composer button:disabled{opacity:.4;cursor:not-allowed}
+.disha-footer-actions{display:flex;justify-content:space-between;gap:8px;padding:9px 13px;background:#f0f4ef}
+.disha-footer-actions button,.disha-footer-actions a,.disha-footer-actions span{display:flex;align-items:center;gap:6px;border:0;background:none;color:#31513e;text-decoration:none;font-size:10px;font-weight:700}
+.disha-footer-actions button,.disha-footer-actions a{cursor:pointer}
+.disha-footer-actions a{color:#198454}
+.disha-disclaimer{margin:0;padding:0 13px 10px;background:#f0f4ef;color:#7c887e;font-size:9px;line-height:1.5}
+@media(max-width:520px){.disha-launcher{right:13px;bottom:14px;padding:9px 13px 9px 9px}.disha-panel{right:7px;bottom:7px;width:calc(100vw - 14px);height:min(760px,calc(100dvh - 14px));border-radius:15px}.disha-field-row{gap:7px}.disha-header{padding:11px}.disha-footer-actions{padding:8px 10px}.disha-footer-actions button,.disha-footer-actions a,.disha-footer-actions span{font-size:9px}}
