@@ -335,7 +335,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
  .main-nav>button,.nav-dropdown>button { padding:12px 5px;font-size:12px;width:100%; }
  .nav-dropdown { height:auto;display:block; }
  .dropdown-panel { position:static;display:none;box-shadow:none;border:0;padding:0 0 10px 12px; }
- .nav-dropdown:focus-within .dropdown-panel { display:grid; }
+ 
  .header-actions { gap:5px; }
  .locale-select,.account-btn,.header-cta { display:none; }
  .menu-toggle,.mobile-locale { display:grid; }
@@ -664,7 +664,7 @@ body { color:var(--ink); background:var(--canvas); }
 @media(max-width:760px) {
  .nav-dropdown { display:block;height:auto; }
  .dropdown-panel.mega-menu { display:none; position:static; transform:none; width:100%; min-width:0; padding:12px; border:0; border-radius:10px; box-shadow:none; background:#f5f7f3; grid-template-columns:1fr 1fr; gap:10px; margin:5px 0 10px; }
- .nav-dropdown:hover .dropdown-panel.mega-menu,.nav-dropdown:focus-within .dropdown-panel.mega-menu { display:grid; }
+ 
  .mega-menu-intro { grid-column:1/-1; padding:4px 5px 12px; }
  .mega-menu-intro>strong { font-size:19px; }
  .mega-menu-intro p { font-size:11px; }
