@@ -1,0 +1,24 @@
+{
+  "id": "/",
+  "name": "Happy Holidays Asia",
+  "short_name": "Happy Holidays",
+  "description": "Thoughtful holidays, meaningful group journeys and trips shaped around you.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8faf8",
+  "theme_color": "#f8faf8",
+  "orientation": "portrait-primary",
+  "categories": [
+    "travel",
+    "lifestyle"
+  ],
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
