@@ -671,3 +671,74 @@ body { color:var(--ink); background:var(--canvas); }
  .mega-menu-group>small { font-size:8px; }
  .mega-menu-group>button { font-size:11px;padding:8px 6px; }
 }
+
+
+/* Travel catalogue and itinerary reading experience */
+.inner-page { padding-top:76px; padding-bottom:100px; }
+.page-intro { max-width:760px; margin-bottom:34px; }
+.page-intro h1 { font-size:clamp(42px,5.5vw,68px); line-height:1.02; letter-spacing:-.07em; color:#20382d; margin:12px 0 14px; }
+.page-intro p { max-width:620px; font-size:16px; line-height:1.75; color:#718077; }
+.catalog-toolbar { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:center; padding:16px; background:#fff; border:1px solid #e7ebe4; border-radius:16px; box-shadow:0 10px 30px #173b2b0a; }
+.catalog-search { min-height:50px; display:flex; align-items:center; gap:12px; padding:0 15px; border:1px solid #e6ebe4; border-radius:10px; color:#64806c; }
+.catalog-search input { width:100%; min-width:0; border:0; outline:0; background:transparent; color:#2d4034; font-size:13px; }
+.catalog-search input::placeholder { color:#9aa59b; }
+.catalog-search button { border:0; background:none; color:#7a887e; display:grid; place-items:center; }
+.sort-control { min-height:50px; display:flex; align-items:center; gap:10px; padding:0 14px; border:1px solid #e6ebe4; border-radius:10px; color:#55735e; }
+.sort-control select { border:0; outline:0; background:transparent; color:#3b5142; font-size:12px; }
+.filter-chips { display:flex; gap:8px; flex-wrap:wrap; padding:20px 0 12px; }
+.filter-chips button { border:1px solid #e1e8df; background:#fff; color:#607065; border-radius:999px; padding:10px 15px; font-size:11px; font-weight:650; transition:background .18s,border-color .18s,color .18s; }
+.filter-chips button:hover { border-color:#a9c1ad; color:#1d563d; }
+.filter-chips button.active { background:#1b4d39; border-color:#1b4d39; color:#fff; }
+.result-count { color:#7e8a80; font-size:11px; padding:7px 0 18px; }
+.catalog-grid { row-gap:22px; }
+.catalog-grid .tour-image-button { height:230px; }
+.empty-state { border:1px dashed #cbd9cc; background:#f5f7f2; padding:75px 20px; }
+.detail-page { padding-top:36px; }
+.back-link { font-size:12px; padding:12px 0 20px; }
+.detail-hero { height:clamp(380px,40vw,540px); border-radius:20px; }
+.detail-title { left:clamp(24px,5vw,58px); bottom:clamp(24px,4vw,48px); }
+.detail-title h1 { max-width:760px; font-size:clamp(42px,5.6vw,72px); letter-spacing:-.07em; }
+.detail-title>span { font-size:11px; letter-spacing:.16em; }
+.detail-title p { font-size:13px; }
+.detail-layout { grid-template-columns:minmax(0,1fr) 360px; gap:clamp(32px,6vw,86px); padding:54px clamp(0px,2vw,28px) 0; }
+.detail-content h2 { font-size:27px; margin:42px 0 20px; }
+.detail-lead { font-size:19px; line-height:1.8; color:#53655a; }
+.itinerary>div { grid-template-columns:86px 1fr; gap:20px; padding:20px 0; }
+.itinerary>div>span { font-size:11px; }
+.itinerary section strong { font-size:15px; color:#30483a; }
+.itinerary section p { font-size:13px; line-height:1.65; color:#7a877e; }
+.included-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+.included-grid span { display:flex; align-items:flex-start; gap:9px; font-size:12px; line-height:1.5; color:#53665a; }
+.included-grid svg { flex:0 0 auto; color:#477b55; }
+.good-to-know { display:flex; gap:12px; align-items:flex-start; padding:17px; background:#f0f5ef; border-radius:12px; color:#52705a; }
+.good-to-know p { margin:0; font-size:12px; line-height:1.7; }
+.booking-panel { position:sticky; top:112px; align-self:start; padding:24px; border:1px solid #e5eae3; border-radius:17px; background:#fff; box-shadow:0 16px 45px #173b2b0b; }
+.booking-price small,.booking-price span { color:#839087; font-size:11px; }
+.booking-price strong { display:block; margin:7px 0 2px; font-size:35px; letter-spacing:-.06em; color:#1e503a; }
+.booking-price del { display:block; margin-top:5px; color:#a0aaa1; font-size:12px; }
+.full-btn { width:100%; min-height:51px; margin-top:18px; }
+.booking-note { display:flex; align-items:flex-start; gap:8px; color:#879289; font-size:11px; line-height:1.55; }
+@media(max-width:900px) {
+ .detail-layout { grid-template-columns:1fr; gap:28px; }
+ .booking-panel { position:static; }
+}
+@media(max-width:760px) {
+ .inner-page { padding-top:48px; padding-bottom:70px; }
+ .page-intro { margin-bottom:25px; }
+ .page-intro h1 { font-size:clamp(38px,11vw,54px); }
+ .page-intro p { font-size:14px; }
+ .catalog-toolbar { grid-template-columns:1fr; padding:12px; gap:9px; }
+ .catalog-search,.sort-control { min-height:48px; }
+ .filter-chips { flex-wrap:nowrap; overflow-x:auto; padding:16px 0 12px; margin-inline:-2px; scrollbar-width:thin; }
+ .filter-chips button { flex:0 0 auto; }
+ .catalog-grid .tour-image-button { height:225px; }
+ .detail-page { padding-top:18px; padding-bottom:70px; }
+ .detail-hero { height:430px; border-radius:14px; }
+ .detail-title h1 { font-size:clamp(38px,10vw,52px); }
+ .detail-title p { flex-wrap:wrap; font-size:11px; }
+ .detail-layout { padding:30px 0 0; }
+ .detail-content h2 { font-size:23px; margin:34px 0 16px; }
+ .detail-lead { font-size:16px; }
+ .included-grid { grid-template-columns:1fr; }
+ .booking-panel { padding:20px; }
+}
