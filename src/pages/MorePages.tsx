@@ -68,17 +68,28 @@ export function ServicePage({ kind, onEnquire }: { kind: "corporate" | "educatio
 export function DestinationTours({ name, onTour, onNavigate }: { name: string; onTour: (tour: Tour) => void; onNavigate:(view:string)=>void }) {
   const [query,setQuery]=useState("");
   const [category,setCategory]=useState("All journeys");
-  const matches=tours.filter(t=>(t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===name.toLowerCase())&&(category==="All journeys"||t.category===category)&&[t.title,t.summary,t.location,t.country].join(" ").toLowerCase().includes(query.toLowerCase()));
-  const availableCategories=Array.from(new Set(tours.filter(t=>t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===name.toLowerCase()).map(t=>t.category)));
+  const [result,setResult]=useState<TourPage>({items:[],page:1,pageSize:48,totalItems:0,totalPages:1});
+  const [loading,setLoading]=useState(true);
+  const [source,setSource]=useState<"api"|"demo">("demo");
+  useEffect(()=>{
+    const controller=new AbortController();
+    setLoading(true);
+    getPublicTours({page:1,pageSize:48,search:query.trim(),category,destination:name,sort:"recommended"},controller.signal)
+      .then(response=>{if(!controller.signal.aborted&&response.page){setResult(response.page);setSource(response.source);}})
+      .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
+    return ()=>controller.abort();
+  },[name,query,category]);
+  const availableCategories=Array.from(new Set(tours.filter(t=>(t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===name.toLowerCase())).map(t=>t.category)));
   return <main className="inner-page page-wrap destination-detail-page">
     <button className="destination-back" onClick={()=>onNavigate("destinations")}>← All destinations</button>
     <div className="destination-detail-heading"><span className="eyebrow">DESTINATION GUIDE</span><h1>{name}, waiting to be discovered.</h1><p>Explore available sample journeys, or ask our specialists to create a route around your interests.</p></div>
-    <div className="destination-package-toolbar"><label className="destination-search"><MagnifyingGlass/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={"Search journeys in "+name} aria-label={"Search journeys in "+name}/>{query&&<button onClick={()=>setQuery("")} aria-label="Clear search"><X/></button>}</label><label className="destination-category-filter"><span>Travel style</span><select value={category} onChange={e=>setCategory(e.target.value)}><option>All journeys</option>{availableCategories.map(x=><option key={x}>{x}</option>)}</select></label></div>
-    <div className="destination-results-meta"><span>{matches.length} sample journeys</span><span>Availability and prices require confirmation</span></div>
-    {matches.length?<div className="tour-grid">{matches.map(t=><TourCard key={t.id} tour={t} onOpen={onTour}/>)}</div>:<div className="empty-state"><MapPin size={32}/><h3>No matching sample journeys</h3><p>We can still help plan a journey in {name} around your dates and preferences.</p><button className="btn btn-dark" onClick={()=>onNavigate("custom")}>Request a custom itinerary <ArrowUpRight/></button></div>}
+    <div className="destination-package-toolbar"><label className="destination-search"><MagnifyingGlass/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={"Search journeys in "+name} aria-label={"Search journeys in "+name}/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label="Clear search"><X/></button>}</label><label className="destination-category-filter"><span>Travel style</span><select value={category} onChange={e=>setCategory(e.target.value)}><option>All journeys</option>{availableCategories.map(x=><option key={x}>{x}</option>)}</select></label></div>
+    <div className="destination-results-meta"><span>{loading?"Finding journeys…":`${result.totalItems} journeys`}</span><span>{source==="demo"?"Preview catalogue":"Published journeys"} · Availability and prices require confirmation</span></div>
+    {loading?<div className="catalog-loading" role="status" aria-label="Loading destination journeys"><span/><span/><span/></div>
+    :result.items.length?<div className="tour-grid">{result.items.map(t=><TourCard key={t.id} tour={t} onOpen={onTour}/>)}</div>
+    :<div className="empty-state"><MapPin size={32}/><h3>No matching journeys</h3><p>We can still help plan a journey in {name} around your dates and preferences.</p><button className="btn btn-dark" onClick={()=>onNavigate("custom")}>Request a custom itinerary <ArrowUpRight/></button></div>}
   </main>;
 }
-
 export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
   return <main className="inner-page page-wrap"><div className="page-intro"><span className="eyebrow">INFORMATION</span><h1>{kind === "privacy" ? "Your information matters." : "A few things to know before you go."}</h1><p>{kind === "privacy" ? "We use enquiry and booking details to respond to travel requests and deliver services. Final privacy terms must be approved before launch." : "Package inclusions, availability, payment schedules, cancellations and refunds are confirmed in the customer quotation and booking terms."}</p></div></main>;
 }
