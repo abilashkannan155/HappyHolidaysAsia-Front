@@ -1649,3 +1649,22 @@ body { color:var(--ink); background:var(--canvas); }
 .detail-route-selected em{color:#788178;font-size:9px;font-style:normal}
 .detail-route-disclaimer{margin:0;color:#92978f;font-size:9px;line-height:1.7}
 @media(max-width:700px){.detail-route-explorer-heading{align-items:flex-start;flex-direction:column}.detail-route-map-caption{align-items:flex-start;flex-direction:column}.detail-route-stop-list button{min-width:135px}.detail-route-map svg{min-height:145px}}
+
+
+/* Destination intelligence — seasonal context and practical orientation */
+.destination-intelligence{padding:76px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);scroll-margin-top:80px}
+.destination-intelligence-heading{max-width:720px;margin-bottom:38px}
+.destination-intelligence-heading h2{font:400 clamp(34px,4.5vw,58px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:14px 0}
+.destination-intelligence-heading>p,.destination-season-panel>div>p{color:var(--muted);font-size:14px;line-height:1.8}
+.destination-season-panel{display:grid;grid-template-columns:.72fr 1.28fr;gap:42px;padding:32px;background:#f5f3ed;border-radius:16px}
+.destination-season-panel h3,.destination-essentials-title h3{font:400 29px/1.15 Georgia,serif;margin:13px 0}
+.destination-season-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.destination-season-cards article,.destination-essential-grid article{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px}
+.destination-season-cards article>span,.destination-essential-grid article>span{display:block;color:var(--coral-dark);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.destination-season-cards article strong{display:block;margin:12px 0 8px;font:400 19px Georgia,serif;color:var(--ink)}
+.destination-season-cards article p,.destination-essential-grid article p{margin:0;color:var(--muted);font-size:12px;line-height:1.75}
+.destination-essentials{display:grid;grid-template-columns:.72fr 1.28fr;gap:42px;margin-top:54px}
+.destination-essential-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.destination-intelligence-disclaimer{margin:24px 0 0;color:var(--muted);font-size:11px;line-height:1.7}
+@media(max-width:800px){.destination-intelligence{padding:54px 0}.destination-season-panel,.destination-essentials{grid-template-columns:1fr;gap:20px}.destination-season-panel{padding:22px}.destination-essentials{margin-top:38px}}
+@media(max-width:520px){.destination-season-cards,.destination-essential-grid{grid-template-columns:1fr}.destination-season-cards article,.destination-essential-grid article{padding:17px}}
