@@ -76,7 +76,7 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire, initialC
       const matched=terms.filter(term=>text.includes(term));
       const budgetFits=catalogueTours.filter(t=>budget==="Flexible"||(budget==="Under ₹15,000"&&t.price<15000)||(budget==="₹15,000–₹35,000"&&t.price>=15000&&t.price<=35000)||(budget==="₹35,000–₹75,000"&&t.price>35000&&t.price<=75000)||(budget==="₹75,000+"&&t.price>75000));
       const styleFits=catalogueTours.filter(t=>travelStyle==="Any style"||t.category.toLowerCase().includes(travelStyle.toLowerCase())||(travelStyle==="Adventure"&&/bike|adventure|nature/i.test(t.title+" "+t.summary)));
-      const durationFits=catalogueTours.filter(t=>{const days=Number((t.duration.match(/\\d+/)||[])[0]||0);return tripLength==="Any duration"||(tripLength==="1–3 days"&&days>=1&&days<=3)||(tripLength==="4–6 days"&&days>=4&&days<=6)||(tripLength==="7+ days"&&days>=7);});
+      const durationFits=catalogueTours.filter(t=>{const days=Number((t.duration.match(/\d+/)||[])[0]||0);return tripLength==="Any duration"||(tripLength==="1–3 days"&&days>=1&&days<=3)||(tripLength==="4–6 days"&&days>=4&&days<=6)||(tripLength==="7+ days"&&days>=7);});
       const score=matched.length*3+(budgetFits.length?2:0)+(styleFits.length?2:0)+(durationFits.length?1:0)+(catalogueTours.length?1:0);
       const reason=matched.length? "Matches your "+interest.toLowerCase()+" interests":budgetFits.length? "Has sample journeys in your budget range":"Explore this destination's sample experiences";
       return {...place,catalogueTours,score,reason};
