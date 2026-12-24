@@ -2262,3 +2262,24 @@ a, button { touch-action: manipulation; }
 .disha-compare>small{display:block;margin-top:10px;color:#89948b;font-size:8px;line-height:1.5}
 .disha-match-actions button[aria-pressed="true"]{border-color:#b7d1b9;background:#eaf3e9;color:#2e6640}
 @media(max-width:520px){.disha-compare{padding:10px}.disha-compare-table{min-width:490px}}
+
+
+/* Disha activity discovery */
+.disha-activity-discovery{margin:14px 0 18px;padding:15px;border:1px solid #e2e9e2;border-radius:15px;background:#fbfcfa}
+.disha-activity-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.disha-activity-head>div{display:grid;gap:5px}
+.disha-activity-head strong{color:#294535;font-size:12px}
+.disha-activity-head p{margin:0;color:#7a887e;font-size:10px;line-height:1.5}
+.disha-activity-head>span{padding:5px 8px;border-radius:99px;background:#e8f0e8;color:#55715a;font-size:8px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.disha-activity-list{display:grid;gap:8px}
+.disha-activity-item{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:10px;padding:11px;border:1px solid #e8eee8;border-radius:10px;background:#fff}
+.disha-activity-index{color:#9aa79c;font:500 12px Georgia,serif}
+.disha-activity-item>div{min-width:0}
+.disha-activity-item>div>strong{display:block;color:#304a37;font-size:11px;line-height:1.4}
+.disha-activity-item>div>p{margin:4px 0;color:#77847a;font-size:9px;line-height:1.5}
+.disha-activity-item>div>small{color:#97a198;font-size:8px}
+.disha-activity-item>button{padding:7px 9px;border:1px solid #dce7dc;border-radius:8px;background:#f3f7f2;color:#315b43;font-size:9px;font-weight:750;white-space:nowrap;cursor:pointer}
+.disha-activity-item>button:hover{background:#e7f0e7}
+.disha-activity-empty{margin:0;padding:14px;border-radius:9px;background:#fff;color:#7c887e;font-size:10px;line-height:1.5}
+.disha-activity-disclaimer{display:block;margin-top:11px;color:#89948b;font-size:8px;line-height:1.55}
+@media(max-width:520px){.disha-activity-discovery{padding:11px}.disha-activity-item{grid-template-columns:24px minmax(0,1fr)}.disha-activity-item>button{grid-column:2;justify-self:start}}
