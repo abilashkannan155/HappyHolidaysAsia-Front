@@ -2057,3 +2057,8 @@ a, button { touch-action: manipulation; }
     transition-duration: .01ms !important;
   }
 }
+
+
+.destination-editorial-copy .destination-see-journeys{margin-left:10px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff}
+.destination-editorial-copy .destination-see-journeys:hover{background:rgba(255,255,255,.22)}
+@media(max-width:620px){.destination-editorial-copy .destination-see-journeys{margin:10px 0 0}}
