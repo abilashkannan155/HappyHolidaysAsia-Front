@@ -24,6 +24,9 @@ export type Tour = {
   highlights: string[];
   itinerary: { day: string; title: string; detail: string }[];
   includes: string[];
+  /** Temporary client-side enquiry prefill; not part of published tour data. */
+  preferredTravelDate?: string;
+  preferredTravellers?: string;
 };
 
 export type MediaAsset = {
