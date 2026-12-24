@@ -1,35 +1,65 @@
-import { useMemo, useState } from "react";
-import { MagnifyingGlass, SlidersHorizontal, X } from "@phosphor-icons/react";
-import { tours, categories, type Tour, type TourCategory } from "../data";
+import { useEffect, useState } from "react";
+import { MagnifyingGlass, SlidersHorizontal, X, ArrowLeft, ArrowRight } from "@phosphor-icons/react";
+import { categories, type Tour, type TourCategory } from "../data";
 import TourCard from "../components/TourCard";
+import { getPublicTours, type TourPage } from "../services/contentService";
 
 export default function ToursPage({ onTour, category }: { onTour: (tour: Tour) => void; category?: string }) {
   const [query, setQuery] = useState("");
   const [selected, setSelected] = useState(category ?? "All journeys");
-  const [sort, setSort] = useState("recommended");
+  const [sort, setSort] = useState<"recommended" | "price-low" | "price-high" | "rating">("recommended");
+  const [page, setPage] = useState(1);
+  const [result, setResult] = useState<TourPage>({ items: [], page: 1, pageSize: 9, totalItems: 0, totalPages: 1 });
+  const [loading, setLoading] = useState(true);
+  const [source, setSource] = useState<"api" | "demo">("demo");
+  const [failed, setFailed] = useState(false);
 
-  const filtered = useMemo(() => tours
-    .filter(tour => (selected === "All journeys" || tour.category === selected)
-      && [tour.title, tour.location, tour.country, tour.summary].join(" ").toLowerCase().includes(query.toLowerCase()))
-    .sort((a, b) => sort === "price-low" ? a.price - b.price
-      : sort === "price-high" ? b.price - a.price
-      : sort === "rating" ? b.rating - a.rating : 0), [query, selected, sort]);
+  useEffect(() => {
+    const controller = new AbortController();
+    setLoading(true);
+    setFailed(false);
+    getPublicTours({ page, pageSize: 9, search: query.trim(), category: selected as TourCategory | "All journeys", sort }, controller.signal)
+      .then(response => {
+        if (!controller.signal.aborted && response.page) {
+          setResult(response.page);
+          setSource(response.source);
+          setFailed(false);
+        }
+      })
+      .catch(() => {
+        if (!controller.signal.aborted) setFailed(true);
+      })
+      .finally(() => { if (!controller.signal.aborted) setLoading(false); });
+    return () => controller.abort();
+  }, [page, query, selected, sort]);
 
-  const chooseCategory = (value: string) => setSelected(value);
+  const resetPage = () => setPage(1);
+  const changeCategory = (value: string) => { setSelected(value); resetPage(); };
+  const changeQuery = (value: string) => { setQuery(value); resetPage(); };
+  const changeSort = (value: typeof sort) => { setSort(value); resetPage(); };
 
   return (
     <main className="inner-page page-wrap">
       <div className="page-intro"><span className="eyebrow">THE WORLD, WELL ARRANGED</span><h1>{category ?? "Find your next journey."}</h1><p>Explore thoughtfully planned holidays, independent travel and journeys made for every kind of traveller.</p></div>
       <div className="catalog-toolbar">
-        <label className="catalog-search"><MagnifyingGlass /><input value={query} onChange={event => setQuery(event.target.value)} placeholder="Search destinations, experiences or trips..." />{query && <button onClick={() => setQuery("")} aria-label="Clear search"><X /></button>}</label>
-        <label className="sort-control"><SlidersHorizontal /><select value={sort} onChange={event => setSort(event.target.value)}><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label>
+        <label className="catalog-search"><MagnifyingGlass /><input value={query} onChange={event => changeQuery(event.target.value)} placeholder="Search destinations, experiences or trips..." aria-label="Search journeys"/>{query && <button type="button" onClick={() => changeQuery("")} aria-label="Clear search"><X /></button>}</label>
+        <label className="sort-control"><SlidersHorizontal /><select value={sort} onChange={event => changeSort(event.target.value as typeof sort)} aria-label="Sort journeys"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label>
       </div>
       <div className="filter-chips" aria-label="Filter by travel category">
-        <button className={selected === "All journeys" ? "active" : ""} onClick={() => chooseCategory("All journeys")}>All journeys</button>
-        {categories.map(item => <button key={item.name} className={selected === item.name ? "active" : ""} onClick={() => chooseCategory(item.name)}>{item.name}</button>)}
+        <button type="button" className={selected === "All journeys" ? "active" : ""} aria-pressed={selected === "All journeys"} onClick={() => changeCategory("All journeys")}>All journeys</button>
+        {categories.map(item => <button type="button" key={item.name} className={selected === item.name ? "active" : ""} aria-pressed={selected === item.name} onClick={() => changeCategory(item.name)}>{item.name}</button>)}
       </div>
-      <div className="result-count" aria-live="polite">{filtered.length} journeys to explore</div>
-      {filtered.length ? <div className="tour-grid catalog-grid">{filtered.map(tour => <TourCard key={tour.id} tour={tour} onOpen={onTour} />)}</div> : <div className="empty-state"><MagnifyingGlass size={34} /><h3>No journeys found</h3><p>Try a different destination or category.</p><button className="btn btn-dark" onClick={() => { setQuery(""); setSelected("All journeys"); }}>Clear filters</button></div>}
+      <div className="result-count" aria-live="polite">{loading ? "Finding journeys…" : `${result.totalItems} journeys to explore`}{!loading && source === "demo" && <span> · Preview catalogue</span>}</div>
+      {failed ? <div className="empty-state" role="alert"><h3>We could not load journeys</h3><p>Please try again. Your search filters will be kept.</p><button className="btn btn-dark" onClick={() => setPage(current => current)}>Try again</button></div>
+      : loading ? <div className="catalog-loading" role="status" aria-label="Loading journeys"><span/><span/><span/></div>
+      : result.items.length ? <>
+        <div className="tour-grid catalog-grid">{result.items.map(tour => <TourCard key={tour.id} tour={tour} onOpen={onTour} />)}</div>
+        {result.totalPages > 1 && <nav className="catalog-pagination" aria-label="Journey result pages">
+          <button type="button" disabled={page <= 1 || loading} onClick={() => { setPage(current => Math.max(1, current - 1)); window.scrollTo({top:0,behavior:"smooth"}); }}><ArrowLeft/> Previous</button>
+          <span>Page <strong>{result.page}</strong> of <strong>{result.totalPages}</strong></span>
+          <button type="button" disabled={page >= result.totalPages || loading} onClick={() => { setPage(current => Math.min(result.totalPages, current + 1)); window.scrollTo({top:0,behavior:"smooth"}); }}>Next <ArrowRight/></button>
+        </nav>}
+      </> : <div className="empty-state"><MagnifyingGlass size={34} /><h3>No journeys found</h3><p>Try a different destination or category.</p><button className="btn btn-dark" onClick={() => { changeQuery(""); changeCategory("All journeys"); }}>Clear filters</button></div>}
     </main>
   );
 }
