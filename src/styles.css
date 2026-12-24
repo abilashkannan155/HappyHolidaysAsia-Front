@@ -2355,3 +2355,15 @@ a, button { touch-action: manipulation; }
 .disha-budget-ideas p{margin:3px 0;font-size:9px;line-height:1.5;color:#637267}
 .disha-budget-ideas small{font-size:8px;line-height:1.45;color:#879188}
 @media(max-width:520px){.disha-budget-optimiser{padding:11px}.disha-budget-scenario-options{grid-template-columns:1fr}.disha-budget-scenario-options button{padding:10px}.disha-budget-optimiser-heading{align-items:flex-start;flex-direction:column}}
+
+
+/* Disha device-local trip draft controls */
+.disha-draft-restore-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px;padding:12px 13px;border:1px solid #dce8dc;border-radius:11px;background:#f4f8f2}
+.disha-draft-restore-bar>span{display:grid;gap:3px;min-width:0}
+.disha-draft-restore-bar strong{color:#294535;font-size:10px}
+.disha-draft-restore-bar small,.disha-draft-saved-at{color:#7b897e;font-size:9px}
+.disha-draft-restore-bar button,.disha-draft-saved-at button{flex:none;padding:8px 10px;border:1px solid #cddfce;border-radius:8px;background:#fff;color:#315b43;font-size:9px;font-weight:750;cursor:pointer}
+.disha-draft-storage-status{margin:8px 0;padding:8px 10px;border-radius:8px;background:#f1f6ef;color:#526b55;font-size:9px;line-height:1.5}
+.disha-draft-saved-at{display:block;margin:7px 0 12px}
+.disha-draft-saved-at button{margin-left:6px;padding:4px 7px;font-size:8px}
+@media(max-width:520px){.disha-draft-restore-bar{align-items:flex-start;flex-direction:column}.disha-draft-restore-bar button{width:100%}}
