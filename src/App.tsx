@@ -8,6 +8,7 @@ import DetailPage from "./pages/DetailPage";
 import TravelHistoryPage from "./pages/TravelHistoryPage";
 import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
 import DishaAssistant from "./components/DishaAssistant";
+import HolidayMatchmaker from "./components/HolidayMatchmaker";
 import type { Tour } from "./data";
 import { submitPublicBookingEnquiry } from "./services/contentService";
 import AdminPage from "./pages/AdminPage";
@@ -54,6 +55,7 @@ export default function App() {
     if (view === "home") return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} onSearch={(filters) => { setHomeSearch(filters); navigate("tours"); }} />;
     if (view === "tours") return <ToursPage key={JSON.stringify(homeSearch)} onTour={openTour} initialQuery={homeSearch.destination} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
     if (view === "destinations") return <DestinationsPage onNavigate={navigate} />;
+    if (view === "matchmaker") return <HolidayMatchmaker onTour={openTour} onNavigate={navigate} />;
     if (view === "categories") return <CategoriesPage onNavigate={navigate} />;
     if (view === "custom") return <SpecialistRequestPage kind="custom" />;
     if (view === "fit-request") return <SpecialistRequestPage kind="fit" />;
