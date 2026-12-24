@@ -2494,3 +2494,17 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
 .destination-results-meta > span,
 .destination-category-filter > span,
 .empty-state > p { color: #4f5d54; }
+
+.destination-guide-source {
+  display: inline-flex;
+  width: fit-content;
+  margin-top: 12px;
+  padding: 7px 10px;
+  border: 1px solid rgba(255,255,255,.58);
+  border-radius: 999px;
+  background: rgba(255,255,255,.92);
+  color: #29483a;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
