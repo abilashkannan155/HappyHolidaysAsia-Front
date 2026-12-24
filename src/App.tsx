@@ -205,7 +205,7 @@ export default function App() {
       <Header locale={locale} setLocale={setLocale} onNavigate={navigate} />
       <Suspense fallback={<div className="page-loading" role="status">Preparing your journey…</div>}>{page}</Suspense>
       <Footer locale={locale} onNavigate={navigate} />
-      {view !== "admin" && <Suspense fallback={null}><DishaAssistant onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} initialContext={dishaContext} /></Suspense>}
+      {view !== "admin" && <Suspense fallback={null}><DishaAssistant locale={locale} onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} initialContext={dishaContext} /></Suspense>}
       <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></button>
       {enquiry.open && <Suspense fallback={null}><EnquiryModal tour={enquiry.tour} initialBrief={enquiry.brief} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} /></Suspense>}
       {partnerDialog && (
