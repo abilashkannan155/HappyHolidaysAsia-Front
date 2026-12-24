@@ -24,7 +24,7 @@ const interfaceTranslations: Record<string, Record<string, string>> = {
     dishaAdults: "Adults", dishaChildren: "Children", dishaTripLength: "Trip length",
     dishaInterests: "What do you enjoy?", dishaBudget: "Budget per person", dishaWhen: "When?",
     dishaBuildPlan: "Build my plan", dishaReviewProposal: "Review complete trip proposal",
-    dishaCompare: "Compare journeys", dishaReadiness: "Trip readiness", dishaDateFlexibility: "Date flexibility",
+    dishaCompare: "Compare journeys", dishaReadiness: "Trip readiness", dishaDateFlexibility: "Date flexibility", mainNavigation: "Main navigation", storyOfTravel: "The Story of Travel", travelJournal: "Travel Journal", destinationGallery: "Destination Gallery", aboutBrand: "About Happy Holidays", travelOffers: "Travel Offers", travelPartners: "Travel Partners", currentOffers: "Current offers", backToTop: "Back to top", dishaQuickKerala: "Explore Kerala", dishaQuickBudget: "Budget ideas", dishaQuickFamily: "Family trip",
   },
   ml: {
     waysToTravel: "യാത്രാ രീതികൾ", matchmaker: "അവധി യാത്ര കണ്ടെത്താം", stories: "കഥകൾ", about: "ഞങ്ങളെക്കുറിച്ച്",
@@ -49,7 +49,7 @@ const interfaceTranslations: Record<string, Record<string, string>> = {
     dishaAdults: "മുതിർന്നവർ", dishaChildren: "കുട്ടികൾ", dishaTripLength: "യാത്രാ ദൈർഘ്യം",
     dishaInterests: "നിങ്ങൾക്ക് ഇഷ്ടമുള്ളത്", dishaBudget: "ഒരാൾക്കുള്ള ബജറ്റ്", dishaWhen: "എപ്പോൾ?",
     dishaBuildPlan: "എന്റെ പ്ലാൻ തയ്യാറാക്കൂ", dishaReviewProposal: "യാത്രാ നിർദ്ദേശം പരിശോധിക്കുക",
-    dishaCompare: "യാത്രകൾ താരതമ്യം ചെയ്യൂ", dishaReadiness: "യാത്രാ തയ്യാറെടുപ്പ്", dishaDateFlexibility: "തീയതി സൗകര്യം",
+    dishaCompare: "യാത്രകൾ താരതമ്യം ചെയ്യൂ", dishaReadiness: "യാത്രാ തയ്യാറെടുപ്പ്", dishaDateFlexibility: "തീയതി സൗകര്യം", mainNavigation: "പ്രധാന നാവിഗേഷൻ", storyOfTravel: "യാത്രയുടെ കഥ", travelJournal: "യാത്രാ ജേർണൽ", destinationGallery: "യാത്രാസ്ഥലങ്ങളുടെ ഗാലറി", aboutBrand: "ഹാപ്പി ഹോളിഡേയ്സിനെക്കുറിച്ച്", travelOffers: "യാത്രാ ഓഫറുകൾ", travelPartners: "യാത്രാ പങ്കാളികൾ", currentOffers: "നിലവിലെ ഓഫറുകൾ", backToTop: "മുകളിലേക്ക് മടങ്ങുക", dishaQuickKerala: "കേരളം കണ്ടെത്തൂ", dishaQuickBudget: "ബജറ്റ് ആശയങ്ങൾ", dishaQuickFamily: "കുടുംബ യാത്ര",
   },
   ar: {
     waysToTravel: "طرق السفر", matchmaker: "مساعد اختيار العطلة", stories: "قصص", about: "من نحن",
@@ -74,7 +74,7 @@ const interfaceTranslations: Record<string, Record<string, string>> = {
     dishaAdults: "البالغون", dishaChildren: "الأطفال", dishaTripLength: "مدة الرحلة",
     dishaInterests: "ما الذي تستمتع به؟", dishaBudget: "الميزانية لكل شخص", dishaWhen: "متى؟",
     dishaBuildPlan: "أنشئ خطتي", dishaReviewProposal: "راجع مقترح الرحلة",
-    dishaCompare: "قارن الرحلات", dishaReadiness: "جاهزية الرحلة", dishaDateFlexibility: "مرونة التواريخ",
+    dishaCompare: "قارن الرحلات", dishaReadiness: "جاهزية الرحلة", dishaDateFlexibility: "مرونة التواريخ", mainNavigation: "التنقل الرئيسي", storyOfTravel: "قصة السفر", travelJournal: "مجلة السفر", destinationGallery: "معرض الوجهات", aboutBrand: "عن هابي هوليديز", travelOffers: "عروض السفر", travelPartners: "شركاء السفر", currentOffers: "العروض الحالية", backToTop: "العودة إلى الأعلى", dishaQuickKerala: "استكشف كيرالا", dishaQuickBudget: "أفكار للميزانية", dishaQuickFamily: "رحلة عائلية",
   },
   hi: {
     waysToTravel: "यात्रा के तरीके", matchmaker: "छुट्टी चुनने में मदद", stories: "कहानियाँ", about: "हमारे बारे में",
@@ -99,7 +99,7 @@ const interfaceTranslations: Record<string, Record<string, string>> = {
     dishaAdults: "वयस्क", dishaChildren: "बच्चे", dishaTripLength: "यात्रा अवधि",
     dishaInterests: "आपको क्या पसंद है?", dishaBudget: "प्रति व्यक्ति बजट", dishaWhen: "कब?",
     dishaBuildPlan: "मेरी योजना बनाएँ", dishaReviewProposal: "यात्रा प्रस्ताव देखें",
-    dishaCompare: "यात्राओं की तुलना करें", dishaReadiness: "यात्रा की तैयारी", dishaDateFlexibility: "तारीखों में लचीलापन",
+    dishaCompare: "यात्राओं की तुलना करें", dishaReadiness: "यात्रा की तैयारी", dishaDateFlexibility: "तारीखों में लचीलापन", mainNavigation: "मुख्य नेविगेशन", storyOfTravel: "यात्रा की कहानी", travelJournal: "यात्रा पत्रिका", destinationGallery: "गंतव्य गैलरी", aboutBrand: "हैप्पी हॉलीडेज़ के बारे में", travelOffers: "यात्रा ऑफ़र", travelPartners: "यात्रा साझेदार", currentOffers: "मौजूदा ऑफ़र", backToTop: "ऊपर जाएँ", dishaQuickKerala: "केरल देखें", dishaQuickBudget: "बजट सुझाव", dishaQuickFamily: "परिवार की यात्रा",
   },
 };
 
