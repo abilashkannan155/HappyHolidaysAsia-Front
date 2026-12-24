@@ -22,7 +22,7 @@ export default function EnquiryModal({ tour, initialBrief, onClose, onSubmit }: 
   tour?: Tour | null;
   initialBrief?: TripBrief;
   onClose: () => void;
-  onSubmit: (payload: EnquiryPayload) => Promise<{ reference?: string }>;
+  onSubmit: (payload: EnquiryPayload) => Promise<{ reference?: string; source: "api" | "demo" }>;
 }) {
   const [step,setStep]=useState<"details"|"review"|"sent">("details");
   const [form,setForm]=useState({name:"",email:"",phone:"",travelDate:tour?.preferredTravelDate ?? "",adults:tour?.preferredTravellers ?? "2",children:"0",rooms:"1",roomPreference:"Any suitable option",budget:"Not decided",message:initialBrief ? formatTripBrief(initialBrief) : ""});
@@ -30,7 +30,7 @@ export default function EnquiryModal({ tour, initialBrief, onClose, onSubmit }: 
   const [errors,setErrors]=useState<string[]>([]);
   const [submitting,setSubmitting]=useState(false);
   const [submitError,setSubmitError]=useState("");
-  const [reference,setReference]=useState<string>();
+  const [reference,setReference]=useState<string>();\n  const [submissionSource,setSubmissionSource]=useState<"api"|"demo">("api");
   const update=(key:keyof typeof form,value:string)=>setForm(old=>({...old,[key]:value}));
   const today=new Date().toLocaleDateString("en-CA");
   const validate=(event:FormEvent<HTMLFormElement>)=>{
@@ -48,14 +48,14 @@ export default function EnquiryModal({ tour, initialBrief, onClose, onSubmit }: 
     setSubmitting(true); setSubmitError("");
     try {
       const result=await onSubmit({...form,travellers:String(Number(form.adults)+Number(form.children)),name:form.name.trim(),email:form.email.trim(),phone:form.phone.trim(),message:form.message.trim(),tourId:tour?.id});
-      setReference(result.reference); setStep("sent");
+      setReference(result.reference); setSubmissionSource(result.source); setStep("sent");
     } catch(error) { setSubmitError(error instanceof Error ? error.message : "Unable to submit your enquiry. Please try again."); }
     finally { setSubmitting(false); }
   };
   return <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)onClose();}}>
     <section className="enquiry-modal conversion-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
       <button className="modal-close" onClick={onClose} aria-label="Close enquiry form"><X size={20}/></button>
-      {step==="sent"?<div className="success-state" role="status"><CheckCircle size={48}/><h2>Thank you, {form.name.split(" ")[0]}.</h2><p>Your enquiry has been securely submitted to the travel team. We will contact you using the details provided.</p><div className="conversion-reference">{reference&&<><span>Enquiry reference</span><strong>{reference}</strong></>}<span>Journey</span><strong>{tour?.title??"Custom travel enquiry"}</strong><span>Travellers</span><strong>{Number(form.adults)+Number(form.children)} ({form.adults} adults, {form.children} children)</strong><span>Rooms</span><strong>{form.rooms} · {form.roomPreference}</strong><span>Budget</span><strong>{form.budget}</strong>{form.travelDate&&<><span>Preferred date</span><strong>{form.travelDate}</strong></>}</div><button className="btn btn-dark" onClick={onClose}>Done</button></div>:
+      {step==="sent"?<div className="success-state" role="status"><CheckCircle size={48}/><h2>Thank you, {form.name.split(" ")[0]}.</h2><p>{submissionSource==="api"?"Your enquiry has been submitted to the travel team. We will contact you using the details provided.":"This is a frontend demo. Your enquiry details were prepared locally but have not been sent or stored. Connect the public enquiry API to receive real enquiries."}</p><div className="conversion-reference">{reference&&<><span>{submissionSource==="api"?"Enquiry reference":"Demo reference"}</span><strong>{reference}</strong></>}<span>Journey</span><strong>{tour?.title??"Custom travel enquiry"}</strong><span>Travellers</span><strong>{Number(form.adults)+Number(form.children)} ({form.adults} adults, {form.children} children)</strong><span>Rooms</span><strong>{form.rooms} · {form.roomPreference}</strong><span>Budget</span><strong>{form.budget}</strong>{form.travelDate&&<><span>Preferred date</span><strong>{form.travelDate}</strong></>}</div><button className="btn btn-dark" onClick={onClose}>Done</button></div>:
       <>
         <div className="conversion-progress"><span className={step==="details"?"active":"complete"}>01 <b>Your details</b></span><i/><span className={step==="review"?"active":""}>02 <b>Review</b></span></div>
         {step==="details"?<>
