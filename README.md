@@ -32,3 +32,8 @@ The current Content Studio uses clearly labelled demo records held in React stat
 ## Public page URLs
 
 The frontend uses the browser History API to provide shareable URLs for its existing page views, including destination guides, experience categories, journey details and destination-filtered journey discovery. Production static hosting must rewrite unknown public paths to `index.html` so a direct refresh can load the React application. Keep `/admin` behind the production identity provider and server-side authorization; the current admin page is a demo workspace only.
+
+
+## Progressive web app and offline behavior
+
+The production build registers a lightweight same-origin service worker. It caches the application shell and same-origin built assets for repeat visits, and provides a branded offline fallback for navigation when the network is unavailable. API requests and third-party media are intentionally not cached. The web app manifest enables installation where supported. A production deployment must serve the site over HTTPS (localhost is also supported by browsers for development).
