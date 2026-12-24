@@ -2213,3 +2213,10 @@ a, button { touch-action: manipulation; }
 .disha-budget-row small{color:#829087;font-size:9px}
 .disha-budget-footnote{padding-top:12px;border-top:1px solid #e2eae2;color:#7b887e;font-size:9px;line-height:1.65}
 @media print{.disha-panel{position:static!important;width:100%!important;max-height:none!important;box-shadow:none!important}.disha-header,.disha-composer,.disha-footer-actions,.disha-planner-toggle,.disha-quick-prompts,.disha-itinerary-heading>button,.disha-day-tools,.disha-proposal-actions,.disha-review-actions{display:none!important}.disha-chat-body{overflow:visible!important}.disha-itinerary,.disha-proposal-review{break-inside:avoid}}
+
+
+/* Disha shareable proposal export controls */
+.disha-proposal-actions button:last-child{background:#edf3ed;color:#315b43;border:1px solid #dce7dc}
+.disha-review-actions button:nth-child(2){background:#edf3ed;color:#315b43;border:1px solid #dce7dc}
+.disha-proposal-actions button,.disha-review-actions button{min-height:36px;padding:8px 12px;border-radius:9px;font-size:10px;font-weight:750;cursor:pointer}
+@media(max-width:520px){.disha-proposal-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.disha-review-actions{display:grid;grid-template-columns:1fr}.disha-review-actions>*{justify-content:center}}
