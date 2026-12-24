@@ -2072,3 +2072,21 @@ a, button { touch-action: manipulation; }
 @media(max-width:720px){.global-search-disha{width:100%;min-height:44px}}
 
 .detail-disha-cta{margin-top:9px}
+
+
+/* Enquiry modal mobile and keyboard accessibility */
+.conversion-modal{max-height:min(90dvh,900px);overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.conversion-modal .modal-close{position:sticky;top:0;z-index:3;margin-left:auto}
+.conversion-modal :focus-visible{outline:3px solid rgba(49,93,73,.42);outline-offset:2px}
+@media(max-width:640px){
+ .modal-backdrop{align-items:flex-end;padding:0}
+ .conversion-modal{width:100%;max-width:none;max-height:94dvh;margin:0;border-radius:22px 22px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom))}
+ .conversion-modal .form-two,.conversion-modal .form-three{grid-template-columns:1fr;gap:12px}
+ .conversion-modal .enquiry-review-actions{display:grid;grid-template-columns:1fr}
+ .conversion-modal .enquiry-review-actions .btn{width:100%;justify-content:center}
+ .conversion-modal .enquiry-tour-summary{grid-template-columns:88px minmax(0,1fr)}
+ .conversion-modal .enquiry-tour-summary img{width:88px;height:88px}
+ .conversion-modal .enquiry-trip-brief-grid{grid-template-columns:1fr 1fr}
+ .conversion-modal .form-submit{width:100%;justify-content:center}
+}
+@media(max-width:380px){.conversion-modal .enquiry-trip-brief-grid{grid-template-columns:1fr}}
