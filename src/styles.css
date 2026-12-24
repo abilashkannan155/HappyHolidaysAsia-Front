@@ -2425,3 +2425,11 @@ a, button { touch-action: manipulation; }
 .journey-carousel-heading p { color: #4f5d54; }
 .lux-proof-inner > span { color: #625d53; }
 .lux-proof-inner p b, p > b { color: #51452f; }
+
+/* Accessible contrast for the compact journey-card metadata. */
+.journey-carousel-section .tour-meta { color: #536158; }
+.journey-carousel-section .tour-meta span:last-child { color: #6f5123; }
+.journey-carousel-section .tour-route-stops span { color: #536158; }
+.journey-carousel-section .tour-route-stops .route-end { color: #34483d; }
+.journey-carousel-section .tour-card-section-label { color: #5b6258; }
+.journey-carousel-section .tour-card-departure small { color: #5d665e; }
