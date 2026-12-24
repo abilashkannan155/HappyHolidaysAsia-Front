@@ -23,7 +23,7 @@ export default function App() {
   const [homeSearch, setHomeSearch] = useState<{ destination: string; traveller: string; when: string }>({ destination: "", traveller: "Couples & friends", when: "Any time" });
   const [view, setView] = useState(() => window.location.pathname.replace(/\/$/, "") === "/admin" ? "admin" : "home");
   const [selectedTour, setSelectedTour] = useState<Tour | null>(null);
-  const [enquiry, setEnquiry] = useState<{ open: boolean; tour?: Tour | null }>({ open: false });
+  const [enquiry, setEnquiry] = useState<{ open: boolean; tour?: Tour | null; brief?: string }>({ open: false });
   const [partnerDialog, setPartnerDialog] = useState(false);
   const [partnerSubmitted, setPartnerSubmitted] = useState(false);
   const [partnerForm, setPartnerForm] = useState({ name: "", email: "", phone: "", channel: "Friends and community" });
@@ -40,7 +40,7 @@ export default function App() {
     setSelectedTour(tour);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  const openEnquiry = (tour?: Tour | null) => setEnquiry({ open: true, tour });
+  const openEnquiry = (tour?: Tour | null, brief?: string) => setEnquiry({ open: true, tour, brief });
   const submitEnquiry = async (payload: EnquiryPayload) => {
     const result = await submitPublicBookingEnquiry(payload);
     setEnquiryCount(count => count + 1);
@@ -91,7 +91,7 @@ export default function App() {
       <Footer locale={locale} onNavigate={navigate} />
       {view !== "admin" && <DishaAssistant onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} initialContext={dishaContext} />}
       <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></button>
-      {enquiry.open && <EnquiryModal tour={enquiry.tour} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} />}
+      {enquiry.open && <EnquiryModal tour={enquiry.tour} initialBrief={enquiry.brief} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} />}
       {partnerDialog && (
         <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setPartnerDialog(false); }}>
           <section className="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="partner-title">
