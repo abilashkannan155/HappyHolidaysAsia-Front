@@ -76,7 +76,8 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
         <div className="section-heading"><div><span className="eyebrow">MADE FOR THE WAY YOU TRAVEL</span><h2>{t.categories}</h2><p>From a few days away to a journey you have imagined for years.</p></div><button className="text-link" onClick={() => onNavigate("categories")}>{t.viewAll}<ArrowUpRight /></button></div>
         <div className="category-grid">
           {homeContent.categories.map((category, index) => {
-            const asset = mediaFor(category.mediaId) ?? mediaFor("cat-holiday");
+            const asset = mediaFor(category.mediaId) ?? mediaFor("cat-holiday") ?? demoMedia[1];
+            if (!asset) return null;
             return <button className={"category-tile tile-" + index} key={category.name} onClick={() => onNavigate("category:" + category.name)}>
               <img src={asset.url} alt={asset.altText} loading="lazy" /><span className="category-shade" />
               <span className="category-copy"><strong>{category.name}</strong><small>{category.description}</small></span><span className="category-arrow"><ArrowUpRight /></span>
