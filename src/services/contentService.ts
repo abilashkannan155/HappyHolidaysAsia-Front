@@ -150,9 +150,10 @@ function isTour(value: unknown): value is Tour {
     && typeof value.image === "string"
     && typeof value.imageAlt === "string"
     && typeof value.summary === "string"
-    && Array.isArray(value.highlights)
-    && Array.isArray(value.itinerary)
-    && Array.isArray(value.includes);
+    && Array.isArray(value.highlights) && value.highlights.every(item => typeof item === "string")
+    && Array.isArray(value.itinerary) && value.itinerary.every(item => isRecord(item) && typeof item.day === "string" && typeof item.title === "string" && typeof item.detail === "string")
+    && Array.isArray(value.includes) && value.includes.every(item => typeof item === "string")
+    && (value.gallery === undefined || (Array.isArray(value.gallery) && value.gallery.every(item => isRecord(item) && typeof item.url === "string" && typeof item.altText === "string")));
 }
 
 function isPublicDestination(value: unknown): value is PublicDestination {
