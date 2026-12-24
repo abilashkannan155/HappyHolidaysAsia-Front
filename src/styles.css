@@ -2062,3 +2062,7 @@ a, button { touch-action: manipulation; }
 .destination-editorial-copy .destination-see-journeys{margin-left:10px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.12);color:#fff}
 .destination-editorial-copy .destination-see-journeys:hover{background:rgba(255,255,255,.22)}
 @media(max-width:620px){.destination-editorial-copy .destination-see-journeys{margin:10px 0 0}}
+
+.destination-editorial-copy .destination-plan-disha{margin-left:10px;border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.92);color:#183d31}
+.destination-editorial-copy .destination-plan-disha:hover{background:#fff;transform:translateY(-2px)}
+@media(max-width:620px){.destination-editorial-copy .destination-plan-disha{margin:10px 0 0}}
