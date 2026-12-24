@@ -4,7 +4,7 @@ import type { Tour } from "../data";
 export default function TourCard({ tour, onOpen, comparing = false, onCompare }: { tour:Tour; onOpen:(tour:Tour)=>void; comparing?: boolean; onCompare?: (tour:Tour)=>void }) {
   const stops = tour.location.split(/[·,]/).map(value => value.trim()).filter(Boolean).slice(0,4);
   return <article className="tour-card">
-    <button className="tour-image-button" onClick={()=>onOpen(tour)} aria-label={"View "+tour.title}>
+    <button className="tour-image-button" onClick={()=>onOpen(tour)} aria-label={"View "+tour.imageAlt+": "+tour.title}>
       <img className="tour-image" src={tour.image} alt={tour.imageAlt} loading="lazy"/>
       {tour.tag && <span className="image-tag">{tour.tag}</span>}
       <span className="image-arrow"><ArrowUpRight size={19}/></span>
