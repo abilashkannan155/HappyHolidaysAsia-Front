@@ -40,7 +40,7 @@ button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible
 .main-nav>button:hover,.nav-dropdown>button:hover { color:var(--coral-dark); }
 .nav-dropdown { position:relative; height:100%; display:flex; align-items:center; }
 .dropdown-panel { display:none; position:absolute; top:67px; left:-18px; min-width:220px; padding:10px; background:white; box-shadow:0 16px 44px #163c2b1c; border:1px solid var(--line); border-radius:12px; }
-.nav-dropdown:hover .dropdown-panel,.nav-dropdown:focus-within .dropdown-panel { display:grid; }
+.nav-dropdown.is-menu-open .dropdown-panel { display:grid; }
 .dropdown-panel button { text-align:left; padding:10px 12px; border:0; background:white; color:var(--ink); border-radius:7px; font-size:12px; }
 .dropdown-panel button:hover { background:var(--green-soft); }
 .header-actions { display:flex; align-items:center; gap:13px; }
@@ -644,7 +644,7 @@ body { color:var(--ink); background:var(--canvas); }
  border:1px solid #e8ebe5; border-radius:0 0 18px 18px;
  box-shadow:0 24px 65px #183a2b1c; background:#fff; z-index:40;
 }
-.nav-dropdown:hover .dropdown-panel.mega-menu,.nav-dropdown:focus-within .dropdown-panel.mega-menu { display:grid; }
+.nav-dropdown.is-menu-open .dropdown-panel.mega-menu { display:grid; }
 .mega-menu-intro { padding:6px 20px 8px 5px; border-right:1px solid #edf0eb; }
 .mega-menu-intro .eyebrow { margin-bottom:13px; }
 .mega-menu-intro>strong { display:block; max-width:210px; font-size:23px; line-height:1.12; letter-spacing:-.05em; color:#243d30; }
