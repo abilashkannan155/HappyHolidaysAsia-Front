@@ -11,6 +11,7 @@ import DishaAssistant from "./components/DishaAssistant";
 import HolidayMatchmaker from "./components/HolidayMatchmaker";
 import type { Tour } from "./data";
 import type { TripBrief } from "./types/tripBrief";
+import type { TripBrief } from "./types/tripBrief";
 import { submitPublicBookingEnquiry } from "./services/contentService";
 import AdminPage from "./pages/AdminPage";
 import { CategoryLandingPage, SpecialistRequestPage, OffersPage, JournalPage, GalleryPage, AccountExperiencePage } from "./pages/ExperiencePages";
@@ -41,7 +42,7 @@ export default function App() {
     setSelectedTour(tour);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  const openEnquiry = (tour?: Tour | null, brief?: string) => setEnquiry({ open: true, tour, brief });
+  const openEnquiry = (tour?: Tour | null, brief?: TripBrief) => setEnquiry({ open: true, tour, brief });
   const submitEnquiry = async (payload: EnquiryPayload) => {
     const result = await submitPublicBookingEnquiry(payload);
     setEnquiryCount(count => count + 1);
