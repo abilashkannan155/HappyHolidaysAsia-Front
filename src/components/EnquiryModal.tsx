@@ -1,4 +1,4 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useRef, useState } from "react";
 import { X, CheckCircle, WhatsappLogo, ArrowLeft, ArrowRight, CalendarBlank, UsersThree, MapPin } from "@phosphor-icons/react";
 import type { Tour } from "../data";
 import { formatTripBrief, type TripBrief } from "../types/tripBrief";
@@ -25,6 +25,23 @@ export default function EnquiryModal({ tour, initialBrief, onClose, onSubmit }: 
   onSubmit: (payload: EnquiryPayload) => Promise<{ reference?: string; source: "api" | "demo" }>;
 }) {
   const [step,setStep]=useState<"details"|"review"|"sent">("details");
+  const dialogRef=useRef<HTMLElement>(null);
+  useEffect(()=>{
+    const dialog=dialogRef.current;
+    const first=dialog?.querySelector<HTMLElement>("button, input, select, textarea");
+    first?.focus();
+    const handleKeyDown=(event:KeyboardEvent)=>{
+      if(event.key==="Escape"){onClose();return;}
+      if(event.key!=="Tab"||!dialog)return;
+      const focusable=Array.from(dialog.querySelectorAll<HTMLElement>('button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [href], [tabindex]:not([tabindex="-1"])'));
+      if(!focusable.length)return;
+      const firstItem=focusable[0],lastItem=focusable[focusable.length-1];
+      if(event.shiftKey&&document.activeElement===firstItem){event.preventDefault();lastItem.focus();}
+      else if(!event.shiftKey&&document.activeElement===lastItem){event.preventDefault();firstItem.focus();}
+    };
+    document.addEventListener("keydown",handleKeyDown);
+    return()=>document.removeEventListener("keydown",handleKeyDown);
+  },[onClose]);
   const [form,setForm]=useState({name:"",email:"",phone:"",travelDate:tour?.preferredTravelDate ?? "",adults:tour?.preferredTravellers ?? "2",children:"0",rooms:"1",roomPreference:"Any suitable option",budget:"Not decided",message:initialBrief ? formatTripBrief(initialBrief) : ""});
   const [consented,setConsented]=useState(false);
   const [errors,setErrors]=useState<string[]>([]);
@@ -54,7 +71,7 @@ export default function EnquiryModal({ tour, initialBrief, onClose, onSubmit }: 
     finally { setSubmitting(false); }
   };
   return <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)onClose();}}>
-    <section className="enquiry-modal conversion-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
+    <section ref={dialogRef} className="enquiry-modal conversion-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
       <button className="modal-close" onClick={onClose} aria-label="Close enquiry form"><X size={20}/></button>
       {step==="sent"?<div className="success-state" role="status"><CheckCircle size={48}/><h2>Thank you, {form.name.split(" ")[0]}.</h2><p>{submissionSource==="api"?"Your enquiry has been submitted to the travel team. We will contact you using the details provided.":"This is a frontend demo. Your enquiry details were prepared locally but have not been sent or stored. Connect the public enquiry API to receive real enquiries."}</p><div className="conversion-reference">{reference&&<><span>{submissionSource==="api"?"Enquiry reference":"Demo reference"}</span><strong>{reference}</strong></>}<span>Journey</span><strong>{tour?.title??"Custom travel enquiry"}</strong><span>Travellers</span><strong>{Number(form.adults)+Number(form.children)} ({form.adults} adults, {form.children} children)</strong><span>Rooms</span><strong>{form.rooms} · {form.roomPreference}</strong><span>Budget</span><strong>{form.budget}</strong>{form.travelDate&&<><span>Preferred date</span><strong>{form.travelDate}</strong></>}</div><button className="btn btn-dark" onClick={onClose}>Done</button></div>:
       <>
