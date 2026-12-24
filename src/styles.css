@@ -742,3 +742,40 @@ body { color:var(--ink); background:var(--canvas); }
  .included-grid { grid-template-columns:1fr; }
  .booking-panel { padding:20px; }
 }
+
+
+/* Specialist enquiry: structured, calm and accessible form experience */
+.specialist-page { max-width:1240px; }
+.specialist-page .form-page-heading { max-width:790px; margin:0 auto 38px; text-align:center; }
+.specialist-page .form-page-heading h1 { max-width:760px; margin:14px auto; font-size:clamp(42px,5.8vw,68px); line-height:1.02; letter-spacing:-.065em; color:#20382d; }
+.specialist-page .form-page-heading p { max-width:640px; margin:0 auto; color:#718077; font-size:16px; line-height:1.75; }
+.specialist-form { max-width:980px; margin:0 auto; padding:clamp(18px,3vw,34px); border:1px solid #e4eae2; border-radius:22px; background:#fff; box-shadow:0 24px 70px #173b2b0b; }
+.specialist-form-section { padding:8px 0 30px; margin-bottom:26px; border-bottom:1px solid #edf0eb; }
+.specialist-section-heading { display:flex; align-items:flex-start; gap:16px; margin-bottom:23px; }
+.specialist-section-heading>span { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border-radius:12px; background:#edf4ed; color:#326044; font-size:12px; font-weight:750; }
+.specialist-section-heading h2 { margin:0 0 6px; color:#294334; font-size:21px; letter-spacing:-.035em; }
+.specialist-section-heading p { margin:0; color:#829087; font-size:13px; line-height:1.6; }
+.specialist-form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+.specialist-field { display:flex; flex-direction:column; gap:8px; color:#43584a; font-size:13px; font-weight:650; }
+.specialist-field input,.specialist-field select,.specialist-field textarea { width:100%; min-width:0; min-height:50px; padding:13px 14px; border:1px solid #dfe6de; border-radius:10px; outline:none; background:#fbfcfa; color:#293d30; font:inherit; font-size:14px; font-weight:450; transition:border-color .18s,box-shadow .18s,background .18s; }
+.specialist-field textarea { min-height:132px; resize:vertical; line-height:1.65; }
+.specialist-field input::placeholder,.specialist-field textarea::placeholder { color:#a0aaa1; }
+.specialist-field input:focus,.specialist-field select:focus,.specialist-field textarea:focus { border-color:#5c8967; background:#fff; box-shadow:0 0 0 3px #5c89671c; }
+.specialist-notes { max-width:100%; }
+.specialist-consent { display:flex; align-items:flex-start; gap:10px; margin:2px 0 22px; color:#6f7d73; font-size:12px; line-height:1.6; }
+.specialist-consent input { flex:0 0 auto; width:16px; height:16px; margin-top:1px; accent-color:#28563d; }
+.specialist-submit-row { display:flex; align-items:center; gap:18px; flex-wrap:wrap; }
+.specialist-submit-row small { color:#879289; font-size:11px; line-height:1.6; }
+.specialist-success { max-width:760px; margin:0 auto; padding:48px 28px; border:1px solid #e4eae2; border-radius:20px; background:#fff; text-align:center; }
+.specialist-success p { max-width:560px; margin:0 auto 22px; color:#718077; line-height:1.7; }
+@media(max-width:680px) {
+ .specialist-page .form-page-heading { text-align:left; margin-bottom:26px; }
+ .specialist-page .form-page-heading h1 { font-size:clamp(38px,10vw,52px); }
+ .specialist-page .form-page-heading p { font-size:14px; }
+ .specialist-form { padding:18px 15px; border-radius:16px; }
+ .specialist-form-grid { grid-template-columns:1fr; gap:15px; }
+ .specialist-section-heading { gap:12px; }
+ .specialist-section-heading h2 { font-size:18px; }
+ .specialist-submit-row { align-items:stretch; flex-direction:column; }
+ .specialist-submit-row .btn { justify-content:center; }
+}
