@@ -20,7 +20,10 @@ export default function EnquiryModal({ tour, onClose, onSubmit }: {
   const [step,setStep]=useState<"details"|"review"|"sent">("details");
   const [form,setForm]=useState({name:"",email:"",phone:"",travelDate:"",travellers:"2",message:""});
   const [consented,setConsented]=useState(false);
-  const [errors,setErrors]=useState<string[]>([]);\n  const [submitting,setSubmitting]=useState(false);\n  const [submitError,setSubmitError]=useState("");\n  const [reference,setReference]=useState<string>();
+  const [errors,setErrors]=useState<string[]>([]);
+  const [submitting,setSubmitting]=useState(false);
+  const [submitError,setSubmitError]=useState("");
+  const [reference,setReference]=useState<string>();
   const update=(key:keyof typeof form,value:string)=>setForm(old=>({...old,[key]:value}));
   const today=new Date().toLocaleDateString("en-CA");
   const validate=(event:FormEvent<HTMLFormElement>)=>{
@@ -34,9 +37,13 @@ export default function EnquiryModal({ tour, onClose, onSubmit }: {
     setErrors(next);
     if(next.length===0) setStep("review");
   };
-  const confirm=()=>{
-    onSubmit({...form,name:form.name.trim(),email:form.email.trim(),phone:form.phone.trim(),message:form.message.trim(),tourId:tour?.id});
-    setStep("sent");
+  const confirm=async()=>{
+    setSubmitting(true); setSubmitError("");
+    try {
+      const result=await onSubmit({...form,name:form.name.trim(),email:form.email.trim(),phone:form.phone.trim(),message:form.message.trim(),tourId:tour?.id});
+      setReference(result.reference); setStep("sent");
+    } catch(error) { setSubmitError(error instanceof Error ? error.message : "Unable to submit your enquiry. Please try again."); }
+    finally { setSubmitting(false); }
   };
   return <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)onClose();}}>
     <section className="enquiry-modal conversion-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
