@@ -39,7 +39,7 @@ export default function ToursPage({ onTour, category, initialQuery = "", initial
   const periodMatches = (tour: Tour) => {
     if (whenFilter === "Any time") return true;
     if (!tour.departure) return false;
-    const parsed = new Date(tour.departure + " 2027");
+    const parsed = new Date(tour.departure);
     if (Number.isNaN(parsed.getTime())) return false;
     const month = parsed.getMonth();
     if (whenFilter === "Apr – Jun") return month >= 3 && month <= 5;
