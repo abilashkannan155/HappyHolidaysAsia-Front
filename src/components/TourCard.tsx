@@ -1,13 +1,14 @@
-import { MapPin, Clock, Star, ArrowUpRight, Compass, CalendarBlank, CheckCircle } from "@phosphor-icons/react";
+import { MapPin, Clock, Star, ArrowUpRight, Compass, CalendarBlank, CheckCircle, Scales } from "@phosphor-icons/react";
 import type { Tour } from "../data";
 
-export default function TourCard({ tour, onOpen }: { tour:Tour; onOpen:(tour:Tour)=>void }) {
+export default function TourCard({ tour, onOpen, comparing = false, onCompare }: { tour:Tour; onOpen:(tour:Tour)=>void; comparing?: boolean; onCompare?: (tour:Tour)=>void }) {
   const stops = tour.location.split(/[·,]/).map(value => value.trim()).filter(Boolean).slice(0,4);
   return <article className="tour-card">
     <button className="tour-image-button" onClick={()=>onOpen(tour)} aria-label={"View "+tour.title}>
       <img className="tour-image" src={tour.image} alt={tour.imageAlt} loading="lazy"/>
       {tour.tag && <span className="image-tag">{tour.tag}</span>}
       <span className="image-arrow"><ArrowUpRight size={19}/></span>
+      {onCompare && <span role="presentation" className="tour-compare-control" onClick={event => { event.stopPropagation(); onCompare(tour); }} onKeyDown={event => { if(event.key==="Enter"||event.key===" "){event.preventDefault();event.stopPropagation();onCompare(tour);} }} tabIndex={0} aria-label={comparing ? "Remove from comparison" : "Add to comparison"} aria-pressed={comparing}><Scales/>{comparing ? "Added" : "Compare"}</span>
       <span className="tour-image-caption"><small>{tour.country} · {tour.category}</small><strong>{tour.title}</strong><em>{tour.duration}</em></span>
     </button>
     <div className="tour-info">
