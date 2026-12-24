@@ -52,5 +52,6 @@ test("Disha maps month flexibility to the planner's supported option", async ({ 
   const panel = page.locator(".disha-panel");
   await panel.getByRole("textbox", { name: "Message Disha" }).fill("Keep my dates flexible within the month");
   await panel.getByRole("button", { name: "Send message" }).click();
+  await panel.getByRole("button", { name: "Review complete trip proposal" }).click();
   await expect(panel.getByLabel("Date flexibility")).toHaveValue("flexible-month");
 });
