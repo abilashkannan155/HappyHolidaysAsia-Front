@@ -171,7 +171,7 @@ export default function App() {
     if (view === "tours") return <ToursPage key={JSON.stringify(homeSearch)} onTour={openTour} initialQuery={homeSearch.destination} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
     if (view.startsWith("tours:")) return <ToursPage key={view} onTour={openTour} initialQuery={view.slice("tours:".length)} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
     if (view === "destinations") return <DestinationsPage onNavigate={navigate} />;
-    if (view === "trip-planner") return <TripPlanner onNavigate={navigate} onPlanWithDisha={(context) => { setDishaContext(context); navigate("home"); }} />;
+    if (view === "trip-planner") return <TripPlanner locale={locale} onNavigate={navigate} onPlanWithDisha={(context) => { setDishaContext(context); navigate("home"); }} />;
     if (view === "matchmaker") return <HolidayMatchmaker onTour={openTour} onNavigate={navigate} onRefineWithDisha={(context) => { setDishaContext(context); navigate("home"); }} />;
     if (view === "categories") return <CategoriesPage onNavigate={navigate} />;
     if (view === "custom") return <SpecialistRequestPage kind="custom" />;

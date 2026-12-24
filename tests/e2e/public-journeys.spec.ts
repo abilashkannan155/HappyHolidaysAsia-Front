@@ -127,3 +127,20 @@ test("header footer and Disha follow Malayalam and Arabic locale changes", async
   await expect(page.locator(".site-header .main-nav").getByRole("button", { name: "यात्रा के तरीके" })).toBeVisible();
   await expect(page.locator(".disha-messages")).toContainText("नमस्ते");
 });
+
+
+test("trip planner fields and itinerary preview follow the selected locale", async ({ page }) => {
+  await page.goto("/trip-planner");
+  const locale = page.locator(".locale-select select");
+  await locale.selectOption("ml");
+  await expect(page.getByRole("heading", { level: 1, name: "നിങ്ങളുടെ വേഗത്തിന് അനുയോജ്യമായ യാത്ര ഒരുക്കൂ." })).toBeVisible();
+  await expect(page.getByLabel("ലക്ഷ്യസ്ഥലം")).toBeVisible();
+  await expect(page.getByRole("button", { name: "സ്റ്റോപ്പ് ചേർക്കൂ" })).toBeVisible();
+  await expect(page.getByText("നിങ്ങളുടെ യാത്രയുടെ പ്രിവ്യൂ")).toBeVisible();
+
+  await locale.selectOption("ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1, name: "صمّم رحلة تسير على إيقاعك." })).toBeVisible();
+  await expect(page.getByLabel("الوجهة")).toBeVisible();
+  await expect(page.getByRole("button", { name: "أضف محطة" })).toBeVisible();
+});
