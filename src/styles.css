@@ -2122,3 +2122,20 @@ a, button { touch-action: manipulation; }
 /* Keyboard-visible focus for destination editorial navigation and notes */
 .destination-story-context a:focus-visible,.destination-travel-tips a:focus-visible{outline:3px solid #b56a54;outline-offset:4px;border-radius:4px}
 .destination-travel-tips li:focus-within{background:rgba(181,106,84,.045)}
+
+/* Contextual destination journey recommendations */
+.contextual-recommendations{margin:clamp(38px,6vw,76px) 0;padding:clamp(22px,4vw,42px);border:1px solid #e1e8e2;border-radius:22px;background:linear-gradient(145deg,#f4f7f2 0%,#fff 70%)}
+.contextual-recommendations-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.contextual-recommendations-heading h2{max-width:680px;margin:10px 0 12px;color:#1d392d;font-family:Georgia,serif;font-size:clamp(27px,3.4vw,40px);font-weight:500;line-height:1.12;letter-spacing:-.03em}
+.contextual-recommendations-heading p{max-width:620px;margin:0;color:#627168;font-size:13px;line-height:1.75}
+.contextual-recommendations-note{flex:0 0 auto;padding:8px 11px;border:1px solid #dfe7df;border-radius:999px;color:#607168;font-size:10px;letter-spacing:.04em}
+.contextual-style-picker{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.contextual-style-picker button{min-height:38px;padding:9px 14px;border:1px solid #dce5dd;border-radius:999px;background:#fff;color:#4d6255;font-size:11px;font-weight:650;cursor:pointer;transition:background .18s ease,border-color .18s ease,color .18s ease}
+.contextual-style-picker button:hover{border-color:#9db5a2}
+.contextual-style-picker button.active{border-color:#244c3a;background:#244c3a;color:#fff}
+.contextual-recommendation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.contextual-recommendations-empty{padding:22px;border:1px dashed #d5dfd6;border-radius:14px;color:#627168;font-size:13px}
+.contextual-recommendations-empty button{margin-left:8px;border:0;background:none;color:#244c3a;font-weight:750;text-decoration:underline;cursor:pointer}
+.contextual-recommendations-footnote{margin:18px 0 0;color:#87928a;font-size:10px;line-height:1.6}
+@media(max-width:900px){.contextual-recommendation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.contextual-recommendations{padding:20px;border-radius:16px}.contextual-recommendations-heading{align-items:flex-start;flex-direction:column;gap:12px}.contextual-recommendations-note{white-space:normal}.contextual-recommendation-grid{grid-template-columns:1fr}.contextual-style-picker{gap:7px}.contextual-style-picker button{font-size:10px;padding:8px 11px}}
