@@ -56,6 +56,8 @@ export const demoMedia: MediaAsset[] = [
   { id: "cat-strangers", url: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=900&q=82", altText: "Friends sharing a group travel experience", role: "category" },
   { id: "cat-bike", url: "https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=82", altText: "Motorcycle ready for an open road adventure", role: "category" },
   { id: "cat-custom", url: "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=82", altText: "A quiet lake and mountains for a tailor-made escape", role: "category" },
+  { id: "home-culture", url: "https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1000&q=82", altText: "A cultural destination and traditional architecture", role: "category" },
+  { id: "home-partner", url: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=85", altText: "Travel journal and world map for travel inspiration", role: "category" },
 ];
 
 export const categories: { name: TourCategory; description: string; mediaId: string }[] = [
