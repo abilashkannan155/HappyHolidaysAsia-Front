@@ -1425,3 +1425,45 @@ body { color:var(--ink); background:var(--canvas); }
 .tour-review-placeholder strong{font:400 21px Georgia,serif;color:#26372f}
 .tour-review-placeholder span{font-size:10px;color:#828981}
 @media(max-width:600px){.tour-review-preview{grid-template-columns:1fr;padding:26px 18px;gap:18px}}
+
+/* Tour catalogue: route-led cards and practical departure filters */
+.catalog-secondary-filters{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:14px 16px;background:#f4f4ee;border:1px solid #e5e6de}
+.catalog-secondary-filters label{display:flex;align-items:center;gap:10px;color:#657168;font-size:10px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}
+.catalog-secondary-filters select{min-width:160px;padding:10px 32px 10px 12px;border:1px solid #d9ddd5;background:#fff;color:#34483d;font:500 11px Arial,sans-serif;text-transform:none;letter-spacing:0}
+.catalog-grid .tour-image-button{position:relative;height:250px}
+.tour-image-caption{position:absolute;left:20px;right:20px;bottom:18px;z-index:2;display:grid;gap:7px;text-align:left;color:#fff;pointer-events:none}
+.tour-image-caption small{color:#f0d39d;font-size:9px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.tour-image-caption strong{max-width:95%;font:400 clamp(23px,2.1vw,30px)/1.08 Georgia,serif;text-shadow:0 2px 15px #0008}
+.tour-image-caption em{font-style:normal;color:#f0eee8;font-size:10px}
+.catalog-grid .tour-image-button:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,#071a16d9);pointer-events:none}
+.catalog-grid .tour-info{padding:17px 18px 16px}
+.catalog-grid .tour-meta{display:flex;justify-content:space-between;gap:10px;font-size:10px}
+.catalog-grid .tour-meta>span{display:flex;align-items:center;gap:5px;min-width:0}
+.catalog-grid .tour-meta>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catalog-grid .tour-meta>span:nth-child(2){white-space:nowrap;color:#a77b3e}
+.catalog-grid .tour-meta>span:nth-child(2) small{color:#9a9d96;font-size:8px}
+.tour-route-preview{margin:18px 0 17px;padding:13px 12px 10px;background:#f5f5ef;border:1px solid #e7e8df}
+.tour-route-line{display:flex;align-items:center;padding:0 7px}
+.tour-route-line span{width:8px;height:8px;flex:0 0 8px;border-radius:50%;background:#1764a7;border:2px solid #fff;box-shadow:0 0 0 1px #1764a7}
+.tour-route-line span:first-child,.tour-route-line span:last-child{background:#b46d39;box-shadow:0 0 0 1px #b46d39}
+.tour-route-line i{height:2px;flex:1;background:#1764a7;position:relative}
+.tour-route-line i:after{content:"";position:absolute;right:0;top:-3px;width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:5px solid #1764a7}
+.tour-route-stops{display:flex;justify-content:space-between;gap:8px;margin-top:9px}
+.tour-route-stops span{max-width:25%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#778078;font-size:8px;text-align:center}
+.tour-route-stops .route-end{color:#34483d;font-weight:800}
+.tour-card-section-label{margin:0 0 10px;color:#8c8e83;font-size:8px;font-weight:850;letter-spacing:.17em}
+.catalog-grid .tour-card-highlights{display:grid;gap:8px;margin:0 0 15px}
+.catalog-grid .tour-card-highlights span{display:flex;align-items:flex-start;gap:8px;padding:0;background:transparent;color:#536057;font-size:10px;line-height:1.5}
+.catalog-grid .tour-card-highlights svg{flex:0 0 auto;margin-top:1px;color:#38836e;font-size:13px}
+.tour-card-departure{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid #e9ebe5;border-bottom:1px solid #e9ebe5}
+.tour-card-departure>svg{color:#1764a7;font-size:18px}
+.tour-card-departure>span{display:grid;gap:4px}
+.tour-card-departure small{color:#999b91;font-size:8px;letter-spacing:.12em;text-transform:uppercase}
+.tour-card-departure strong{color:#3c4b42;font-size:10px;font-weight:650}
+.catalog-grid .tour-bottom{align-items:end;padding-top:14px;border-top:0}
+.catalog-grid .tour-price{display:grid;justify-items:end;gap:3px}
+.catalog-grid .tour-price strong{color:#1764a7;font:400 27px Georgia,serif}
+.catalog-grid .tour-price small{color:#858c83;font-size:8px}
+.catalog-grid .duration{font-size:9px}
+.catalog-grid .tour-card-discover{margin-top:13px;padding:13px 0 0}
+@media(max-width:600px){.catalog-secondary-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px}.catalog-secondary-filters label{display:grid;gap:6px;align-items:start;font-size:8px}.catalog-secondary-filters select{min-width:0;width:100%;font-size:10px}.catalog-grid .tour-image-button{height:235px}.tour-image-caption{left:16px;bottom:15px}.catalog-grid .tour-info{padding:15px}.tour-route-stops span{font-size:7px}}
