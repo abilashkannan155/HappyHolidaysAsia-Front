@@ -2090,3 +2090,13 @@ a, button { touch-action: manipulation; }
  .conversion-modal .form-submit{width:100%;justify-content:center}
 }
 @media(max-width:380px){.conversion-modal .enquiry-trip-brief-grid{grid-template-columns:1fr}}
+
+
+/* Admin workspace navigation refinement */
+.admin-nav-search{display:grid;gap:7px;padding:12px 16px 16px;color:#a9b6ad;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.admin-nav-search input{width:100%;min-width:0;padding:10px 11px;border:1px solid rgba(255,255,255,.14);border-radius:9px;background:rgba(255,255,255,.07);color:#fff;font-size:12px;letter-spacing:normal;text-transform:none}
+.admin-nav-search input::placeholder{color:#9aa89f}
+.admin-nav-search input:focus{outline:2px solid rgba(211,229,215,.65);outline-offset:2px}
+.admin-nav-empty{margin:8px 16px;color:#a9b6ad;font-size:12px}
+.admin-mobile-toggle[aria-expanded="true"]{background:#e9f0eb;color:#174c3c}
+@media(max-width:760px){.admin-nav-search{padding-inline:18px}}
