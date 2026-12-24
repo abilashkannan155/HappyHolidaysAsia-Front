@@ -261,3 +261,44 @@ export async function getPublicTourBySlug(slug: string, signal?: AbortSignal): P
     return fallback ? { tour: fallback, source: "demo" } : null;
   }
 }
+
+
+export type BookingEnquiryInput = {
+  name: string;
+  email: string;
+  phone: string;
+  travelDate: string;
+  travellers: string;
+  message: string;
+  tourId?: string;
+};
+
+export type BookingEnquiryResult = {
+  reference?: string;
+};
+
+export async function submitPublicBookingEnquiry(input: BookingEnquiryInput): Promise<BookingEnquiryResult> {
+  const response = await fetch(endpoint("/api/public/booking-enquiries"), {
+    method: "POST",
+    headers: { Accept: "application/json", "Content-Type": "application/json" },
+    body: JSON.stringify({
+      ...input,
+      travellers: Number(input.travellers),
+      source: "website",
+    }),
+  });
+
+  const payload: unknown = await response.json().catch(() => null);
+  if (!response.ok) {
+    const data = isRecord(payload) && isRecord(payload.data) ? payload.data : payload;
+    const message = isRecord(data) && typeof data.message === "string"
+      ? data.message
+      : "We could not submit your enquiry. Please try again.";
+    throw new Error(message);
+  }
+
+  const data = isRecord(payload) && isRecord(payload.data) ? payload.data : payload;
+  return {
+    reference: isRecord(data) && typeof data.reference === "string" ? data.reference : undefined,
+  };
+}
