@@ -10,7 +10,6 @@ const budgets = ["Under ₹15,000","₹15,000–₹35,000","₹35,000–₹75,00
 export default function TripPlanner({locale,onPlanWithDisha,onNavigate}:Props) {
   const t=getTranslations(locale);
   const styleLabels:Record<string,string>={"Culture & food":t.tripPlannerStyleCulture,"Nature & outdoors":t.tripPlannerStyleNature,"Rest & recharge":t.tripPlannerStyleRest,"Adventure":t.tripPlannerStyleAdventure,"A little of everything":t.tripPlannerStyleAll};
-  const budgetLabel=budget==="Flexible"?t.tripPlannerFlexible:budget;
   const [stops,setStops]=useState<string[]>([]);
   const [candidate,setCandidate]=useState("");
   const [startDate,setStartDate]=useState("");
@@ -19,6 +18,7 @@ export default function TripPlanner({locale,onPlanWithDisha,onNavigate}:Props) {
   const [children,setChildren]=useState(0);
   const [style,setStyle]=useState("A little of everything");
   const [budget,setBudget]=useState("Flexible");
+  const budgetLabel=budget==="Flexible"?t.tripPlannerFlexible:budget;
   const [notes,setNotes]=useState("");
   const available=destinations.filter(d=>!stops.includes(d.name));
   const itinerary=useMemo(()=>Array.from({length:days},(_,index)=>{
