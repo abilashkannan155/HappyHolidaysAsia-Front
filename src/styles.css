@@ -1087,3 +1087,17 @@ body { color:var(--ink); background:var(--canvas); }
 .destination-photo-grid figcaption{position:absolute;left:12px;right:12px;bottom:12px;color:white;font-size:10px;text-shadow:0 1px 8px #000;background:linear-gradient(transparent,#0005);padding:20px 8px 6px}
 @media(max-width:800px){.destination-guide-overview{grid-template-columns:1fr;gap:20px;padding-bottom:55px}.destination-guide-lead{position:static}.destination-guide-lead>p{font-size:17px}.destination-photo-story{padding:55px 0}.destination-photo-grid{grid-template-columns:1fr 1fr}.destination-photo-grid figure:first-child{grid-row:auto;grid-column:span 2}.destination-photo-grid figure:first-child img{min-height:280px}}
 @media(max-width:520px){.destination-guide-notes{grid-template-columns:1fr;gap:20px}.destination-photo-story .section-heading{align-items:flex-start;flex-direction:column;gap:8px}.destination-photo-grid{gap:8px}.destination-photo-grid img{min-height:165px}.destination-photo-grid figure:first-child img{min-height:220px}.destination-photo-grid figcaption{font-size:9px}}
+
+
+/* The Story of Travel — thematic chapter navigation and present-day bridge */
+.history-lenses{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 25px}
+.history-lenses button{border:1px solid #d8ded6;border-radius:30px;background:transparent;color:#536158;padding:10px 15px;font-size:10px;font-weight:700;transition:background .2s,border-color .2s,color .2s}
+.history-lenses button:hover{border-color:#547765;color:#214b3c}
+.history-lenses button.active{background:#214b3c;border-color:#214b3c;color:#fff}
+.history-present{display:grid;grid-template-columns:1.1fr .9fr;gap:55px;align-items:center;padding-block:72px}
+.history-present h2{font:400 clamp(34px,4.2vw,54px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:14px 0}
+.history-present>div:first-child>p{max-width:580px;color:#6c786f;font-size:13px;line-height:1.8}
+.history-present-links{display:grid;border-top:1px solid #dce2da}
+.history-present-links button{display:flex;align-items:center;justify-content:space-between;gap:15px;text-align:left;border:0;border-bottom:1px solid #dce2da;background:none;padding:17px 2px;color:#214b3c;font-size:12px;font-weight:700}
+.history-present-links button:hover{padding-inline:8px;color:#9a7048}
+@media(max-width:700px){.history-lenses{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}.history-lenses button{flex:0 0 auto}.history-present{grid-template-columns:1fr;gap:25px;padding-block:55px}}
