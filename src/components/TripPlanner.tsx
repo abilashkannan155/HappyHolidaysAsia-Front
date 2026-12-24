@@ -10,6 +10,7 @@ const budgets = ["Under ₹15,000","₹15,000–₹35,000","₹35,000–₹75,00
 export default function TripPlanner({locale,onPlanWithDisha,onNavigate}:Props) {
   const t=getTranslations(locale);
   const styleLabels:Record<string,string>={"Culture & food":t.tripPlannerStyleCulture,"Nature & outdoors":t.tripPlannerStyleNature,"Rest & recharge":t.tripPlannerStyleRest,"Adventure":t.tripPlannerStyleAdventure,"A little of everything":t.tripPlannerStyleAll};
+  const budgetLabel=budget==="Flexible"?t.tripPlannerFlexible:budget;
   const [stops,setStops]=useState<string[]>([]);
   const [candidate,setCandidate]=useState("");
   const [startDate,setStartDate]=useState("");
@@ -50,11 +51,11 @@ export default function TripPlanner({locale,onPlanWithDisha,onNavigate}:Props) {
         <label className="trip-planner-notes">{t.tripPlannerNotesLabel}<textarea rows={3} value={notes} onChange={event=>setNotes(event.target.value)} placeholder={t.tripPlannerNotesPlaceholder}/></label>
       </section>
       <aside className="trip-planner-preview">
-        <div className="trip-planner-preview-top"><span className="eyebrow">{t.tripPlannerPreview}</span><span className="trip-planner-preview-count">{stops.length} / 5 stops</span></div>
+        <div className="trip-planner-preview-top"><span className="eyebrow">{t.tripPlannerPreview}</span><span className="trip-planner-preview-count">{stops.length} / 5 {t.tripPlannerStops}</span></div>
         <h2>{stops.length?stops.join(" → "):t.tripPlannerYourStory}</h2>
         <p>{days} {t.tripPlannerDays} · {adults} {t.tripPlannerAdults.toLowerCase()} · {children} {t.tripPlannerChildren.toLowerCase()}</p>
         <div className="trip-planner-preview-route">{itinerary.map(item=><article key={item.day}><span>{t.tripPlannerDayLabel} {String(item.day).padStart(2,"0")}</span><div><strong>{item.stop}</strong><small>{item.title}</small></div></article>)}</div>
-        <div className="trip-planner-preview-foot"><span>{t.tripPlannerTravelMood}</span><strong>{style}</strong><span>{t.tripPlannerBudgetGuide}</span><strong>{budget} / person</strong><span>{t.tripPlannerTravelDate}</span><strong>{startDate||t.tripPlannerToBeDecided}</strong></div>
+        <div className="trip-planner-preview-foot"><span>{t.tripPlannerTravelMood}</span><strong>{styleLabels[style]??style}</strong><span>{t.tripPlannerBudgetGuide}</span><strong>{budgetLabel} {t.tripPlannerPerPerson}</strong><span>{t.tripPlannerTravelDate}</span><strong>{startDate||t.tripPlannerToBeDecided}</strong></div>
         <button type="button" className="trip-planner-disha" onClick={sendToDisha}><Sparkle/> {t.tripPlannerRefineDisha} <ArrowRight/></button>
         <small className="trip-planner-disclaimer">{t.tripPlannerDisclaimer}</small>
       </aside>
