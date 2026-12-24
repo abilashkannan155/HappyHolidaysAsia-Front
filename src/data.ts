@@ -31,6 +31,10 @@ export type MediaAsset = {
   url: string;
   altText: string;
   role: "hero" | "category" | "destination" | "tour";
+  /** Optional short, muted destination preview hosted on the media CDN. */
+  videoUrl?: string;
+  /** Optional optimized poster; url remains the required fallback image. */
+  posterUrl?: string;
 };
 
 // Replace this demo adapter with the CMS homepage/media API.
