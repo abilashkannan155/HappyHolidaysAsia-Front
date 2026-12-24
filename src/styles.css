@@ -1805,3 +1805,36 @@ body { color:var(--ink); background:var(--canvas); }
 .disha-day-stop-label select{width:100%;min-width:0;height:30px;padding:0 8px;border:1px solid #dfe6dd;border-radius:7px;background:#f8faf8;color:#304236;font:inherit;font-size:10px}
 .disha-day-editor{display:grid;gap:7px;min-width:0}
 @media print{.disha-day-stop-label select{border:0!important;padding:2px 0!important;background:#fff!important}}
+
+
+/* Disha complete proposal review */
+.disha-review-trigger{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;margin-top:12px;padding:11px;border:0;border-radius:9px;background:#254f3a;color:#fff;font-size:10px;font-weight:750}
+.disha-proposal-review{display:grid;gap:13px;margin-top:12px;padding:14px;border:1px solid #dce6dc;border-radius:12px;background:#fff}
+.disha-review-top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.disha-review-top small{color:#748176;font-size:8px;font-weight:800;letter-spacing:.12em}
+.disha-review-top h3{margin:5px 0 0;color:#263b2e;font:600 17px Georgia,serif}
+.disha-review-top>span{padding:5px 8px;border-radius:99px;background:#f4eee5;color:#8a6346;font-size:9px;font-weight:800}
+.disha-review-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.disha-review-stats>div{padding:9px;border-radius:8px;background:#f5f8f5}
+.disha-review-stats small,.disha-review-stats strong{display:block}
+.disha-review-stats small{margin-bottom:4px;color:#7b877d;font-size:9px}
+.disha-review-stats strong{color:#314b39;font-size:10px}
+.disha-review-route,.disha-review-schedule,.disha-review-budget{display:grid;gap:8px}
+.disha-review-route>strong,.disha-review-schedule>strong,.disha-review-budget>strong{color:#314b39;font-size:11px}
+.disha-review-route>div{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center}
+.disha-review-route>div span{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#31513e;color:#fff;font-size:9px}
+.disha-review-route>div b{color:#304236;font-size:10px}
+.disha-review-route>div small{color:#78847a;font-size:9px}
+.disha-review-route>p,.disha-review-schedule>p,.disha-review-budget>p{margin:0;color:#667469;font-size:10px;line-height:1.5}
+.disha-review-schedule>div{display:grid;grid-template-columns:42px 1fr;gap:8px;padding-top:8px;border-top:1px solid #e8eee8}
+.disha-review-schedule>div>span{color:#a16b4f;font-size:9px;font-weight:800}
+.disha-review-schedule section b,.disha-review-schedule section small{display:block}
+.disha-review-schedule section b{color:#304236;font-size:10px}
+.disha-review-schedule section small{margin-top:3px;color:#738075;font-size:9px}
+.disha-review-schedule section p{margin:5px 0 0;color:#667469;font-size:9px;line-height:1.5}
+.disha-review-budget{padding:10px;border-radius:8px;background:#f5f8f5}
+.disha-review-budget small{color:#7a867d;font-size:9px;line-height:1.5}
+.disha-review-actions{display:grid;gap:7px}
+.disha-review-actions button,.disha-review-actions a{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border:1px solid #dce6dc;border-radius:8px;background:#fff;color:#31513e;text-decoration:none;font-size:10px;font-weight:750}
+.disha-review-actions a{background:#eaf5ee;border-color:#d6e9dc;color:#18764b}
+@media print{.disha-review-trigger,.disha-review-actions,.disha-review-top>span{display:none!important}.disha-proposal-review{break-inside:avoid}}
