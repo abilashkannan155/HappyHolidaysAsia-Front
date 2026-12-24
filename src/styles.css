@@ -2291,3 +2291,25 @@ a, button { touch-action: manipulation; }
 .disha-itinerary-heading-actions button:first-child:hover{background:#e2eee1}
 .disha-itinerary-heading-actions button:focus-visible{outline:2px solid #527e5d;outline-offset:2px}
 @media(max-width:520px){.disha-itinerary-heading-actions{justify-content:flex-end}.disha-itinerary-heading-actions button:first-child{font-size:8px;padding:7px}}
+
+
+/* Disha itinerary feasibility review */
+.disha-feasibility{margin:16px 0;padding:16px;border:1px solid #e2e9e1;border-radius:14px;background:linear-gradient(145deg,#fbfdfb,#f5f8f3);color:#263b2e}
+.disha-feasibility-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.disha-feasibility-heading>div{display:grid;gap:3px}
+.disha-feasibility-heading strong{font-size:12px;font-weight:800}
+.disha-feasibility-heading small,.disha-feasibility-stats small{font-size:9px;color:#77877a}
+.disha-feasibility-heading>span{padding:5px 9px;border-radius:99px;font-size:9px;font-weight:800}
+.disha-feasibility-heading>span.is-warning{background:#fff0df;color:#9a5a22}
+.disha-feasibility-heading>span.is-clear{background:#e7f2e6;color:#386343}
+.disha-feasibility-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:13px 0}
+.disha-feasibility-stats>div{display:grid;gap:2px;padding:9px;border:1px solid #e8eee7;border-radius:9px;background:#fff}
+.disha-feasibility-stats strong{font-size:17px;line-height:1.2;font-variant-numeric:tabular-nums}
+.disha-feasibility ul{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.disha-feasibility li{display:grid;gap:3px;padding:9px 10px;border-left:3px solid #c9d9c7;border-radius:0 8px 8px 0;background:#fff}
+.disha-feasibility li.warning{border-left-color:#d49a5b}
+.disha-feasibility li strong{font-size:10px}
+.disha-feasibility li span,.disha-feasibility-clear{font-size:10px;line-height:1.55;color:#69786d}
+.disha-feasibility-clear{margin:10px 0 0}
+.disha-feasibility-disclaimer{display:block;margin-top:12px;color:#829086;font-size:9px;line-height:1.5}
+@media(max-width:520px){.disha-feasibility{padding:12px}.disha-feasibility-heading{align-items:flex-start}.disha-feasibility-stats strong{font-size:15px}}
