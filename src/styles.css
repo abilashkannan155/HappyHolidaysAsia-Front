@@ -2389,3 +2389,23 @@ a, button { touch-action: manipulation; }
 @media(max-width:480px) { .destination-experience-grid { grid-template-columns:1fr; } .destination-experience-grid article { min-height:190px; padding:20px; } }
 
 .page-loading{min-height:52vh;display:grid;place-items:center;padding:32px;color:#617267;font-size:13px;letter-spacing:.04em}
+
+/* WCAG contrast corrections for the homepage editorial sections. */
+.pathways-intro > .eyebrow,
+.category-section > .section-heading .eyebrow,
+.featured-section > .page-wrap > .section-heading .eyebrow,
+.journey-carousel-heading .eyebrow {
+  color: #536258;
+}
+.pathways-intro > p,
+.featured-section > .page-wrap > .section-heading p,
+.journey-carousel-heading p {
+  color: #4f5d54;
+}
+.lux-proof-inner > span {
+  color: #625d53;
+}
+.lux-proof-inner p b,
+p > b {
+  color: #51452f;
+}
