@@ -271,6 +271,11 @@ export type BookingEnquiryInput = {
   phone: string;
   travelDate: string;
   travellers: string;
+  adults: string;
+  children: string;
+  rooms: string;
+  roomPreference: string;
+  budget: string;
   message: string;
   tourId?: string;
 };
