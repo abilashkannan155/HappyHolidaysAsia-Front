@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Compass, Heart, ShieldCheck, Sparkle, GlobeHemisphereWest, HandHeart, CheckCircle, MapPin } from "@phosphor-icons/react";
 import { demoMedia, tours, translations } from "../data";
 import TourCard from "../components/TourCard";
+import MediaFrame from "../components/MediaFrame";
 import Countdown from "../components/Countdown";
 import type { Tour } from "../data";
 import { findHomeTour, getDemoHomeContent, getHomeContent } from "../services/contentService";
@@ -22,7 +23,7 @@ export default function HomePage({ locale, onNavigate, onTour }: { locale: strin
   return (
     <main>
       <section className="lux-hero">
-        <div className="lux-hero-image" style={{ backgroundImage: "linear-gradient(90deg,rgba(18,28,24,.72),rgba(18,28,24,.18) 72%),url('" + hero.url + "')" }} role="img" aria-label={hero.altText} />
+        <MediaFrame className="lux-hero-image" image={hero.posterUrl ?? hero.url} alt={hero.altText} video={hero.videoUrl} />
         <div className="lux-hero-inner page-wrap"><div className="lux-hero-copy"><span className="lux-eyebrow"><i /> THE ART OF GOING FURTHER</span><h1>{t.headline}</h1><p>{t.subhead}</p><div className="lux-hero-actions"><button className="lux-button lux-button-light" onClick={() => onNavigate("tours")}>Explore journeys <ArrowRight size={17}/></button><button className="lux-text-button" onClick={() => onNavigate("custom")}>Plan a journey around me <ArrowUpRight size={17}/></button></div></div><div className="lux-hero-note"><span>TRAVEL, THOUGHTFULLY</span><strong>Made for the moments<br/>you will remember.</strong><small>India · Asia · The world</small></div></div>
         <div className="lux-hero-caption page-wrap"><span>01 — A WORLD OF POSSIBILITIES</span><span>SCROLL TO DISCOVER ↓</span></div>
       </section>
