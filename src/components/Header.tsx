@@ -21,10 +21,27 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
           <button onClick={() => navigate("destinations")}>{t.destinations}</button>
           <div className="nav-dropdown">
             <button aria-haspopup="true" onClick={() => navigate("categories")}>{t.experiences} <CaretDown size={14} /></button>
-            <div className="dropdown-panel">
-              {["Holiday packages","Custom trips","FIT","College IV","School tours","Pilgrimage","Strangers trips","Bike tours"].map(name =>
-                <button key={name} onClick={() => navigate("category:" + name)}>{name}</button>
-              )}
+            <div className="dropdown-panel mega-menu">
+              <section className="mega-menu-intro">
+                <span className="eyebrow">FIND YOUR WAY TO GO</span>
+                <strong>Journeys for every kind of traveller.</strong>
+                <p>From ready-to-go holidays to experiences shaped around your group.</p>
+                <button className="mega-feature-link" onClick={() => navigate("categories")}>Explore all experiences <span>↗</span></button>
+              </section>
+              <section className="mega-menu-group">
+                <small>HOLIDAYS & GETAWAYS</small>
+                {["Holiday packages","Custom trips","FIT"].map(name => <button key={name} onClick={() => navigate("category:" + name)}>{name}<span>↗</span></button>)}
+              </section>
+              <section className="mega-menu-group">
+                <small>GROUP EXPERIENCES</small>
+                {["College IV","School tours","Strangers trips","Bike tours"].map(name => <button key={name} onClick={() => navigate("category:" + name)}>{name}<span>↗</span></button>)}
+              </section>
+              <section className="mega-menu-group">
+                <small>MEANINGFUL JOURNEYS</small>
+                <button onClick={() => navigate("category:Pilgrimage")}>Pilgrimage tours<span>↗</span></button>
+                <button onClick={() => navigate("offers")}>Current offers<span>↗</span></button>
+                <button onClick={() => navigate("custom")}>Talk to a trip specialist<span>↗</span></button>
+              </section>
             </div>
           </div>
           <button onClick={() => navigate("journal")}>Journal</button>
