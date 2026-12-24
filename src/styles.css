@@ -1467,3 +1467,35 @@ body { color:var(--ink); background:var(--canvas); }
 .catalog-grid .duration{font-size:9px}
 .catalog-grid .tour-card-discover{margin-top:13px;padding:13px 0 0}
 @media(max-width:600px){.catalog-secondary-filters{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px}.catalog-secondary-filters label{display:grid;gap:6px;align-items:start;font-size:8px}.catalog-secondary-filters select{min-width:0;width:100%;font-size:10px}.catalog-grid .tour-image-button{height:235px}.tour-image-caption{left:16px;bottom:15px}.catalog-grid .tour-info{padding:15px}.tour-route-stops span{font-size:7px}}
+
+/* Side-by-side tour comparison */
+.tour-compare-control{position:absolute;z-index:4;top:14px;right:14px;display:flex;align-items:center;gap:6px;padding:9px 12px;border:1px solid #ffffff9c;border-radius:2px;background:#fffffff0;color:#29483d;font-size:9px;font-weight:800;letter-spacing:.06em;cursor:pointer;box-shadow:0 3px 15px #0002}
+.tour-compare-control svg{font-size:15px}
+.tour-compare-control[aria-pressed=true]{background:#173f35;color:#fff;border-color:#173f35}
+.tour-compare-dock{position:sticky;z-index:12;bottom:14px;display:flex;align-items:center;gap:20px;margin:24px 0;padding:14px 18px;background:#fff;border:1px solid #dcded5;box-shadow:0 12px 40px #172c2530}
+.tour-compare-dock>div{display:flex;align-items:center;gap:12px;flex:1}
+.tour-compare-dock>div>svg{font-size:24px;color:#1764a7}
+.tour-compare-dock span{display:grid;gap:4px}
+.tour-compare-dock strong{font:400 17px Georgia,serif;color:#27382f}
+.tour-compare-dock small{font-size:10px;color:#828981}
+.tour-compare-dock .btn{padding:13px 18px;font-size:10px}
+.tour-compare-dock .btn:disabled{opacity:.45;cursor:not-allowed}
+.tour-compare-clear{padding:10px;border:0;background:transparent;color:#777f77;font-size:10px;text-decoration:underline;cursor:pointer}
+.tour-comparison-panel{margin:35px 0 60px;padding:32px;background:#f4f3ec;border:1px solid #e4e3d9;scroll-margin-top:30px}
+.tour-comparison-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px}
+.tour-comparison-heading h2{margin:12px 0 0;color:#21332b;font:400 clamp(30px,3.5vw,44px)/1.1 Georgia,serif}
+.tour-comparison-heading>button{display:grid;place-items:center;width:38px;height:38px;border:1px solid #d8dbd1;background:#fff;color:#32483c;cursor:pointer}
+.tour-comparison-scroll{overflow-x:auto;background:#fff;border:1px solid #dedfd7}
+.tour-comparison-scroll table{width:100%;min-width:650px;border-collapse:collapse;text-align:left}
+.tour-comparison-scroll th,.tour-comparison-scroll td{padding:16px 18px;border-bottom:1px solid #e9eae4;vertical-align:top}
+.tour-comparison-scroll thead th{min-width:170px;background:#173f35;color:#fff;font:400 17px Georgia,serif}
+.tour-comparison-scroll thead th:first-child{min-width:125px;color:#d6c08f;font:800 9px Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.tour-comparison-scroll thead th strong{display:block;line-height:1.3}
+.tour-comparison-scroll thead th small{display:block;margin-top:7px;color:#c6d3cc;font:10px Arial,sans-serif}
+.tour-comparison-scroll thead th button{margin-top:12px;padding:8px 10px;border:1px solid #ffffff75;background:transparent;color:#fff;font-size:9px;cursor:pointer}
+.tour-comparison-scroll tbody th{width:145px;background:#f8f8f4;color:#4a5a50;font-size:10px;font-weight:800}
+.tour-comparison-scroll td{color:#5c685f;font-size:11px;line-height:1.7}
+.tour-comparison-scroll tbody tr:nth-child(even) td{background:#fbfbf8}
+.tour-comparison-note{display:flex;align-items:flex-start;gap:9px;margin:16px 0 0;color:#778078;font-size:10px;line-height:1.7}
+.tour-comparison-note svg{flex:0 0 auto;color:#38836e;font-size:16px}
+@media(max-width:600px){.tour-compare-dock{bottom:8px;gap:8px;padding:11px}.tour-compare-dock>div>svg{font-size:20px}.tour-compare-dock strong{font-size:14px}.tour-compare-dock small{font-size:8px}.tour-compare-dock .btn{padding:11px 9px;font-size:8px;white-space:nowrap}.tour-compare-clear{font-size:9px;padding:5px}.tour-comparison-panel{padding:20px 12px;margin:25px 0 40px}.tour-comparison-heading h2{font-size:30px}}
