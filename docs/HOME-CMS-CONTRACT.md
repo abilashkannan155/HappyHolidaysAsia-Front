@@ -227,3 +227,28 @@ Editorial governance:
 The frontend currently has public adapters for homepage content, tour catalogue, destination catalogue, tour details, booking enquiries and the travel-history timeline. Each adapter has a demo fallback. Demo fallback is not evidence that a live backend endpoint exists.
 
 The following remain separate backend contracts and must not be simulated as confirmed transactions: departure inventory and availability holds, live quotes, reservation/booking confirmation, payment checkout, customer account authentication, community story/media upload and moderation, referral attribution and reward settlement, destination/experience detail CMS, translations and dynamic navigation.
+
+
+## Progressive image and video media
+
+Media records may optionally include `videoUrl` and `posterUrl`. Existing image-only records remain valid.
+
+```json
+{
+  "id": "hero-01",
+  "url": "https://cdn.example.com/media/alps-poster.webp",
+  "posterUrl": "https://cdn.example.com/media/alps-poster-1920.avif",
+  "videoUrl": "https://cdn.example.com/media/alps-loop-720p.mp4",
+  "altText": "A mountain train travelling through an alpine valley",
+  "role": "hero"
+}
+```
+
+Delivery requirements:
+- Store binaries in object storage and deliver through a CDN. PostgreSQL stores metadata and URLs, never video bytes.
+- Keep `url` as a required image fallback; use an optimized AVIF/WebP `posterUrl` where available.
+- Use short, silent, loopable clips (typically 5–12 seconds), compressed MP4/H.264 and optional WebM renditions.
+- The homepage attaches the video source only when the hero approaches the viewport. Reduced-motion visitors retain the poster. If playback fails, the poster remains.
+- Keep catalogue cards image-first. Reserve video for the homepage hero and selected editorial destination features.
+- Generate responsive image derivatives and compressed video renditions during upload. Validate MIME type, file size and duration, scan uploads, and use signed administrative upload URLs.
+- Monitor storage and CDN egress. Delivery cost is driven by bytes watched, cache misses and traffic volume.
