@@ -6,7 +6,7 @@ import HomePage from "./pages/HomePage";
 import ToursPage from "./pages/ToursPage";
 import DetailPage from "./pages/DetailPage";
 import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
-import type { Tour } from "./data";
+import type { Tour } from "./data";\nimport { submitPublicBookingEnquiry } from "./services/contentService";
 import AdminPage from "./pages/AdminPage";
 import { CategoryLandingPage, SpecialistRequestPage, OffersPage, JournalPage, GalleryPage, AccountExperiencePage } from "./pages/ExperiencePages";
 import {
@@ -35,7 +35,7 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const openEnquiry = (tour?: Tour | null) => setEnquiry({ open: true, tour });
-  const submitEnquiry = (_payload: EnquiryPayload) => setEnquiryCount(count => count + 1);
+  const submitEnquiry = async (payload: EnquiryPayload) => {\n    const result = await submitPublicBookingEnquiry(payload);\n    setEnquiryCount(count => count + 1);\n    return result;\n  };
 
   const category = view.startsWith("category:") ? view.slice("category:".length) : undefined;
   const destination = view.startsWith("destination:") ? view.slice("destination:".length) : undefined;
