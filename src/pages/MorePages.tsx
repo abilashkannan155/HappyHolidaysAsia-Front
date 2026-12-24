@@ -1,10 +1,27 @@
-import { ArrowUpRight, CheckCircle, MapPin, UsersThree, HandHeart, Gift, QrCode, Wallet, Clock, Globe, Phone, EnvelopeSimple } from "@phosphor-icons/react";
+import { useMemo, useState } from "react";
+import { ArrowUpRight, CheckCircle, MapPin, UsersThree, HandHeart, Gift, QrCode, Wallet, Clock, Globe, Phone, EnvelopeSimple, MagnifyingGlass, X } from "@phosphor-icons/react";
 import { destinations, tours } from "../data";
 import TourCard from "../components/TourCard";
 import type { Tour } from "../data";
 
 export function DestinationsPage({ onNavigate }: { onNavigate: (view: string) => void }) {
-  return <main className="inner-page page-wrap"><div className="page-intro"><span className="eyebrow">GO WHERE YOU FEEL CALLED</span><h1>Places that open something in you.</h1><p>Explore destinations with thoughtfully planned ways to experience them.</p></div><div className="dest-list">{destinations.map(d => <button key={d.name} onClick={() => onNavigate("destination:" + d.name)}><img src={d.image} alt={d.name}/><span><small>{d.country} · {d.count} journeys</small><strong>{d.name}</strong><em>{d.note}</em></span><ArrowUpRight/></button>)}</div></main>;
+  const [query,setQuery]=useState("");
+  const [country,setCountry]=useState("All regions");
+  const regions=useMemo(()=>["All regions",...Array.from(new Set(destinations.map(d=>d.country)))],[]);
+  const filtered=destinations.filter(d=>(country==="All regions"||d.country===country)&&[d.name,d.country,d.note].join(" ").toLowerCase().includes(query.toLowerCase()));
+  const totalPackages=(name:string,countryName:string)=>tours.filter(t=>t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===countryName.toLowerCase()).length;
+  return <main className="inner-page page-wrap destination-discovery">
+    <div className="page-intro"><span className="eyebrow">GO WHERE YOU FEEL CALLED</span><h1>Find a place that feels like yours.</h1><p>Start with a destination. Discover the journeys, experiences and ways to travel that make it special.</p></div>
+    <section className="destination-discovery-toolbar" aria-label="Find destinations">
+      <label className="destination-search"><MagnifyingGlass/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search places, countries or experiences" aria-label="Search destinations"/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label="Clear destination search"><X/></button>}</label>
+      <div className="destination-regions" aria-label="Filter destinations by country">{regions.map(region=><button type="button" key={region} className={country===region?"active":""} onClick={()=>setCountry(region)}>{region}</button>)}</div>
+    </section>
+    <div className="destination-results-meta"><span>{filtered.length} destinations</span><span>Curated travel inspiration</span></div>
+    {filtered.length?<div className="destination-discovery-grid">{filtered.map((d,i)=><button className={i===0&&!query&&country==="All regions"?"destination-featured":""} key={d.name} onClick={()=>onNavigate("destination:"+d.name)}>
+      <img src={d.image} alt={d.name+" — "+d.note} loading="lazy"/><span className="destination-card-shade"/><span className="destination-card-copy"><small>{d.country} · {totalPackages(d.name,d.country)} sample journeys</small><strong>{d.name}</strong><em>{d.note}</em><b>Explore destination <ArrowUpRight/></b></span>
+    </button>)}</div>:<div className="empty-state"><MagnifyingGlass size={32}/><h3>No destinations match</h3><p>Try another place or clear your filters.</p><button className="btn btn-dark" onClick={()=>{setQuery("");setCountry("All regions")}}>Clear search</button></div>}
+    <section className="destination-planner"><div><span className="eyebrow">NOT SURE WHERE TO BEGIN?</span><h2>Tell us the kind of trip you have in mind.</h2><p>Share your dates, interests and budget. Our team can suggest destinations and shape a route around you.</p></div><button className="btn btn-dark" onClick={()=>onNavigate("custom")}>Plan a custom journey <ArrowUpRight/></button></section>
+  </main>;
 }
 
 export function CategoriesPage({ onNavigate }: { onNavigate: (view: string) => void }) {
@@ -39,9 +56,18 @@ export function ServicePage({ kind, onEnquire }: { kind: "corporate" | "educatio
   return <main className="inner-page page-wrap"><div className="custom-layout"><div className="page-intro"><span className="eyebrow">{corporate ? "BUSINESS TRAVEL" : "LEARNING BEYOND BOUNDARIES"}</span><h1>{corporate ? "Travel coordination for teams and businesses." : "Journeys that make learning real."}</h1><p>{corporate ? "Corporate travel planning, group movement, accommodation coordination and support for business travellers." : "College industrial visits, student group journeys, study mobility information and institution-focused travel support."}</p><button className="btn btn-dark" onClick={onEnquire}>Talk to our team <ArrowUpRight/></button></div><img src={corporate ? "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=85" : "https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=1100&q=85"} alt={corporate ? "Business team meeting" : "Students in a group learning activity"}/></div></main>;
 }
 
-export function DestinationTours({ name, onTour }: { name: string; onTour: (tour: Tour) => void }) {
-  const matches = tours.filter(t => t.location.toLowerCase().includes(name.toLowerCase()) || t.country.toLowerCase() === name.toLowerCase());
-  return <main className="inner-page page-wrap"><div className="page-intro"><span className="eyebrow">DESTINATION GUIDE</span><h1>{name}, waiting to be discovered.</h1><p>Explore journeys and experiences for this destination.</p></div><div className="tour-grid">{matches.length ? matches.map(t => <TourCard key={t.id} tour={t} onOpen={onTour}/>) : <div className="empty-state">We are preparing journeys for this destination. Ask us for a custom trip.</div>}</div></main>;
+export function DestinationTours({ name, onTour, onNavigate }: { name: string; onTour: (tour: Tour) => void; onNavigate:(view:string)=>void }) {
+  const [query,setQuery]=useState("");
+  const [category,setCategory]=useState("All journeys");
+  const matches=tours.filter(t=>(t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===name.toLowerCase())&&(category==="All journeys"||t.category===category)&&[t.title,t.summary,t.location,t.country].join(" ").toLowerCase().includes(query.toLowerCase()));
+  const availableCategories=Array.from(new Set(tours.filter(t=>t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===name.toLowerCase()).map(t=>t.category)));
+  return <main className="inner-page page-wrap destination-detail-page">
+    <button className="destination-back" onClick={()=>onNavigate("destinations")}>← All destinations</button>
+    <div className="destination-detail-heading"><span className="eyebrow">DESTINATION GUIDE</span><h1>{name}, waiting to be discovered.</h1><p>Explore available sample journeys, or ask our specialists to create a route around your interests.</p></div>
+    <div className="destination-package-toolbar"><label className="destination-search"><MagnifyingGlass/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={"Search journeys in "+name} aria-label={"Search journeys in "+name}/>{query&&<button onClick={()=>setQuery("")} aria-label="Clear search"><X/></button>}</label><label className="destination-category-filter"><span>Travel style</span><select value={category} onChange={e=>setCategory(e.target.value)}><option>All journeys</option>{availableCategories.map(x=><option key={x}>{x}</option>)}</select></label></div>
+    <div className="destination-results-meta"><span>{matches.length} sample journeys</span><span>Availability and prices require confirmation</span></div>
+    {matches.length?<div className="tour-grid">{matches.map(t=><TourCard key={t.id} tour={t} onOpen={onTour}/>)}</div>:<div className="empty-state"><MapPin size={32}/><h3>No matching sample journeys</h3><p>We can still help plan a journey in {name} around your dates and preferences.</p><button className="btn btn-dark" onClick={()=>onNavigate("custom")}>Request a custom itinerary <ArrowUpRight/></button></div>}
+  </main>;
 }
 
 export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
