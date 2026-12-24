@@ -144,3 +144,35 @@ test("trip planner fields and itinerary preview follow the selected locale", asy
   await expect(page.getByLabel("الوجهة")).toBeVisible();
   await expect(page.getByRole("button", { name: "أضف محطة" })).toBeVisible();
 });
+
+
+test("journey discovery filters and comparison labels follow the selected locale", async ({ page }) => {
+  await page.goto("/journeys");
+  const locale = page.locator(".locale-select select");
+  await locale.selectOption("ml");
+  await expect(page.getByRole("heading", { level: 1, name: "നിങ്ങളുടെ അടുത്ത യാത്ര കണ്ടെത്തൂ." })).toBeVisible();
+  await expect(page.getByLabel("യാത്രികരുടെ തരം")).toBeVisible();
+  await expect(page.getByLabel("യാത്രാ കാലയളവ്")).toBeVisible();
+  await expect(page.getByPlaceholder("സ്ഥലങ്ങൾ, അനുഭവങ്ങൾ അല്ലെങ്കിൽ യാത്രകൾ തിരയൂ…")).toBeVisible();
+
+  await locale.selectOption("ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1, name: "اكتشف رحلتك القادمة." })).toBeVisible();
+  await expect(page.getByLabel("نوع المسافر")).toBeVisible();
+  await expect(page.getByPlaceholder("ابحث عن وجهات أو تجارب أو رحلات…")).toBeVisible();
+});
+
+test("journey detail navigation and FAQs follow the selected locale", async ({ page }) => {
+  await page.goto("/journey/kerala-backwater-and-hills");
+  const locale = page.locator(".locale-select select");
+  await locale.selectOption("ml");
+  await expect(page.locator(".journey-detail-nav")).toContainText("പ്രധാന സവിശേഷതകൾ");
+  await expect(page.getByRole("heading", { name: "യാത്രയുടെ പ്രധാന സവിശേഷതകൾ" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "പതിവ് ചോദ്യങ്ങൾ" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "ഈ യാത്രയെക്കുറിച്ച് അന്വേഷിക്കൂ" })).toBeVisible();
+
+  await locale.selectOption("ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.locator(".journey-detail-nav")).toContainText("أبرز المزايا");
+  await expect(page.getByRole("heading", { name: "الأسئلة الشائعة" })).toBeVisible();
+});
