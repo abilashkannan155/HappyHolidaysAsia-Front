@@ -30,6 +30,13 @@ export default function HomePage({ locale, onNavigate, onTour }: { locale: strin
         </div>
       </section>
 
+      <section className="trust-strip page-wrap" aria-label="Our travel approach">
+        <div><span className="trust-icon">✦</span><p><strong>Thoughtfully planned</strong><small>Journeys shaped around real people</small></p></div>
+        <div><span className="trust-icon">⌖</span><p><strong>Clear from the start</strong><small>Helpful details before you enquire</small></p></div>
+        <div><span className="trust-icon">♡</span><p><strong>Human support</strong><small>A team to help at every step</small></p></div>
+        <div><span className="trust-icon">↗</span><p><strong>Your kind of travel</strong><small>Group, family or made just for you</small></p></div>
+      </section>
+
       <section className="section page-wrap category-section">
         <div className="section-heading"><div><span className="eyebrow">MADE FOR THE WAY YOU TRAVEL</span><h2>{t.categories}</h2><p>From a few days away to a journey you have imagined for years.</p></div><button className="text-link" onClick={() => onNavigate("categories")}>{t.viewAll}<ArrowUpRight /></button></div>
         <div className="category-grid">
