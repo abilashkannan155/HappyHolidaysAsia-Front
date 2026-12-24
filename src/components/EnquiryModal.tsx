@@ -15,12 +15,12 @@ export type EnquiryPayload = {
 export default function EnquiryModal({ tour, onClose, onSubmit }: {
   tour?: Tour | null;
   onClose: () => void;
-  onSubmit: (payload: EnquiryPayload) => void;
+  onSubmit: (payload: EnquiryPayload) => Promise<{ reference?: string }>;
 }) {
   const [step,setStep]=useState<"details"|"review"|"sent">("details");
   const [form,setForm]=useState({name:"",email:"",phone:"",travelDate:"",travellers:"2",message:""});
   const [consented,setConsented]=useState(false);
-  const [errors,setErrors]=useState<string[]>([]);
+  const [errors,setErrors]=useState<string[]>([]);\n  const [submitting,setSubmitting]=useState(false);\n  const [submitError,setSubmitError]=useState("");\n  const [reference,setReference]=useState<string>();
   const update=(key:keyof typeof form,value:string)=>setForm(old=>({...old,[key]:value}));
   const today=new Date().toLocaleDateString("en-CA");
   const validate=(event:FormEvent<HTMLFormElement>)=>{
@@ -41,7 +41,7 @@ export default function EnquiryModal({ tour, onClose, onSubmit }: {
   return <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)onClose();}}>
     <section className="enquiry-modal conversion-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
       <button className="modal-close" onClick={onClose} aria-label="Close enquiry form"><X size={20}/></button>
-      {step==="sent"?<div className="success-state" role="status"><CheckCircle size={48}/><h2>Thank you, {form.name.split(" ")[0]}.</h2><p>Your enquiry preview has been recorded in this browser session only. It has not been sent to Happy Holidays Asia. The live CRM submission and confirmation reference require the enquiry API.</p><div className="conversion-reference"><span>Journey</span><strong>{tour?.title??"Custom travel enquiry"}</strong><span>Travellers</span><strong>{form.travellers}</strong>{form.travelDate&&<><span>Preferred date</span><strong>{form.travelDate}</strong></>}</div><button className="btn btn-dark" onClick={onClose}>Done</button></div>:
+      {step==="sent"?<div className="success-state" role="status"><CheckCircle size={48}/><h2>Thank you, {form.name.split(" ")[0]}.</h2><p>Your enquiry has been securely submitted to the travel team. We will contact you using the details provided.</p><div className="conversion-reference">{reference&&<><span>Enquiry reference</span><strong>{reference}</strong></>}<span>Journey</span><strong>{tour?.title??"Custom travel enquiry"}</strong><span>Travellers</span><strong>{form.travellers}</strong>{form.travelDate&&<><span>Preferred date</span><strong>{form.travelDate}</strong></>}</div><button className="btn btn-dark" onClick={onClose}>Done</button></div>:
       <>
         <div className="conversion-progress"><span className={step==="details"?"active":"complete"}>01 <b>Your details</b></span><i/><span className={step==="review"?"active":""}>02 <b>Review</b></span></div>
         {step==="details"?<>
@@ -63,8 +63,8 @@ export default function EnquiryModal({ tour, onClose, onSubmit }: {
           <div className="enquiry-review-card">{tour&&<div className="enquiry-review-tour"><img src={tour.image} alt={tour.imageAlt}/><strong>{tour.title}</strong></div>}
             <div><span>Name</span><strong>{form.name}</strong></div><div><span>Email</span><strong>{form.email}</strong></div><div><span>Phone / WhatsApp</span><strong>{form.phone}</strong></div><div><span>Preferred date</span><strong>{form.travelDate||"Flexible / not decided"}</strong></div><div><span>Travellers</span><strong>{form.travellers}</strong></div>{form.message&&<div className="review-message"><span>Additional notes</span><strong>{form.message}</strong></div>}
           </div>
-          <div className="enquiry-review-actions"><button className="btn btn-light" onClick={()=>setStep("details")}><ArrowLeft/> Edit details</button><button className="btn btn-dark" onClick={confirm}>Confirm preview <CheckCircle/></button></div>
-          <p className="enquiry-privacy-note">Confirming records a local preview only. It does not submit a live enquiry, reserve seats or charge a payment.</p>
+          <div className="enquiry-review-actions"><button className="btn btn-light" onClick={()=>setStep("details")}><ArrowLeft/> Edit details</button><button className="btn btn-dark" onClick={confirm} disabled={submitting}>{submitting?"Submitting…":"Submit enquiry"} <CheckCircle/></button></div>
+          {submitError&&<p className="enquiry-validation" role="alert">{submitError}</p>}<p className="enquiry-privacy-note">Submitting sends an enquiry request only. It does not reserve seats or charge a payment.</p>
         </>}
       </>}
     </section>
