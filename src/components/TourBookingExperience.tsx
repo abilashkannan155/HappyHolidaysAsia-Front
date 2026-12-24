@@ -1,10 +1,24 @@
 import { useMemo, useState } from "react";
-import { CalendarBlank, CheckCircle, Clock, CreditCard, Info, ShieldCheck, Sparkle, Wallet } from "@phosphor-icons/react";
+import { CalendarBlank, CheckCircle, Clock, Info, ShieldCheck, Sparkle, Wallet, CaretLeft, CaretRight, UsersThree } from "@phosphor-icons/react";
 import type { Tour } from "../data";
 
 export default function TourBookingExperience({ tour, onEnquire }: { tour: Tour; onEnquire: (tour: Tour) => void }) {
   const [months, setMonths] = useState(6);
+  const [calendarMonth, setCalendarMonth] = useState(() => new Date(new Date().getFullYear(), new Date().getMonth(), 1));
+  const [selectedDate, setSelectedDate] = useState<string | null>(null);
+  const [travellers, setTravellers] = useState(2);
+  const [showAllMonths, setShowAllMonths] = useState(false);
   const monthly = useMemo(() => Math.ceil(tour.price / months), [tour.price, months]);
+  const calendarDays = useMemo(() => {
+    const year = calendarMonth.getFullYear(); const month = calendarMonth.getMonth();
+    const firstWeekday = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = new Date(); today.setHours(0,0,0,0);
+    return [...Array(firstWeekday).fill(null), ...Array.from({length:daysInMonth},(_,index)=>index+1)];
+  }, [calendarMonth]);
+  const monthLabel = calendarMonth.toLocaleDateString("en-IN", {month:"long",year:"numeric"});
+  const isDemoDate = (day: number) => [6,13,20,27].includes(day) && new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),day) >= new Date(new Date().setHours(0,0,0,0));
+  const selectedLabel = selectedDate ? new Date(`${selectedDate}T00:00:00`).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}) : "No date selected";
   const steps = [
     ["01", "Tell us your plans", "Share your preferred dates, traveller count and any special requirements."],
     ["02", "Review your proposal", "We discuss the itinerary, inclusions, exclusions and a written quotation."],
@@ -27,9 +41,24 @@ export default function TourBookingExperience({ tour, onEnquire }: { tour: Tour;
       </div>
     </section>
 
-    <section className="tour-departure-panel">
-      <div><span className="eyebrow">DATES THAT WORK FOR YOU</span><h2>Find your departure.</h2><p>{tour.departure ? `A sample departure currently shown in this preview: ${tour.departure}.` : "Tell us when you would like to travel and we will check suitable options."} Dates and seat availability are not live inventory and must be reconfirmed.</p></div>
-      <div className="tour-departure-action"><CalendarBlank/><div><strong>{tour.departure ?? "Your preferred dates"}</strong><small>Availability confirmation required</small></div><button className="btn btn-dark" onClick={() => onEnquire(tour)}>Check dates</button></div>
+    <section className="tour-departure-explorer">
+      <div className="tour-section-heading"><span className="eyebrow">CHOOSE WHEN TO GO</span><h2>Find a date that feels right.</h2><p>Explore illustrative departure dates. These are sample calendar markers, not live schedules or confirmed seats.</p></div>
+      <div className="tour-calendar-layout">
+        <div className="tour-calendar-card">
+          <div className="tour-calendar-head"><button type="button" aria-label="Previous month" onClick={()=>setCalendarMonth(current=>new Date(current.getFullYear(),current.getMonth()-1,1))}><CaretLeft/></button><strong>{monthLabel}</strong><button type="button" aria-label="Next month" onClick={()=>setCalendarMonth(current=>new Date(current.getFullYear(),current.getMonth()+1,1))}><CaretRight/></button></div>
+          <div className="tour-calendar-grid tour-calendar-weekdays">{["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(day=><span key={day}>{day}</span>)}</div>
+          <div className="tour-calendar-grid">{calendarDays.map((day,index)=>day===null?<span key={`blank-${index}`}/>:<button type="button" key={day} disabled={!isDemoDate(day)} className={`${isDemoDate(day)?"has-demo-date":""} ${selectedDate===new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),day).toISOString().slice(0,10)?"selected":""}`} onClick={()=>setSelectedDate(new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),day).toISOString().slice(0,10))}>{day}</button>)}</div>
+          <div className="tour-calendar-legend"><span><i/> Sample departure date</span><span><i/> Unavailable / not listed</span></div>
+          <div className="tour-calendar-disclaimer">Sample dates are for demonstrating the calendar only. No inventory, remaining-seat count or departure guarantee is connected.</div>
+        </div>
+        <div className="tour-date-summary">
+          <span className="eyebrow">YOUR TRIP PREFERENCE</span><div className="tour-selected-date"><CalendarBlank/><span><small>Selected date</small><strong>{selectedLabel}</strong></span></div>
+          <label className="tour-traveller-count"><span><UsersThree/> Travellers</span><select value={travellers} onChange={event=>setTravellers(Number(event.target.value))}>{[1,2,3,4,5,6,7,8,9,10].map(count=><option key={count} value={count}>{count} {count===1?"traveller":"travellers"}</option>)}</select></label>
+          <div className="tour-date-note"><Info/><p>Our team will confirm actual departure dates, group size, availability and the final price before any booking is accepted.</p></div>
+          <button type="button" className="btn btn-dark full-btn" onClick={()=>onEnquire(tour)}>Enquire about this date</button>
+          <small className="tour-date-selection-footnote">Your selection is a planning preference only and is not reserved or submitted until you contact our team.</small>
+        </div>
+      </div>
     </section>
 
     <section className="tour-planning-calculator">
