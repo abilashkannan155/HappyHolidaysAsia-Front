@@ -1416,3 +1416,12 @@ body { color:var(--ink); background:var(--canvas); }
 .tour-demo-disclaimer{margin:-40px 0 0;color:#92978f;font-size:10px;line-height:1.7;text-align:center}
 @media(max-width:900px){.tour-price-clarity,.tour-planning-calculator{grid-template-columns:1fr;gap:25px;padding:32px}.tour-departure-panel{align-items:flex-start;flex-direction:column}.tour-steps-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.tour-final-cta{align-items:flex-start;flex-direction:column}}
 @media(max-width:600px){.tour-booking-experience{gap:48px;margin:50px 0 25px}.tour-price-clarity,.tour-planning-calculator{padding:22px 17px}.tour-inclusions-card{padding:20px 16px}.tour-inclusion-grid{grid-template-columns:1fr;gap:13px;padding:18px 0}.tour-departure-panel{padding:24px 18px}.tour-departure-action{width:100%;flex-wrap:wrap}.tour-departure-action div{flex:1}.tour-departure-action .btn{width:100%}.tour-steps-grid{grid-template-columns:1fr}.tour-steps-grid article{padding:20px 0 5px 18px;border-left:1px solid #dfe2da}.tour-steps-grid article:before{left:-5px;top:22px}.tour-promises-grid{grid-template-columns:1fr;padding:12px 18px}.tour-promises-grid article:nth-last-child(2){border-bottom:1px solid #e0dfd6}.tour-final-cta{padding:28px 20px}.tour-final-cta .btn{width:100%;justify-content:center}.tour-demo-disclaimer{margin:-20px 0 0;text-align:left}}
+
+.tour-review-preview{display:grid;grid-template-columns:1fr .72fr;gap:40px;align-items:center;padding:38px 42px;background:#f5f4ed;border:1px solid #e5e3d9}
+.tour-review-preview h2{font:400 clamp(32px,3.5vw,44px)/1.08 Georgia,serif;color:#1e2d2a;margin:14px 0}
+.tour-review-preview p{max-width:560px;color:#727b73;font-size:12px;line-height:1.85}
+.tour-review-placeholder{display:grid;justify-items:center;gap:10px;padding:30px;border:1px dashed #c9c9bb;background:#fff;text-align:center}
+.tour-review-placeholder svg{font-size:28px;color:#b48a4b}
+.tour-review-placeholder strong{font:400 21px Georgia,serif;color:#26372f}
+.tour-review-placeholder span{font-size:10px;color:#828981}
+@media(max-width:600px){.tour-review-preview{grid-template-columns:1fr;padding:26px 18px;gap:18px}}
