@@ -1757,3 +1757,26 @@ body { color:var(--ink); background:var(--canvas); }
 .disha-itinerary-day small { margin-top:3px; color:var(--muted); font-size:10px; line-height:1.45; }
 .disha-match-actions { display:flex; flex-wrap:wrap; gap:7px; margin-top:7px; }
 @media (max-width:560px) { .disha-planner-note { font-size:9px; } .disha-itinerary { padding:11px; } }
+
+
+/* Disha editable itinerary proposal */
+.disha-itinerary-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.disha-itinerary-heading>div{min-width:0}
+.disha-itinerary-heading>button,.disha-proposal-actions button{flex:0 0 auto;padding:7px 10px;border:1px solid #d6e1d7;border-radius:8px;background:#fff;color:#31513e;font-size:10px;font-weight:750}
+.disha-itinerary-heading>div>p{margin:5px 0 12px;color:#718075;font-size:10px;line-height:1.5}
+.disha-proposal-title{display:grid;gap:5px;margin:10px 0 5px;color:#65746a;font-size:10px;font-weight:650}
+.disha-proposal-title input,.disha-day-editor input,.disha-day-editor textarea{width:100%;min-width:0;padding:8px 9px;border:1px solid #dfe6dd;border-radius:7px;background:#fff;color:#283c31;font:inherit;font-size:10px}
+.disha-day-editor{display:grid;gap:6px;min-width:0}
+.disha-day-editor textarea{resize:vertical;line-height:1.5}
+.disha-day-tools,.disha-proposal-actions{display:flex;flex-wrap:wrap;gap:6px}
+.disha-day-tools button{padding:5px 7px;border:1px solid #e0e7df;border-radius:6px;background:#fff;color:#607064;font-size:9px}
+.disha-day-tools button:disabled{opacity:.35;cursor:not-allowed}
+.disha-proposal-actions{justify-content:space-between;margin-top:10px}
+.disha-proposal-note{display:block;margin-top:10px;color:#8a948b;font-size:9px;line-height:1.5}
+@media print{
+  body *{visibility:hidden!important}
+  .disha-itinerary,.disha-itinerary *{visibility:visible!important}
+  .disha-itinerary{position:absolute!important;inset:0!important;width:100%!important;margin:0!important;border:0!important;background:#fff!important;box-shadow:none!important}
+  .disha-day-tools,.disha-proposal-actions,.disha-itinerary-heading>button{display:none!important}
+  .disha-day-editor input,.disha-day-editor textarea,.disha-proposal-title input{border:0!important;padding:3px 0!important;resize:none!important}
+}
