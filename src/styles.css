@@ -1798,3 +1798,10 @@ body { color:var(--ink); background:var(--canvas); }
 .disha-add-stop button{flex:0 0 auto;padding:0 10px;border:0;border-radius:7px;background:#31513e;color:#fff;font-size:10px;font-weight:700}
 .disha-add-stop button:disabled{opacity:.4}
 @media(max-width:390px){.disha-route-stop{grid-template-columns:20px minmax(0,1fr) 54px auto;gap:4px}.disha-route-stop>div button{width:20px}}
+
+
+/* Assign each itinerary day to a route stop */
+.disha-day-stop-label{display:grid;gap:4px;color:#718075;font-size:9px;font-weight:700}
+.disha-day-stop-label select{width:100%;min-width:0;height:30px;padding:0 8px;border:1px solid #dfe6dd;border-radius:7px;background:#f8faf8;color:#304236;font:inherit;font-size:10px}
+.disha-day-editor{display:grid;gap:7px;min-width:0}
+@media print{.disha-day-stop-label select{border:0!important;padding:2px 0!important;background:#fff!important}}
