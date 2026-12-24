@@ -44,3 +44,13 @@ test("Disha edits route stops, stop duration and order through conversation", as
   await expect(panel.getByLabel("Destination stop 1")).toHaveValue("Japan");
   await expect(panel.getByLabel("Destination stop 2")).toHaveCount(0);
 });
+
+
+test("Disha maps month flexibility to the planner's supported option", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Ask Disha AI/i }).click();
+  const panel = page.locator(".disha-panel");
+  await panel.getByRole("textbox", { name: "Message Disha" }).fill("Keep my dates flexible within the month");
+  await panel.getByRole("button", { name: "Send message" }).click();
+  await expect(panel.getByLabel("Date flexibility")).toHaveValue("flexible-month");
+});
