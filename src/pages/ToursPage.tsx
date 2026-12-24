@@ -68,6 +68,10 @@ export default function ToursPage({ onTour, category, initialQuery = "", initial
         <label className="catalog-search"><MagnifyingGlass /><input value={query} onChange={event => changeQuery(event.target.value)} placeholder="Search destinations, experiences or trips..." aria-label="Search journeys"/>{query && <button type="button" onClick={() => changeQuery("")} aria-label="Clear search"><X /></button>}</label>
         <label className="sort-control"><SlidersHorizontal /><select value={sort} onChange={event => changeSort(event.target.value as typeof sort)} aria-label="Sort journeys"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label>
       </div>
+      <div className="catalog-secondary-filters">
+        <label>Travelling as <select value={travellerFilter} onChange={event => setTravellerFilter(event.target.value)}><option>Couples & friends</option><option>Solo traveller</option><option>Family</option><option>Group / institution</option></select></label>
+        <label>Travel period <select value={whenFilter} onChange={event => setWhenFilter(event.target.value)}><option>Any time</option><option>Next 3 months</option><option>Apr – Jun</option><option>Jul – Sep</option><option>Oct – Dec</option></select></label>
+      </div>
       <div className="filter-chips" aria-label="Filter by travel category">
         <button type="button" className={selected === "All journeys" ? "active" : ""} aria-pressed={selected === "All journeys"} onClick={() => changeCategory("All journeys")}>All journeys</button>
         {categories.map(item => <button type="button" key={item.name} className={selected === item.name ? "active" : ""} aria-pressed={selected === item.name} onClick={() => changeCategory(item.name)}>{item.name}</button>)}
