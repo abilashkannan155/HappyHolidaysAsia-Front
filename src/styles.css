@@ -1264,7 +1264,7 @@ body { color:var(--ink); background:var(--canvas); }
 .global-hero-bottom{flex:0 0 auto}
 .global-discovery{margin-top:16px}
 .global-hero-caption{margin-top:15px}
-.global-hero-background{background-image:radial-gradient(ellipse at 72% 46%,rgba(190,126,42,.13),transparent 28%),radial-gradient(ellipse at 48% 50%,rgba(221,165,79,.10),transparent 38%),linear-gradient(125deg,#07131b 0%,#101a1e 48%,#08121b 100%);transform:none}
+.global-hero-background{background-image:url('/images/global-travel-map.svg');background-size:cover;background-position:center center;background-repeat:no-repeat;transform:none}
 .global-hero-shade{background:linear-gradient(90deg,rgba(3,12,20,.88),rgba(3,12,20,.38) 62%,rgba(3,12,20,.25)),linear-gradient(0deg,rgba(3,12,20,.85),transparent 52%)}
 .nav-dropdown .dropdown-panel{visibility:hidden;opacity:0;pointer-events:none;transform:translateY(9px);transition:opacity .18s ease,transform .18s ease,visibility .18s}
 .nav-dropdown.is-menu-open .dropdown-panel,.nav-dropdown:focus-within .dropdown-panel{visibility:visible;opacity:1;pointer-events:auto;transform:translateY(0)}
