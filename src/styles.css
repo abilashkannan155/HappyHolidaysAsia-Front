@@ -1915,3 +1915,10 @@ body { color:var(--ink); background:var(--canvas); }
 .matchmaker-party-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 @media(max-width:760px){.matchmaker-trip-basics{grid-template-columns:1fr 1fr}.matchmaker-trip-basics>div:first-child{grid-column:1/-1}}
 @media(max-width:480px){.matchmaker-trip-basics{grid-template-columns:1fr}.matchmaker-trip-basics>div:first-child{grid-column:auto}}
+
+
+/* Transparent recommendation rationale */
+.matchmaker-why{margin:12px 0 14px;padding:11px 13px;border:1px solid #e8e3da;border-radius:10px;background:#faf9f6}
+.matchmaker-why strong{display:block;margin-bottom:7px;color:#38352f;font-size:11px;letter-spacing:.02em}
+.matchmaker-why ul{display:grid;gap:5px;margin:0;padding-left:16px;color:#706b63;font-size:11px;line-height:1.5}
+.matchmaker-why li::marker{color:#9a7953}
