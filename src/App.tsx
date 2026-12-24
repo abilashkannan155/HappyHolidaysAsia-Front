@@ -1,27 +1,40 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { ArrowUp, CheckCircle, X } from "@phosphor-icons/react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import HomePage from "./pages/HomePage";
-import ToursPage from "./pages/ToursPage";
-import DetailPage from "./pages/DetailPage";
-import TravelHistoryPage from "./pages/TravelHistoryPage";
-import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
-import DishaAssistant from "./components/DishaAssistant";
-import TripPlanner from "./components/TripPlanner";
-import HolidayMatchmaker from "./components/HolidayMatchmaker";
+import type { EnquiryPayload } from "./components/EnquiryModal";
 import { tours, type Tour } from "./data";
 import { pathForTour, pathForView, resolveRoute } from "./routing";
 import { canonicalPath, getPageMetadata } from "./seo";
 import type { TripBrief } from "./types/tripBrief";
-
 import { submitPublicBookingEnquiry } from "./services/contentService";
-import AdminPage from "./pages/AdminPage";
-import { CategoryLandingPage, SpecialistRequestPage, OffersPage, JournalPage, GalleryPage, AccountExperiencePage } from "./pages/ExperiencePages";
-import {
-  AboutPage, CategoriesPage, ContactPage, CustomPage, DestinationsPage,
-  DestinationTours, LegalPage, PartnerPage, PortalPage, ServicePage
-} from "./pages/MorePages";
+
+const HomePage = lazy(() => import("./pages/HomePage"));
+const ToursPage = lazy(() => import("./pages/ToursPage"));
+const DetailPage = lazy(() => import("./pages/DetailPage"));
+const TravelHistoryPage = lazy(() => import("./pages/TravelHistoryPage"));
+const EnquiryModal = lazy(() => import("./components/EnquiryModal"));
+const DishaAssistant = lazy(() => import("./components/DishaAssistant"));
+const TripPlanner = lazy(() => import("./components/TripPlanner"));
+const HolidayMatchmaker = lazy(() => import("./components/HolidayMatchmaker"));
+const AdminPage = lazy(() => import("./pages/AdminPage"));
+
+const CategoryLandingPage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.CategoryLandingPage })));
+const SpecialistRequestPage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.SpecialistRequestPage })));
+const OffersPage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.OffersPage })));
+const JournalPage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.JournalPage })));
+const GalleryPage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.GalleryPage })));
+const AccountExperiencePage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.AccountExperiencePage })));
+
+const AboutPage = lazy(() => import("./pages/MorePages").then(module => ({ default: module.AboutPage })));
+const CategoriesPage = lazy(() => import("./pages/MorePages").then(module => ({ default: module.CategoriesPage })));
+const ContactPage = lazy(() => import("./pages/MorePages").then(module => ({ default: module.ContactPage })));
+const DestinationsPage = lazy(() => import("./pages/MorePages").then(module => ({ default: module.DestinationsPage })));
+const DestinationTours = lazy(() => import("./pages/MorePages").then(module => ({ default: module.DestinationTours })));
+const LegalPage = lazy(() => import("./pages/MorePages").then(module => ({ default: module.LegalPage })));
+const PartnerPage = lazy(() => import("./pages/MorePages").then(module => ({ default: module.PartnerPage })));
+const PortalPage = lazy(() => import("./pages/MorePages").then(module => ({ default: module.PortalPage })));
+const ServicePage = lazy(() => import("./pages/MorePages").then(module => ({ default: module.ServicePage })));
 
 export default function App() {
   const initialRoute = resolveRoute(window.location.pathname, window.location.search);
@@ -190,11 +203,11 @@ export default function App() {
     <div className="app-shell" dir={rtl ? "rtl" : "ltr"}>
       <div className="topline"><span>Thoughtful journeys, wherever you call home.</span><span>India · UAE · The world <b>↗</b></span></div>
       <Header locale={locale} setLocale={setLocale} onNavigate={navigate} />
-      {page}
+      <Suspense fallback={<div className="page-loading" role="status">Preparing your journey…</div>}>{page}</Suspense>
       <Footer locale={locale} onNavigate={navigate} />
-      {view !== "admin" && <DishaAssistant onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} initialContext={dishaContext} />}
+      {view !== "admin" && <Suspense fallback={null}><DishaAssistant onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} initialContext={dishaContext} /></Suspense>}
       <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></button>
-      {enquiry.open && <EnquiryModal tour={enquiry.tour} initialBrief={enquiry.brief} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} />}
+      {enquiry.open && <Suspense fallback={null}><EnquiryModal tour={enquiry.tour} initialBrief={enquiry.brief} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} /></Suspense>}
       {partnerDialog && (
         <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setPartnerDialog(false); }}>
           <section className="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="partner-title">
