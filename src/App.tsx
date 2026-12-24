@@ -11,7 +11,7 @@ import DishaAssistant from "./components/DishaAssistant";
 import HolidayMatchmaker from "./components/HolidayMatchmaker";
 import type { Tour } from "./data";
 import type { TripBrief } from "./types/tripBrief";
-import type { TripBrief } from "./types/tripBrief";
+
 import { submitPublicBookingEnquiry } from "./services/contentService";
 import AdminPage from "./pages/AdminPage";
 import { CategoryLandingPage, SpecialistRequestPage, OffersPage, JournalPage, GalleryPage, AccountExperiencePage } from "./pages/ExperiencePages";
