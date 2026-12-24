@@ -42,7 +42,28 @@ export default function App() {
     setSelectedTour(tour);
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
-  const openEnquiry = (tour?: Tour | null, brief?: TripBrief) => setEnquiry({ open: true, tour, brief });
+  const openEnquiry = (tour?: Tour | null, brief?: TripBrief) => {
+    const tourBrief: TripBrief | undefined = tour ? {
+      destination: tour.location || tour.country,
+      travellerType: "Not specified",
+      travelStyle: tour.category || "Flexible",
+      adults: Number(tour.preferredTravellers) || 2,
+      children: 0,
+      duration: tour.duration || "To be confirmed",
+      interests: tour.highlights?.slice(0, 4).join(", ") || "To be discussed",
+      budget: "To be confirmed",
+      travelPeriod: tour.preferredTravelDate || "Flexible",
+      route: tour.location ? tour.location.split("·").map(value => value.trim()).filter(Boolean).map(destination => ({ destination, days: 0 })) : [],
+      itinerary: (tour.itinerary || []).map((day, index) => ({
+        day: index + 1,
+        destination: tour.location || tour.country || "To be confirmed",
+        title: day.title,
+        detail: day.detail,
+      })),
+      comparedJourneys: [],
+    } : undefined;
+    setEnquiry({ open: true, tour, brief: brief ?? tourBrief });
+  };
   const submitEnquiry = async (payload: EnquiryPayload) => {
     const result = await submitPublicBookingEnquiry(payload);
     setEnquiryCount(count => count + 1);
