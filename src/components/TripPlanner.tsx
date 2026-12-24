@@ -35,7 +35,7 @@ export default function TripPlanner({onPlanWithDisha,onNavigate}:Props) {
         <div className="trip-planner-divider"/>
         <div className="trip-planner-section-head"><span className="trip-planner-number">02</span><div><h2>Set your travel rhythm</h2><p>Adjust the timing and party details. You can change everything later.</p></div></div>
         <div className="trip-planner-form-grid">
-          <label>Start date<input type="date" value={startDate} onChange={event=>setStartDate(event.target.value}/><small>Leave blank if your dates are flexible.</small></label>
+          <label>Start date<input type="date" value={startDate} onChange={event=>setStartDate(event.target.value)}/><small>Leave blank if your dates are flexible.</small></label>
           <label>Trip duration <strong className="trip-planner-value">{days} days</strong><input type="range" min="2" max="21" value={days} onChange={event=>setDays(Number(event.target.value))}/><small>2 to 21 days</small></label>
           <label>Adults<input type="number" min="1" max="30" value={adults} onChange={event=>setAdults(Math.max(1,Math.min(30,Number(event.target.value)||1)))}/></label>
           <label>Children<input type="number" min="0" max="20" value={children} onChange={event=>setChildren(Math.max(0,Math.min(20,Number(event.target.value)||0)))}/></label>
