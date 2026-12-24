@@ -3,7 +3,7 @@ import { ArrowUpRight, CheckCircle, MapPin, UsersThree, HandHeart, Gift, QrCode,
 import { destinations as demoDestinations, tours } from "../data";
 import TourCard from "../components/TourCard";
 import type { Tour } from "../data";
-import { getPublicDestinations, getPublicTours, type PublicDestination, type TourPage } from "../services/contentService";
+import { getPublicDestinations, getPublicDestinationGuide, getPublicTours, type PublicDestination, type PublicDestinationGuide, type TourPage } from "../services/contentService";
 
 export function DestinationsPage({ onNavigate }: { onNavigate: (view: string) => void }) {
   const [query,setQuery]=useState("");
@@ -123,6 +123,8 @@ export function DestinationTours({ name, onTour, onNavigate, onPlanWithDisha }: 
   const [loading,setLoading]=useState(true);
   const [source,setSource]=useState<"api"|"demo">("demo");
   const [activePhoto,setActivePhoto]=useState<number|null>(null);
+  const [remoteGuide,setRemoteGuide]=useState<PublicDestinationGuide|null>(null);
+  const [guideSource,setGuideSource]=useState<"api"|"demo">("demo");
   const [recommendationStyle,setRecommendationStyle]=useState("All travel styles");
   useEffect(()=>{
     const controller=new AbortController();
@@ -137,7 +139,8 @@ export function DestinationTours({ name, onTour, onNavigate, onPlanWithDisha }: 
   },[name,query,category]);
   const availableCategories=Array.from(new Set([...tours.filter(t=>(t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===name.toLowerCase())).map(t=>t.category),...result.items.map(t=>t.category)]));
   const destinationInfo=demoDestinations.find(d=>d.name.toLowerCase()===name.toLowerCase()||d.country.toLowerCase()===name.toLowerCase());
-  const destinationImage=destinationInfo?.image??tours.find(t=>t.country.toLowerCase()===name.toLowerCase())?.image??demoDestinations[0].image;
+  const remoteDestinationImage=remoteGuide?.name.toLocaleLowerCase()===name.toLocaleLowerCase()?remoteGuide.gallery[0]?.url:undefined;
+  const destinationImage=remoteDestinationImage??destinationInfo?.image??tours.find(t=>t.country.toLowerCase()===name.toLowerCase())?.image??demoDestinations[0].image;
   const destinationNote=destinationInfo?.note??"A place to discover at your own pace";
   const guideContent: Record<string,{lead:string;culture:string;food:string;heritage:string;stay:string;gallery:{url:string;alt:string}[]}> = {
     Kerala:{lead:"A journey through green hill country, waterside villages and a coastline shaped by everyday life.",culture:"Take time for village rhythms, traditional craft, music and conversations with local hosts.",food:"Explore regional kitchens, spice-led dishes, seafood and the everyday rituals around a shared meal.",heritage:"Look beyond the postcard: discover historic streets, places of worship and the layered stories of the coast.",stay:"A relaxed first visit could combine a few nights in the hills with time near the backwaters and coast.",gallery:[{url:"https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85",alt:"Kerala backwater landscape"},{url:"https://images.unsplash.com/photo-1593693411515-c20261bcad6e?auto=format&fit=crop&w=1000&q=85",alt:"Kerala houseboat on calm water"},{url:"https://images.unsplash.com/photo-1561361513-2d000a50f0dc?auto=format&fit=crop&w=1000&q=85",alt:"Historic riverside architecture"}]},
@@ -164,30 +167,43 @@ export function DestinationTours({ name, onTour, onNavigate, onPlanWithDisha }: 
   const recommendationBase=destinationCandidates.length?destinationCandidates:recommendationPool;
   const contextualRecommendations=recommendationBase.filter(t=>recommendationStyle==="All travel styles"||t.category===recommendationStyle).slice(0,3);
   const relatedDestinations=demoDestinations.filter(d=>d.name!==destinationInfo?.name).slice(0,3);
-  const guide=guideContent[name]??guideContent[destinationInfo?.name??""]??{lead:destinationNote+". Let curiosity guide the pace and leave room for local discoveries.",culture:"Connect with local hosts and learn about customs before taking part.",food:"Ask about regional dishes, seasonal ingredients and local food traditions.",heritage:"Explore cultural places with context from a trusted local guide.",stay:"Choose a comfortable pace and leave space between travel days.",gallery:[{url:destinationImage,alt:name+" landscape"},{url:destinationImage,alt:name+" destination view"},{url:destinationImage,alt:name+" scenery"}]};
+  const fallbackSeasons=destinationIntelligence[name]?.seasons??destinationIntelligence[destinationInfo?.name??""]?.seasons??[{label:"Seasonal planning",period:"Throughout the year",detail:"Compare regional conditions and local events for your intended dates. Build flexibility into outdoor plans."}];
+  const fallbackEssentials=destinationIntelligence[name]?.essentials??destinationIntelligence[destinationInfo?.name??""]?.essentials??[{label:"Entry & documents",value:"Check current entry rules with the relevant government or embassy before booking."},{label:"Local language",value:"Learn a few local greetings and use a trusted translation tool where useful."},{label:"Getting around",value:"Compare licensed local transport, rail and guided options for your route."},{label:"Connectivity",value:"Check roaming, local SIM and eSIM availability before departure."}];
+  const fallbackOverview=guideContent[name]??guideContent[destinationInfo?.name??""]??{lead:destinationNote+". Let curiosity guide the pace and leave room for local discoveries.",culture:"Connect with local hosts and learn about customs before taking part.",food:"Ask about regional dishes, seasonal ingredients and local food traditions.",heritage:"Explore cultural places with context from a trusted local guide.",stay:"Choose a comfortable pace and leave space between travel days.",gallery:[{url:destinationImage,alt:name+" landscape"},{url:destinationImage,alt:name+" destination view"},{url:destinationImage,alt:name+" scenery"}]};
+  const fallbackGuide:PublicDestinationGuide={name:destinationInfo?.name??name,...fallbackOverview,history:destinationStory.history,tips:destinationStory.tips,seasons:fallbackSeasons,essentials:fallbackEssentials};
+  useEffect(()=>{
+    const controller=new AbortController();
+    setRemoteGuide(null);
+    setGuideSource("demo");
+    getPublicDestinationGuide(name,controller.signal)
+      .then(remote=>{if(!controller.signal.aborted&&remote){setRemoteGuide(remote);setGuideSource("api");}})
+      .catch(()=>undefined);
+    return ()=>controller.abort();
+  },[name]);
+  const guide=remoteGuide?.name.toLocaleLowerCase()===name.toLocaleLowerCase()?remoteGuide:fallbackGuide;
   const experienceIdeas=experienceStyles;
   return <main className="inner-page page-wrap destination-detail-page">
     <button className="destination-back" onClick={()=>onNavigate("destinations")}>← All destinations</button>
     <nav className="destination-section-nav" aria-label="Destination page sections">{[["Overview","destination-overview"],["Local guide","destination-highlights"],["History & tips","destination-story-context"],["Seasons & essentials","destination-intelligence"],["Gallery","destination-gallery"],["Journeys","destination-journeys"],["More places","destination-related"]].map(([label,id])=><button key={id} onClick={()=>document.getElementById(id)?.scrollIntoView({behavior:"smooth",block:"start"})}>{label}</button>)}</nav>
-    <section className="destination-editorial-hero"><img src={destinationImage} alt={name+" destination landscape"} /><div className="destination-editorial-overlay"/><div className="destination-editorial-copy"><span className="eyebrow">THE DESTINATION EDIT · {destinationInfo?.country??name}</span><h1>{name}, waiting to be discovered.</h1><p>{destinationNote}. Find the experiences that speak to you, then shape a journey around your own pace.</p><button className="btn btn-light" onClick={()=>onNavigate("custom")}>Create a journey here <ArrowUpRight/></button><button className="btn btn-light destination-see-journeys" onClick={()=>onNavigate("tours:"+name)}>Explore journeys in {name} <ArrowUpRight/></button><button className="btn btn-light destination-plan-disha" onClick={()=>onPlanWithDisha(name)}>Plan {name} with Disha <ArrowUpRight/></button></div><span className="destination-editorial-caption">A PLACE TO TAKE YOUR TIME</span></section>
+    <section className="destination-editorial-hero"><img src={destinationImage} alt={name+" destination landscape"} /><div className="destination-editorial-overlay"/><div className="destination-editorial-copy"><span className="eyebrow">THE DESTINATION EDIT · {destinationInfo?.country??name}</span><span className="destination-guide-source" data-testid="destination-guide-source">{guideSource==="api"&&remoteGuide?.name.toLocaleLowerCase()===name.toLocaleLowerCase()?"CMS EDITORIAL":"DEMO EDITORIAL"}</span><h1>{name}, waiting to be discovered.</h1><p>{destinationNote}. Find the experiences that speak to you, then shape a journey around your own pace.</p><button className="btn btn-light" onClick={()=>onNavigate("custom")}>Create a journey here <ArrowUpRight/></button><button className="btn btn-light destination-see-journeys" onClick={()=>onNavigate("tours:"+name)}>Explore journeys in {name} <ArrowUpRight/></button><button className="btn btn-light destination-plan-disha" onClick={()=>onPlanWithDisha(name)}>Plan {name} with Disha <ArrowUpRight/></button></div><span className="destination-editorial-caption">A PLACE TO TAKE YOUR TIME</span></section>
     <section id="destination-overview" className="destination-story-intro"><div><span className="eyebrow">BEYOND THE CHECKLIST</span><h2>Get to know the place, not just the highlights.</h2></div><p>Every destination has layers: its landscapes, food, people, stories and small discoveries in between. Use this guide as a starting point, then tell us what you would love to experience. Destination notes in this demo are editorial prompts, not a substitute for local travel advice.</p></section>
     <section className="destination-guide-overview"><div className="destination-guide-lead"><span className="eyebrow">A CLOSER LOOK</span><h2>{name}, beyond the first impression.</h2><p>{guide.lead}</p></div><div className="destination-guide-notes"><article><span>01 · CULTURE</span><h3>People & everyday life</h3><p>{guide.culture}</p></article><article><span>02 · FOOD</span><h3>Flavours to discover</h3><p>{guide.food}</p></article><article><span>03 · HERITAGE</span><h3>Stories in the landscape</h3><p>{guide.heritage}</p></article><article><span>04 · YOUR PACE</span><h3>Make room to stay</h3><p>{guide.stay}</p></article></div></section>
     <section id="destination-story-context" className="destination-story-context">
-      <div className="destination-story-context-intro"><span className="eyebrow">THE STORY BEHIND THE PLACE</span><h2>Travel with a little more understanding.</h2><p>{destinationStory.history}</p></div>
-      <div className="destination-travel-tips"><span className="eyebrow">THOUGHTFUL TRAVEL NOTES</span><h3>Small things that make a better journey.</h3><ul>{destinationStory.tips.map((tip,index)=><li key={tip}><span>{String(index+1).padStart(2,"0")}</span><p>{tip}</p></li>)}</ul></div>
+      <div className="destination-story-context-intro"><span className="eyebrow">THE STORY BEHIND THE PLACE</span><h2>Travel with a little more understanding.</h2><p>{guide.history}</p></div>
+      <div className="destination-travel-tips"><span className="eyebrow">THOUGHTFUL TRAVEL NOTES</span><h3>Small things that make a better journey.</h3><ul>{guide.tips.map((tip,index)=><li key={tip}><span>{String(index+1).padStart(2,"0")}</span><p>{tip}</p></li>)}</ul></div>
     </section>
     <section id="destination-intelligence" className="destination-intelligence">
       <div className="destination-intelligence-heading"><span className="eyebrow">PLAN WITH CONTEXT</span><h2>A little local knowledge goes a long way.</h2><p>Use these orientation notes to start planning. Conditions, entry rules and services can change; verify details with official sources before travelling.</p></div>
       <div className="destination-season-panel">
         <div><span className="eyebrow">WHEN TO GO</span><h3>Understand the rhythm of the year.</h3><p>Seasonal patterns are broad planning cues, not a forecast. Local conditions can vary by region and year.</p></div>
         <div className="destination-season-cards">
-          {(destinationIntelligence[name]?.seasons??destinationIntelligence[destinationInfo?.name??""]?.seasons??[{label:"Seasonal planning",period:"Throughout the year",detail:"Compare regional conditions and local events for your intended dates. Build flexibility into outdoor plans."}]).map(item=><article key={item.label}><span>{item.label}</span><strong>{item.period}</strong><p>{item.detail}</p></article>)}
+          {guide.seasons.map(item=><article key={item.label}><span>{item.label}</span><strong>{item.period}</strong><p>{item.detail}</p></article>)}
         </div>
       </div>
       <div className="destination-essentials">
         <div className="destination-essentials-title"><span className="eyebrow">TRAVEL ESSENTIALS</span><h3>Know before you go.</h3></div>
         <div className="destination-essential-grid">
-          {(destinationIntelligence[name]?.essentials??destinationIntelligence[destinationInfo?.name??""]?.essentials??[{label:"Entry & documents",value:"Check current entry rules with the relevant government or embassy before booking."},{label:"Local language",value:"Learn a few local greetings and use a trusted translation tool where useful."},{label:"Getting around",value:"Compare licensed local transport, rail and guided options for your route."},{label:"Connectivity",value:"Check roaming, local SIM and eSIM availability before departure."}]).map(item=><article key={item.label}><span>{item.label}</span><p>{item.value}</p></article>)}
+          {guide.essentials.map(item=><article key={item.label}><span>{item.label}</span><p>{item.value}</p></article>)}
         </div>
       </div>
       <p className="destination-intelligence-disclaimer">Planning reference only · Not live weather, immigration, health, safety or transport advice. Confirm requirements with official authorities and local operators close to departure.</p>

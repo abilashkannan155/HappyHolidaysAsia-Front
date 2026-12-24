@@ -124,6 +124,20 @@ export type PublicDestination = {
   note: string;
 };
 
+export type PublicDestinationGuide = {
+  name: string;
+  lead: string;
+  culture: string;
+  food: string;
+  heritage: string;
+  stay: string;
+  gallery: { url: string; alt: string }[];
+  history: string;
+  tips: string[];
+  seasons: { label: string; period: string; detail: string }[];
+  essentials: { label: string; value: string }[];
+};
+
 export type TourQuery = {
   page: number;
   pageSize: number;
@@ -173,6 +187,29 @@ function isPublicDestination(value: unknown): value is PublicDestination {
     && typeof value.count === "number"
     && typeof value.image === "string"
     && typeof value.note === "string";
+}
+
+function isGuideText(value: unknown, maxLength = 1600): value is string {
+  return typeof value === "string" && value.trim().length > 0 && value.length <= maxLength;
+}
+
+function isPublicDestinationGuide(value: unknown): value is PublicDestinationGuide {
+  return isRecord(value)
+    && isGuideText(value.name, 100)
+    && isGuideText(value.lead)
+    && isGuideText(value.culture)
+    && isGuideText(value.food)
+    && isGuideText(value.heritage)
+    && isGuideText(value.stay)
+    && isGuideText(value.history, 2400)
+    && Array.isArray(value.gallery) && value.gallery.length >= 1 && value.gallery.length <= 8
+    && value.gallery.every(photo => isRecord(photo) && isHttpsUrl(photo.url) && isGuideText(photo.alt, 180))
+    && Array.isArray(value.tips) && value.tips.length >= 1 && value.tips.length <= 12
+    && value.tips.every(tip => isGuideText(tip, 500))
+    && Array.isArray(value.seasons) && value.seasons.length >= 1 && value.seasons.length <= 8
+    && value.seasons.every(item => isRecord(item) && isGuideText(item.label, 80) && isGuideText(item.period, 120) && isGuideText(item.detail, 700))
+    && Array.isArray(value.essentials) && value.essentials.length >= 1 && value.essentials.length <= 12
+    && value.essentials.every(item => isRecord(item) && isGuideText(item.label, 80) && isGuideText(item.value, 700));
 }
 
 function endpoint(path: string) {
@@ -234,6 +271,24 @@ export async function getPublicTours(query: TourQuery, signal?: AbortSignal): Pr
     if (error instanceof DOMException && error.name === "AbortError") throw error;
     const page = filterDemoTours(query);
     return { items: page.items, page, source: "demo" };
+  }
+}
+
+export async function getPublicDestinationGuide(name: string, signal?: AbortSignal): Promise<PublicDestinationGuide | null> {
+  if (!name.trim()) return null;
+  try {
+    const response = await fetch(endpoint(`/api/public/destinations/${encodeURIComponent(name.trim())}/guide`), {
+      headers: { Accept: "application/json" },
+      signal,
+    });
+    if (!response.ok) return null;
+    const payload: unknown = await response.json();
+    const data = isRecord(payload) && isRecord(payload.data) ? payload.data : payload;
+    if (!isPublicDestinationGuide(data) || data.name.toLocaleLowerCase() !== name.trim().toLocaleLowerCase()) return null;
+    return data;
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") throw error;
+    return null;
   }
 }
 

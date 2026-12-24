@@ -45,3 +45,61 @@ test("install manifest is served with the expected application identity", async 
   expect(manifest.name).toBe("Happy Holidays Asia");
   expect(manifest.start_url).toBe("/");
 });
+
+test("destination guide identifies demo editorial content when the CMS is unavailable", async ({ page }) => {
+  await page.goto("/destination/Japan");
+  await expect(page.getByTestId("destination-guide-source")).toHaveText("DEMO EDITORIAL");
+});
+
+test("destination guide uses validated CMS editorial content when the API responds", async ({ page }) => {
+  await page.route("**/api/public/destinations/Kerala/guide", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      data: {
+        name: "Kerala",
+        lead: "A CMS-managed Kerala overview for the destination guide acceptance test.",
+        culture: "Editorial culture notes supplied by the destination content manager.",
+        food: "Editorial food notes supplied by the destination content manager.",
+        heritage: "Editorial heritage notes supplied by the destination content manager.",
+        stay: "Editorial stay notes supplied by the destination content manager.",
+        gallery: [{ url: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85", alt: "CMS-managed Kerala gallery" }],
+        history: "CMS-managed destination history for acceptance testing.",
+        tips: ["CMS-managed local travel tip."],
+        seasons: [{ label: "Seasonal note", period: "Editor-reviewed period", detail: "Editor-reviewed seasonal planning note." }],
+        essentials: [{ label: "Local essentials", value: "Editor-reviewed destination essential." }]
+      }
+    })
+  }));
+  await page.goto("/destination/Kerala");
+  await expect(page.getByTestId("destination-guide-source")).toHaveText("CMS EDITORIAL");
+  await expect(page.getByText("A CMS-managed Kerala overview for the destination guide acceptance test.")).toBeVisible();
+  await expect(page.getByRole("img", { name: "CMS-managed Kerala gallery" })).toBeVisible();
+  await expect(page.getByText("CMS-managed local travel tip.")).toBeVisible();
+});
+
+
+test("invalid destination guide payload falls back to reviewed demo content", async ({ page }) => {
+  await page.route("**/api/public/destinations/Kerala/guide", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      data: {
+        name: "Kerala",
+        lead: "Untrusted remote content.",
+        culture: "Culture",
+        food: "Food",
+        heritage: "Heritage",
+        stay: "Stay",
+        gallery: [{ url: "http://insecure.example/image.jpg", alt: "Insecure image" }],
+        history: "History",
+        tips: ["Tip"],
+        seasons: [{ label: "Season", period: "Period", detail: "Detail" }],
+        essentials: [{ label: "Essential", value: "Value" }]
+      }
+    })
+  }));
+  await page.goto("/destination/Kerala");
+  await expect(page.getByTestId("destination-guide-source")).toHaveText("DEMO EDITORIAL");
+  await expect(page.getByText(/A journey through green hill country/)).toBeVisible();
+});
