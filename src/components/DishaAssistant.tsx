@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Airplane, ArrowRight, ChatCircleDots, Compass, MapPin, PaperPlaneTilt, X, WhatsappLogo, CalendarBlank, Users, Wallet, Sparkle, Minus, ArrowsOutCardinal } from "@phosphor-icons/react";
 import { destinations, tours, type Tour } from "../data";
-import type { TripBrief } from "../types/tripBrief";
+import { formatTripBrief, type TripBrief } from "../types/tripBrief";
 
 type Props = { onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null, brief?: TripBrief) => void; initialContext?: Record<string,string> | null };
 type Message = { role: "disha" | "traveller"; text: string };
@@ -104,7 +104,8 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire, initialC
     setMessages(prev=>[...prev,{role:"traveller",text:summary},{role:"disha",text:filteredTours.length?"I found "+filteredTours.length+" sample journey match(es). These are catalogue examples, not live availability. Open a journey or send an enquiry and our team can confirm the details.":"I don’t see an exact match in the current demo catalogue. I can still help you request a tailor-made itinerary."}]);
     setMatches(filteredTours);
   };
-  const waText=encodeURIComponent("Hello Happy Holidays Asia, I need help planning a trip. Traveller type: "+travellerGroup+". "+(destination?"Destinations: "+destination+". ":"")+"Travel style: "+travelStyle+". Adults: "+travellers+". Children: "+children+". Duration: "+tripLength+". Interests: "+interest+". Budget: "+budget+". Route sequence: "+routeStops.map(stop=>stop.name+" ("+stop.days+" days)").join(" → ")+". Daily plan: "+draftDays.map((day,index)=>{const stop=routeStops.find(item=>item.id===day.stopId);return "Day "+(index+1)+" - "+(stop?.name||"Unassigned")+": "+day.title+" — "+day.detail;}).join(" | "));
+  const currentTripBrief: TripBrief = {destination,travellerType:travellerGroup,travelStyle,adults:Number(travellers)||1,children:Number(children)||0,duration:tripLength,interests:interest,budget,travelPeriod:travelMonth||"Flexible",route:routeStops.map(stop=>({destination:stop.name,days:stop.days})),itinerary:draftDays.map((day,index)=>({day:index+1,destination:routeStops.find(item=>item.id===day.stopId)?.name||"Unassigned",title:day.title,detail:day.detail}))};
+  const waText=encodeURIComponent("Hello Happy Holidays Asia, please help me plan this trip.\\n\\n"+formatTripBrief(currentTripBrief));
 
   const waUrl=whatsappNumber?"https://wa.me/"+whatsappNumber+"?text="+waText:null;
   const reset=()=>{setDestination("");setRouteStops([]);setNewStop("");setTravelStyle("Any style");setTravellerGroup("Not specified");setTravellers("2");setChildren("0");setTripLength("Any duration");setInterest("A little of everything");setBudget("Flexible");setTravelMonth("");setMatches(null);setMessages([{role:"disha",text:"Let’s start fresh. Where would you love to go?"}]);setShowPlanner(true);};
