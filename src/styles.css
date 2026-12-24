@@ -1146,3 +1146,23 @@ body { color:var(--ink); background:var(--canvas); }
 .share-story-success button{justify-self:start;border:0;border-bottom:1px solid #9aac9c;background:none;color:#365441;padding:6px 0;font-size:11px;font-weight:700}
 @media(max-width:800px){.traveller-stories-hero{grid-template-columns:1fr;gap:25px;padding-top:15px}.traveller-stories-hero img{height:340px}.traveller-stories-intro{grid-template-columns:1fr;gap:8px}.share-story-section{grid-template-columns:1fr;gap:20px}}
 @media(max-width:560px){.traveller-stories-hero{padding-bottom:40px}.traveller-stories-hero h1{font-size:45px}.traveller-stories-hero img{height:260px}.traveller-story-grid{grid-template-columns:1fr;gap:17px}.traveller-story-image{height:245px}.traveller-story-copy{padding:19px}.traveller-story-cta{align-items:flex-start;flex-direction:column;padding:45px 0}.share-story-form{grid-template-columns:1fr}.share-story-wide,.share-story-consent{grid-column:auto}}
+
+
+/* Dedicated traveller story reading view */
+.traveller-story-back{border:0;background:transparent;color:var(--green);font-weight:700;padding:12px 0;margin:8px 0 20px;cursor:pointer}
+.traveller-story-detail{border-top:1px solid var(--line)}
+.traveller-story-detail-hero{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:24px 0 58px}
+.traveller-story-detail-hero>img{width:100%;height:520px;object-fit:cover;border-radius:4px}
+.traveller-story-detail-hero h1{font:400 clamp(38px,5vw,68px)/1.04 Georgia,serif;letter-spacing:-.045em;color:var(--ink);margin:18px 0}
+.traveller-story-detail-hero p,.traveller-story-detail-body>p{font-size:15px;line-height:1.9;color:var(--muted);max-width:660px}
+.traveller-story-detail-hero small{display:block;margin-top:24px;color:var(--muted);font-size:11px}
+.traveller-story-detail-body{max-width:900px;margin:0 auto;padding:48px 0}
+.traveller-story-detail-body>p{font:400 18px/1.9 Georgia,serif;color:#45584d;max-width:760px}
+.traveller-story-photo-collection{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin:64px 0}
+.traveller-story-photo-collection>div{grid-column:1/-1;margin-bottom:8px}
+.traveller-story-photo-collection h2,.traveller-story-related h2{font:400 clamp(30px,4vw,46px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:12px 0}
+.traveller-story-photo-collection p{color:var(--muted);font-size:13px}
+.traveller-story-photo-collection img{width:100%;height:260px;object-fit:cover}
+.traveller-story-related{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:36px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.traveller-story-demo-note{font-size:11px!important;color:var(--muted)!important;font-family:inherit!important}
+@media(max-width:760px){.traveller-story-detail-hero{grid-template-columns:1fr;gap:24px;padding-top:12px}.traveller-story-detail-hero>img{height:330px}.traveller-story-detail-body{padding:30px 0}.traveller-story-photo-collection{grid-template-columns:1fr 1fr;gap:9px;margin:40px 0}.traveller-story-photo-collection>div{grid-column:1/-1}.traveller-story-photo-collection img{height:170px}.traveller-story-related{align-items:flex-start;flex-direction:column}}
