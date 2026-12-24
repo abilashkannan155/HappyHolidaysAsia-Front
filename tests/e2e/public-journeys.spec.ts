@@ -120,4 +120,10 @@ test("header footer and Disha follow Malayalam and Arabic locale changes", async
   await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
   await expect(page.getByRole("button", { name: "طرق السفر" })).toBeVisible();
   await expect(page.locator(".disha-messages")).toContainText("مرحباً");
+
+  await locale.selectOption("hi");
+  await expect(page.locator("html")).toHaveAttribute("lang", "hi");
+  await expect(page.locator("html")).toHaveAttribute("dir", "ltr");
+  await expect(page.getByRole("button", { name: "यात्रा के तरीके" })).toBeVisible();
+  await expect(page.locator(".disha-messages")).toContainText("नमस्ते");
 });
