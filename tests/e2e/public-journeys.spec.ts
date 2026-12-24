@@ -17,14 +17,14 @@ test("destination guide opens its matching experience category", async ({ page }
 test("journey details support direct deep links", async ({ page }) => {
   await page.goto("/journey/kerala-backwater-and-hills");
   await expect(page.getByRole("heading", { level: 1, name: /Kerala, slowly and beautifully/i })).toBeVisible();
-  await page.getByRole("button", { name: /All journeys/i }).click();
+  await page.getByRole("main").getByRole("button", { name: /All journeys/i }).click();
   await expect(page).toHaveURL(/\/journeys$/);
 });
 
 test("destination routes return to the destination directory", async ({ page }) => {
   await page.goto("/destination/Japan");
   await expect(page.locator("main h1")).toBeVisible();
-  await page.getByRole("button", { name: /All destinations/i }).click();
+  await page.getByRole("main").getByRole("button", { name: /All destinations/i }).click();
   await expect(page).toHaveURL(/\/destinations$/);
 });
 
