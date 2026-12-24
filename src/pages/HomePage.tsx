@@ -9,7 +9,7 @@ const UserCircleIcon = () => <Users size={19}/>;
 const CalendarIcon = () => <CalendarBlank size={19}/>;
 import { findHomeTour, getDemoHomeContent, getHomeContent } from "../services/contentService";
 
-export default function HomePage({ locale, onNavigate, onTour, onSearch }: { locale: string; onNavigate: (view: string) => void; onTour: (tour: Tour) => void; onSearch: (filters: { destination: string; traveller: string; when: string }) => void }) {
+export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanWithDisha }: { locale: string; onNavigate: (view: string) => void; onTour: (tour: Tour) => void; onSearch: (filters: { destination: string; traveller: string; when: string }) => void; onPlanWithDisha: (filters: { destination: string; traveller: string; when: string }) => void }) {
   const t = translations[locale] ?? translations.en;
   const [homeContent, setHomeContent] = useState(getDemoHomeContent);
   const [heroDestination, setHeroDestination] = useState("Europe");
@@ -47,7 +47,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch }: { loc
               <label><MapPin size={19}/><span>Where to?</span><input value={destinationQuery} onChange={e=>setDestinationQuery(e.target.value)} placeholder="Europe, Japan, Vietnam…"/></label>
               <label><UserCircleIcon/><select value={travellerType} onChange={e=>setTravellerType(e.target.value)}><option>Couples & friends</option><option>Family</option><option>Solo traveller</option><option>Group / institution</option></select></label>
               <label><CalendarIcon/><select value={travelWhen} onChange={e=>setTravelWhen(e.target.value)}><option>Any time</option><option>Next 3 months</option><option>Apr – Jun</option><option>Jul – Sep</option><option>Oct – Dec</option></select></label>
-              <button onClick={()=>onSearch({ destination: destinationQuery.trim(), traveller: travellerType, when: travelWhen })}><Compass size={18}/> Search</button>
+              <button onClick={()=>onSearch({ destination: destinationQuery.trim(), traveller: travellerType, when: travelWhen })}><Compass size={18}/> Search</button><button className="global-search-disha" onClick={()=>onPlanWithDisha({destination:destinationQuery.trim(),traveller:travellerType,when:travelWhen})}>Plan with Disha <ArrowUpRight size={16}/></button>
             </div>
             <div className="global-seasonal">
               <span>THIS SEASON</span>
