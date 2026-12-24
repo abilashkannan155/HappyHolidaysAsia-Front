@@ -282,9 +282,14 @@ export type BookingEnquiryInput = {
 
 export type BookingEnquiryResult = {
   reference?: string;
+  source: "api" | "demo";
 };
 
 export async function submitPublicBookingEnquiry(input: BookingEnquiryInput): Promise<BookingEnquiryResult> {
+  if (!apiBase) {
+    const reference = "DEMO-" + Date.now().toString(36).toUpperCase();
+    return { reference, source: "demo" };
+  }
   const response = await fetch(endpoint("/api/public/booking-enquiries"), {
     method: "POST",
     headers: { Accept: "application/json", "Content-Type": "application/json" },
@@ -307,5 +312,6 @@ export async function submitPublicBookingEnquiry(input: BookingEnquiryInput): Pr
   const data = isRecord(payload) && isRecord(payload.data) ? payload.data : payload;
   return {
     reference: isRecord(data) && typeof data.reference === "string" ? data.reference : undefined,
+    source: "api",
   };
 }
