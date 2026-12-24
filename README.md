@@ -27,3 +27,8 @@ The GitHub Actions workflow `.github/workflows/frontend-quality.yml` runs the Ty
 Open `/admin` to explore the responsive Content Studio interface. It includes a workspace overview, package/destination/category/media management, homepage and navigation configuration, offer countdown administration, enquiry inbox, referral partner review, team permission configuration, and business settings.
 
 The current Content Studio uses clearly labelled demo records held in React state. It is a frontend workflow prototype, not a secure production admin system: records are not persisted to a server, roles are not enforced, and publishing does not change the public site. Connect authenticated CMS APIs, durable storage, audit logging, upload processing, and server-side authorization before production use.
+
+
+## Public page URLs
+
+The frontend uses the browser History API to provide shareable URLs for its existing page views, including destination guides, experience categories, journey details and destination-filtered journey discovery. Production static hosting must rewrite unknown public paths to `index.html` so a direct refresh can load the React application. Keep `/admin` behind the production identity provider and server-side authorization; the current admin page is a demo workspace only.
