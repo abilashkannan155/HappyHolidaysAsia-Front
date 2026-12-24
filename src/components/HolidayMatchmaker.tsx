@@ -40,7 +40,9 @@ export default function HolidayMatchmaker({onTour,onNavigate,onRefineWithDisha}:
    return {tour,score,reasons};
   }).sort((a,b)=>b.score-a.score).slice(0,3);
  },[answers,destinationQuery]);
- const toggleCompare=(id:string)=>setCompareIds(current=>current.includes(id)?current.filter(value=>value!==id):current.length<3?[...current,id]:current);\n const compared=matched.filter(item=>compareIds.includes(item.tour.id));\n const restart=()=>{setStep(0);setAnswers({});setDestinationQuery("");setAdults("2");setChildren("0");setCompareIds([]);setShowResults(false);};
+ const toggleCompare=(id:string)=>setCompareIds(current=>current.includes(id)?current.filter(value=>value!==id):current.length<3?[...current,id]:current);
+ const compared=matched.filter(item=>compareIds.includes(item.tour.id));
+ const restart=()=>{setStep(0);setAnswers({});setDestinationQuery("");setAdults("2");setChildren("0");setCompareIds([]);setShowResults(false);};
  return <main className="inner-page page-wrap matchmaker-page">
   <section className="matchmaker-hero"><span className="eyebrow">A BETTER WAY TO BEGIN</span><h1>Let’s find the journey that feels like yours.</h1><p>Answer four quick questions. We’ll suggest a few sample journeys to explore, then you can refine the idea with a travel specialist.</p></section>
   <div className="matchmaker-layout"><section className="matchmaker-main" aria-live="polite">
