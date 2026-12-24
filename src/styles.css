@@ -1838,3 +1838,18 @@ body { color:var(--ink); background:var(--canvas); }
 .disha-review-actions button,.disha-review-actions a{display:flex;align-items:center;justify-content:center;gap:7px;padding:10px;border:1px solid #dce6dc;border-radius:8px;background:#fff;color:#31513e;text-decoration:none;font-size:10px;font-weight:750}
 .disha-review-actions a{background:#eaf5ee;border-color:#d6e9dc;color:#18764b}
 @media print{.disha-review-trigger,.disha-review-actions,.disha-review-top>span{display:none!important}.disha-proposal-review{break-inside:avoid}}
+
+
+/* Editorial featured journey carousel */
+.journey-carousel-section{padding:76px 0 62px;background:#f4f2eb;overflow:hidden}
+.journey-carousel-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.journey-carousel-heading h2{font-family:Georgia,serif;font-size:clamp(34px,4vw,54px);font-weight:400;letter-spacing:-.045em;margin:10px 0}
+.journey-carousel-heading p{color:var(--muted);margin:0;font-size:14px}
+.journey-carousel-controls{display:flex;gap:10px;flex-shrink:0}
+.journey-carousel-controls button{width:46px;height:46px;border-radius:50%;border:1px solid #cbd4ce;background:#fff;color:var(--green);display:grid;place-items:center}
+.journey-carousel-controls button:hover{background:var(--green);color:#fff}
+.journey-carousel-track{display:flex;gap:22px;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:x mandatory;padding:0 max(32px,calc((100% - 1240px)/2)) 18px;scrollbar-width:thin;scrollbar-color:#9ba99f transparent}
+.journey-carousel-item{flex:0 0 clamp(285px,29vw,370px);scroll-snap-align:start}
+.journey-carousel-item .tour-card{height:100%}
+.journey-carousel-foot{display:flex;justify-content:space-between;gap:12px;color:#78847d;font-size:11px;padding-top:7px}
+@media(max-width:640px){.journey-carousel-section{padding:52px 0 42px}.journey-carousel-heading{align-items:start}.journey-carousel-heading h2{font-size:34px}.journey-carousel-heading p{font-size:12px}.journey-carousel-controls button{width:38px;height:38px}.journey-carousel-track{padding-inline:20px;gap:14px}.journey-carousel-item{flex-basis:84vw}.journey-carousel-foot{padding-inline:20px;flex-direction:column}}
