@@ -103,7 +103,7 @@ export default function App() {
     if (view === "education") return <ServicePage kind="education" onEnquire={() => openEnquiry(null)} />;
     if (view === "privacy" || view === "terms") return <LegalPage kind={view} />;
     if (category) return <CategoryLandingPage category={category} onTour={openTour} onEnquire={() => navigate(({ "FIT":"fit-request","College IV":"college-request","School tours":"school-request","Pilgrimage":"pilgrimage-request","Strangers trips":"strangers-request","Bike tours":"bike-request","Custom trips":"custom" } as Record<string,string>)[category] ?? "custom")} />;
-    if (destination) return <DestinationTours name={destination} onTour={openTour} onNavigate={navigate} />;
+    if (destination) return <DestinationTours name={destination} onTour={openTour} onNavigate={navigate} onPlanWithDisha={(name) => { setDishaContext({ destination: name, when: "Flexible", source: "Destination guide" }); navigate("home"); }} />
     return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} onSearch={(filters) => { setHomeSearch(filters); navigate("tours"); }} />;
   })();
 
