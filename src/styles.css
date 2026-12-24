@@ -2455,3 +2455,22 @@ a, button { touch-action: manipulation; }
 .trip-planner-form-grid small,
 .trip-planner-preview > p,
 .trip-planner-preview-top > .eyebrow { color: #536158; }
+
+/* Remaining contrast refinements on the homepage and destination guide. */
+.destination-section .section-heading .eyebrow,
+.partner-copy > .eyebrow,
+.newsletter-inner > div > .eyebrow,
+.destination-overview .eyebrow,
+.destination-guide-lead > .eyebrow,
+.destination-essentials-title > .eyebrow,
+#destination-gallery .section-heading .eyebrow,
+#destination-highlights .section-heading .eyebrow { color: #536258; }
+.partner-stamp { background: #a8442e; }
+.newsletter-inner p,
+.destination-season-panel > div:first-child > p { color: #4f5d54; }
+.newsletter-inner form > small { color: #536158; }
+.btn-coral { background: #a8442e; color: #fff; }
+.btn-coral:hover { background: #873725; }
+.destination-detail-page .tour-meta { color: #536158; }
+.destination-detail-page .tour-meta span:last-child { color: #6f5123; }
+.destination-detail-page .tour-meta small { color: #536158; }
