@@ -638,13 +638,13 @@ body { color:var(--ink); background:var(--canvas); }
 /* Destination discovery mega-menu */
 .nav-dropdown { position:static; }
 .dropdown-panel.mega-menu {
- display:grid; grid-template-columns:1.25fr repeat(3,minmax(145px,1fr)); gap:22px;
+ display:none; grid-template-columns:1.25fr repeat(3,minmax(145px,1fr)); gap:22px;
  position:absolute; top:calc(100% - 1px); left:50%; transform:translateX(-50%);
  width:min(1120px,calc(100vw - 56px)); min-width:0; padding:27px;
  border:1px solid #e8ebe5; border-radius:0 0 18px 18px;
  box-shadow:0 24px 65px #183a2b1c; background:#fff; z-index:40;
 }
-.nav-dropdown.is-menu-open .dropdown-panel.mega-menu { display:grid; }
+.nav-dropdown.is-menu-open .dropdown-panel.mega-menu,.nav-dropdown:focus-within .dropdown-panel.mega-menu { display:grid; }
 .mega-menu-intro { padding:6px 20px 8px 5px; border-right:1px solid #edf0eb; }
 .mega-menu-intro .eyebrow { margin-bottom:13px; }
 .mega-menu-intro>strong { display:block; max-width:210px; font-size:23px; line-height:1.12; letter-spacing:-.05em; color:#243d30; }
