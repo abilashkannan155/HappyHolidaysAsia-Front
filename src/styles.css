@@ -1361,3 +1361,58 @@ body { color:var(--ink); background:var(--canvas); }
 .destination-lightbox button:hover{background:#d8b36e;color:#132d25}
 @media(max-width:700px){.destination-section-nav{margin:0 -16px 26px;padding:0 16px}.destination-section-nav button{padding:15px 14px;font-size:10px}.destination-photo-grid{grid-template-columns:1fr 1fr;gap:9px}.destination-photo-open{height:180px}.destination-lightbox{gap:8px;padding:55px 10px 20px}.destination-lightbox button{width:34px;height:34px;flex-basis:34px;font-size:22px}.destination-lightbox figure img{max-height:72vh}}
 @media(prefers-reduced-motion:reduce){.destination-photo-open img{transition:none}}
+
+/* Premium tour booking and price clarity experience */
+.tour-booking-experience{display:grid;gap:76px;margin:78px 0 42px;color:#24342e}
+.tour-price-clarity,.tour-planning-calculator{display:grid;grid-template-columns:.78fr 1.22fr;gap:54px;align-items:center;padding:48px;background:#f2f1e9;border:1px solid #e7e5da}
+.tour-price-copy h2,.tour-calculator-copy h2,.tour-section-heading h2,.tour-final-cta h2{font:400 clamp(34px,4vw,52px)/1.08 Georgia,serif;letter-spacing:-.04em;margin:16px 0;color:#1e2d2a}
+.tour-price-copy h2 em{color:#1764a7;font-weight:400}
+.tour-price-copy p,.tour-calculator-copy p{max-width:420px;color:#69736d;font-size:14px;line-height:1.85}
+.tour-inclusions-card{padding:30px;background:#fff;border:1px solid #deded6;border-radius:8px;box-shadow:0 16px 45px #20372a0b}
+.tour-starting-price{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px;padding-bottom:20px;border-bottom:1px solid #e8e8e2}
+.tour-starting-price small{width:100%;color:#778078;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.tour-starting-price strong{color:#1764a7;font:400 clamp(34px,4vw,48px)/1 Georgia,serif}
+.tour-starting-price span{color:#7a827c;font-size:12px}
+.tour-inclusion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px 22px;padding:23px 0}
+.tour-inclusion-grid span{display:flex;align-items:flex-start;gap:10px;color:#35453d;font-size:12px;line-height:1.55}
+.tour-inclusion-grid svg{flex:0 0 auto;color:#287a68;font-size:17px;margin-top:1px}
+.tour-price-footnote{display:flex;align-items:flex-start;gap:9px;padding-top:17px;border-top:1px solid #e8e8e2;color:#7b817b;font-size:10px;line-height:1.7}
+.tour-price-footnote svg{flex:0 0 auto;color:#1764a7;font-size:16px}
+.tour-departure-panel{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:34px 38px;border:1px solid #e2e2d9;background:#fff}
+.tour-departure-panel h2{font:400 clamp(30px,3vw,40px)/1.1 Georgia,serif;margin:12px 0;color:#1e2d2a}
+.tour-departure-panel p{max-width:570px;color:#707a73;font-size:12px;line-height:1.8}
+.tour-departure-action{display:flex;align-items:center;gap:13px;flex:0 0 auto;padding:16px;border:1px solid #e5e5dd;background:#f8f8f4}
+.tour-departure-action>svg{font-size:25px;color:#1764a7}
+.tour-departure-action div{display:grid;gap:5px;min-width:145px}
+.tour-departure-action strong{font:400 17px Georgia,serif;color:#26372f}
+.tour-departure-action small{font-size:9px;color:#7d857e}
+.tour-departure-action .btn{white-space:nowrap;padding:13px 16px;font-size:10px}
+.tour-planning-calculator{grid-template-columns:1fr .8fr;background:#f8f7f1}
+.tour-calculator-card{display:grid;gap:12px;padding:28px;background:#fff;border:1px solid #deded6;box-shadow:0 12px 35px #20372a0a}
+.tour-calculator-card label{font-size:12px;font-weight:700;color:#425149}
+.tour-calculator-card select{width:100%;padding:12px;border:1px solid #d8ddd5;background:#fff;color:#293b32;font:inherit}
+.tour-calculator-card>small{margin-top:10px;color:#828981;font-size:10px}
+.tour-calculator-card>strong{color:#1764a7;font:400 39px Georgia,serif}
+.tour-calculator-card>strong small{font:400 12px Arial,sans-serif;color:#68736c}
+.tour-calculator-card p{margin:0;color:#858b84;font-size:10px;line-height:1.65}
+.tour-booking-steps,.tour-service-promise{display:grid;gap:28px}
+.tour-section-heading h2{margin-bottom:0}
+.tour-steps-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid #dfe2da}
+.tour-steps-grid article{position:relative;padding:25px 22px 8px 0}
+.tour-steps-grid article:before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:#1764a7;box-shadow:0 0 0 5px #eaf1f5}
+.tour-steps-grid article>span{color:#b27d3e;font-size:10px;font-weight:800;letter-spacing:.12em}
+.tour-steps-grid h3,.tour-promises-grid h3{margin:12px 0 8px;color:#26372f;font:400 20px Georgia,serif}
+.tour-steps-grid p,.tour-promises-grid p{margin:0;color:#727c74;font-size:11px;line-height:1.8}
+.tour-promises-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 30px;padding:20px 30px;background:#f5f4ed;border:1px solid #e7e5dc}
+.tour-promises-grid article{display:flex;gap:15px;padding:22px 0;border-bottom:1px solid #e0dfd6}
+.tour-promises-grid article:nth-last-child(-n+2){border-bottom:0}
+.tour-promises-grid article>span{display:grid;place-items:center;flex:0 0 40px;width:40px;height:40px;border:1px solid #e8d9bd;border-radius:50%;background:#fff;color:#1764a7;font-size:20px}
+.tour-promises-grid h3{margin:1px 0 7px}
+.tour-final-cta{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:40px;background:#123a32;color:#fff}
+.tour-final-cta .eyebrow{color:#e4c48b}
+.tour-final-cta h2{max-width:600px;color:#fff;margin:12px 0}
+.tour-final-cta p{max-width:570px;color:#d8e0da;font-size:12px;line-height:1.8}
+.tour-final-cta .btn{flex:0 0 auto;background:#e9c77f;color:#1b3028;border-color:#e9c77f}
+.tour-demo-disclaimer{margin:-40px 0 0;color:#92978f;font-size:10px;line-height:1.7;text-align:center}
+@media(max-width:900px){.tour-price-clarity,.tour-planning-calculator{grid-template-columns:1fr;gap:25px;padding:32px}.tour-departure-panel{align-items:flex-start;flex-direction:column}.tour-steps-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}.tour-final-cta{align-items:flex-start;flex-direction:column}}
+@media(max-width:600px){.tour-booking-experience{gap:48px;margin:50px 0 25px}.tour-price-clarity,.tour-planning-calculator{padding:22px 17px}.tour-inclusions-card{padding:20px 16px}.tour-inclusion-grid{grid-template-columns:1fr;gap:13px;padding:18px 0}.tour-departure-panel{padding:24px 18px}.tour-departure-action{width:100%;flex-wrap:wrap}.tour-departure-action div{flex:1}.tour-departure-action .btn{width:100%}.tour-steps-grid{grid-template-columns:1fr}.tour-steps-grid article{padding:20px 0 5px 18px;border-left:1px solid #dfe2da}.tour-steps-grid article:before{left:-5px;top:22px}.tour-promises-grid{grid-template-columns:1fr;padding:12px 18px}.tour-promises-grid article:nth-last-child(2){border-bottom:1px solid #e0dfd6}.tour-final-cta{padding:28px 20px}.tour-final-cta .btn{width:100%;justify-content:center}.tour-demo-disclaimer{margin:-20px 0 0;text-align:left}}
