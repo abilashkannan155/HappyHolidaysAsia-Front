@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { CalendarBlank, Check, Clock, MapPin, Star, UsersThree, ArrowLeft, ShieldCheck, Images, ArrowUpRight } from "@phosphor-icons/react";
 import type { Tour } from "../data";
 import Countdown from "../components/Countdown";
+import TourBookingExperience from "../components/TourBookingExperience";
 import { getPublicTourBySlug } from "../services/contentService";
 
 export default function DetailPage({tour,onBack,onEnquire}:{tour:Tour;onBack:()=>void;onEnquire:(tour:Tour)=>void}) {
@@ -46,5 +47,6 @@ export default function DetailPage({tour,onBack,onEnquire}:{tour:Tour;onBack:()=
       <p className="detail-price-disclaimer">Displayed price is indicative and subject to confirmation for your dates, group size and inclusions.</p>
     </aside></div>
     <section className="detail-bottom-cta"><div><span className="eyebrow">MAKE IT YOURS</span><h2>Need a different pace or travel date?</h2><p>Tell us what you need. Our team can discuss a tailored version of this journey.</p></div><button className="btn btn-dark" onClick={()=>onEnquire(current)}>Ask about a tailored trip <ArrowUpRight/></button></section>
+    <TourBookingExperience tour={current} onEnquire={onEnquire}/>
   </main>;
 }
