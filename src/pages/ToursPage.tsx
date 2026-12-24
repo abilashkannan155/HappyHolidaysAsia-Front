@@ -12,7 +12,8 @@ export default function ToursPage({ onTour, category }: { onTour: (tour: Tour) =
   const [result, setResult] = useState<TourPage>({ items: [], page: 1, pageSize: 9, totalItems: 0, totalPages: 1 });
   const [loading, setLoading] = useState(true);
   const [source, setSource] = useState<"api" | "demo">("demo");
-  const [failed, setFailed] = useState(false);\n  const [retry, setRetry] = useState(0);
+  const [failed, setFailed] = useState(false);
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
