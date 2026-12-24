@@ -4,13 +4,15 @@ import { categories, type Tour, type TourCategory } from "../data";
 import TourCard from "../components/TourCard";
 import { getPublicTours, type TourPage } from "../services/contentService";
 
-export default function ToursPage({ onTour, category }: { onTour: (tour: Tour) => void; category?: string }) {
-  const [query, setQuery] = useState("");
+export default function ToursPage({ onTour, category, initialQuery = "", initialTraveller = "Couples & friends", initialWhen = "Any time" }: { onTour: (tour: Tour) => void; category?: string; initialQuery?: string; initialTraveller?: string; initialWhen?: string }) {
+  const [query, setQuery] = useState(initialQuery);
   const [selected, setSelected] = useState(category ?? "All journeys");
   const [sort, setSort] = useState<"recommended" | "price-low" | "price-high" | "rating">("recommended");
   const [page, setPage] = useState(1);
   const [result, setResult] = useState<TourPage>({ items: [], page: 1, pageSize: 9, totalItems: 0, totalPages: 1 });
   const [loading, setLoading] = useState(true);
+  const [travellerFilter, setTravellerFilter] = useState(initialTraveller);
+  const [whenFilter, setWhenFilter] = useState(initialWhen);
   const [source, setSource] = useState<"api" | "demo">("demo");
   const [failed, setFailed] = useState(false);
   const [retry, setRetry] = useState(0);
@@ -34,6 +36,26 @@ export default function ToursPage({ onTour, category }: { onTour: (tour: Tour) =
     return () => controller.abort();
   }, [page, query, selected, sort, retry]);
 
+  const periodMatches = (tour: Tour) => {
+    if (whenFilter === "Any time") return true;
+    if (!tour.departure) return false;
+    const parsed = new Date(tour.departure + " 2027");
+    if (Number.isNaN(parsed.getTime())) return false;
+    const month = parsed.getMonth();
+    if (whenFilter === "Apr – Jun") return month >= 3 && month <= 5;
+    if (whenFilter === "Jul – Sep") return month >= 6 && month <= 8;
+    if (whenFilter === "Oct – Dec") return month >= 9 && month <= 11;
+    if (whenFilter === "Next 3 months") {
+      const now = new Date();
+      const candidate = new Date(parsed);
+      if (candidate < now) candidate.setFullYear(now.getFullYear() + 1);
+      const limit = new Date(now); limit.setMonth(limit.getMonth() + 3);
+      return candidate >= now && candidate <= limit;
+    }
+    return true;
+  };
+  const travellerMatches = (tour: Tour) => travellerFilter !== "Group / institution" || ["College IV", "School tours", "Strangers trips"].includes(tour.category);
+  const visibleItems = result.items.filter(tour => periodMatches(tour) && travellerMatches(tour));
   const resetPage = () => setPage(1);
   const changeCategory = (value: string) => { setSelected(value); resetPage(); };
   const changeQuery = (value: string) => { setQuery(value); resetPage(); };
@@ -41,7 +63,7 @@ export default function ToursPage({ onTour, category }: { onTour: (tour: Tour) =
 
   return (
     <main className="inner-page page-wrap">
-      <div className="page-intro"><span className="eyebrow">THE WORLD, WELL ARRANGED</span><h1>{category ?? "Find your next journey."}</h1><p>Explore thoughtfully planned holidays, independent travel and journeys made for every kind of traveller.</p></div>
+      <div className="page-intro"><span className="eyebrow">THE WORLD, WELL ARRANGED</span><h1>{category ?? "Find your next journey."}</h1><p>Explore thoughtfully planned holidays, independent travel and journeys made for every kind of traveller.</p>{(initialQuery || initialWhen !== "Any time" || initialTraveller !== "Couples & friends") && <p className="search-context">Your search · {initialQuery || "All destinations"} · {initialTraveller} · {initialWhen}</p>}</div>
       <div className="catalog-toolbar">
         <label className="catalog-search"><MagnifyingGlass /><input value={query} onChange={event => changeQuery(event.target.value)} placeholder="Search destinations, experiences or trips..." aria-label="Search journeys"/>{query && <button type="button" onClick={() => changeQuery("")} aria-label="Clear search"><X /></button>}</label>
         <label className="sort-control"><SlidersHorizontal /><select value={sort} onChange={event => changeSort(event.target.value as typeof sort)} aria-label="Sort journeys"><option value="recommended">Recommended</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="rating">Top rated</option></select></label>
@@ -50,17 +72,17 @@ export default function ToursPage({ onTour, category }: { onTour: (tour: Tour) =
         <button type="button" className={selected === "All journeys" ? "active" : ""} aria-pressed={selected === "All journeys"} onClick={() => changeCategory("All journeys")}>All journeys</button>
         {categories.map(item => <button type="button" key={item.name} className={selected === item.name ? "active" : ""} aria-pressed={selected === item.name} onClick={() => changeCategory(item.name)}>{item.name}</button>)}
       </div>
-      <div className="result-count" aria-live="polite">{loading ? "Finding journeys…" : `${result.totalItems} journeys to explore`}{!loading && source === "demo" && <span> · Preview catalogue</span>}</div>
+      <div className="result-count" aria-live="polite">{loading ? "Finding journeys…" : `${visibleItems.length} journeys match your search`}{!loading && source === "demo" && <span> · Preview catalogue</span>}{!loading && whenFilter !== "Any time" && <span> · Departure period applied to demo listings</span>}</div>
       {failed ? <div className="empty-state" role="alert"><h3>We could not load journeys</h3><p>Please try again. Your search filters will be kept.</p><button className="btn btn-dark" onClick={() => setRetry(current => current + 1)}>Try again</button></div>
       : loading ? <div className="catalog-loading" role="status" aria-label="Loading journeys"><span/><span/><span/></div>
-      : result.items.length ? <>
-        <div className="tour-grid catalog-grid">{result.items.map(tour => <TourCard key={tour.id} tour={tour} onOpen={onTour} />)}</div>
+      : visibleItems.length ? <>
+        <div className="tour-grid catalog-grid">{visibleItems.map(tour => <TourCard key={tour.id} tour={tour} onOpen={onTour} />)}</div>
         {result.totalPages > 1 && <nav className="catalog-pagination" aria-label="Journey result pages">
           <button type="button" disabled={page <= 1 || loading} onClick={() => { setPage(current => Math.max(1, current - 1)); window.scrollTo({top:0,behavior:"smooth"}); }}><ArrowLeft/> Previous</button>
           <span>Page <strong>{result.page}</strong> of <strong>{result.totalPages}</strong></span>
           <button type="button" disabled={page >= result.totalPages || loading} onClick={() => { setPage(current => Math.min(result.totalPages, current + 1)); window.scrollTo({top:0,behavior:"smooth"}); }}>Next <ArrowRight/></button>
         </nav>}
-      </> : <div className="empty-state"><MagnifyingGlass size={34} /><h3>No journeys found</h3><p>Try a different destination or category.</p><button className="btn btn-dark" onClick={() => { changeQuery(""); changeCategory("All journeys"); }}>Clear filters</button></div>}
+      </> : <div className="empty-state"><MagnifyingGlass size={34} /><h3>No journeys found</h3><p>Try another destination or adjust your travel period and traveller type.</p><button className="btn btn-dark" onClick={() => { changeQuery(""); changeCategory("All journeys"); setWhenFilter("Any time"); setTravellerFilter("Couples & friends"); }}>Clear filters</button></div>}
     </main>
   );
 }
