@@ -21,32 +21,15 @@ export default function HomePage({ locale, onNavigate, onTour }: { locale: strin
 
   return (
     <main>
-      <section className="hero">
-        <div className="hero-photo" style={{ backgroundImage: "linear-gradient(90deg,rgba(9,28,22,.76) 0%,rgba(9,28,22,.42) 48%,rgba(9,28,22,.08) 100%),url('" + hero.url + "')" }} role="img" aria-label={hero.altText} />
-        <div className="hero-content page-wrap">
-          <span className="hero-kicker"><span /> YOUR NEXT STORY STARTS HERE</span>
-          <h1>{t.headline}</h1><p>{t.subhead}</p>
-          <div className="hero-actions"><button className="btn btn-coral" onClick={() => onNavigate("tours")}>{t.discover}<ArrowUpRight size={18} /></button><button className="btn btn-glass" onClick={() => onNavigate("custom")}>{t.plan}<ArrowRight size={17} /></button></div>
-        </div>
-        <div className="hero-bottom page-wrap"><span><Compass /> Thoughtfully planned. Personally experienced.</span><span>INDIA · ASIA · BEYOND</span></div>
+      <section className="lux-hero">
+        <div className="lux-hero-image" style={{ backgroundImage: "linear-gradient(90deg,rgba(18,28,24,.72),rgba(18,28,24,.18) 72%),url('" + hero.url + "')" }} role="img" aria-label={hero.altText} />
+        <div className="lux-hero-inner page-wrap"><div className="lux-hero-copy"><span className="lux-eyebrow"><i /> THE ART OF GOING FURTHER</span><h1>{t.headline}</h1><p>{t.subhead}</p><div className="lux-hero-actions"><button className="lux-button lux-button-light" onClick={() => onNavigate("tours")}>Explore journeys <ArrowRight size={17}/></button><button className="lux-text-button" onClick={() => onNavigate("custom")}>Plan a journey around me <ArrowUpRight size={17}/></button></div></div><div className="lux-hero-note"><span>TRAVEL, THOUGHTFULLY</span><strong>Made for the moments<br/>you will remember.</strong><small>India · Asia · The world</small></div></div>
+        <div className="lux-hero-caption page-wrap"><span>01 — A WORLD OF POSSIBILITIES</span><span>SCROLL TO DISCOVER ↓</span></div>
       </section>
-
-      <section className="search-section page-wrap">
-        <div className="search-box">
-          <div className="search-intro"><span className="search-icon"><Compass size={22} /></span><div><strong>Find your next journey</strong><small>Tell us what you are dreaming of.</small></div></div>
-          <button className="search-field" onClick={() => onNavigate("tours")}><MapPin /><span><small>DESTINATION</small>Anywhere in the world</span><ArrowUpRight /></button>
-          <button className="search-field" onClick={() => onNavigate("categories")}><GlobeHemisphereWest /><span><small>TRAVEL STYLE</small>Find your kind of trip</span><ArrowUpRight /></button>
-          <button className="btn btn-dark search-submit" onClick={() => onNavigate("tours")}>Explore <ArrowRight /></button>
-        </div>
-      </section>
-
-      <section className="trust-strip page-wrap" aria-label="Our travel approach">
-        <div><span className="trust-icon">✦</span><p><strong>Thoughtfully planned</strong><small>Journeys shaped around real people</small></p></div>
-        <div><span className="trust-icon">⌖</span><p><strong>Clear from the start</strong><small>Helpful details before you enquire</small></p></div>
-        <div><span className="trust-icon">♡</span><p><strong>Human support</strong><small>A team to help at every step</small></p></div>
-        <div><span className="trust-icon">↗</span><p><strong>Your kind of travel</strong><small>Group, family or made just for you</small></p></div>
-      </section>
-
+      <section className="lux-match page-wrap"><div className="lux-match-heading"><span className="eyebrow">A GOOD PLACE TO BEGIN</span><h2>How would you like<br/>to see the world?</h2><p>Choose a way to travel. We will take care of the details.</p></div>
+        <button className="lux-way-card" onClick={() => onNavigate("tours")}><img src={demoMedia[0].url} alt="Travellers exploring a mountain destination"/><span className="lux-way-overlay"/><span className="lux-way-content"><small>01 / READY WHEN YOU ARE</small><strong>Escorted group<br/>journeys</strong><em>Thoughtful routes. Shared discoveries.</em><b>Explore group tours <ArrowUpRight/></b></span></button>
+        <button className="lux-way-card" onClick={() => onNavigate("custom")}><img src={demoMedia[8].url} alt="Quiet lake and mountains for a tailor-made escape"/><span className="lux-way-overlay"/><span className="lux-way-content"><small>02 / MADE AROUND YOU</small><strong>Tailor-made<br/>journeys</strong><em>Your pace, your interests, your story.</em><b>Design your journey <ArrowUpRight/></b></span></button></section>
+      <section className="lux-proof"><div className="page-wrap lux-proof-inner"><span>THE HAPPY HOLIDAYS ASIA DIFFERENCE</span><p>Considered journeys. Personal guidance. <b>Memories that stay.</b></p><button onClick={() => onNavigate("about")}>Our approach <ArrowUpRight/></button></div></section>
       <section className="section page-wrap category-section">
         <div className="section-heading"><div><span className="eyebrow">MADE FOR THE WAY YOU TRAVEL</span><h2>{t.categories}</h2><p>From a few days away to a journey you have imagined for years.</p></div><button className="text-link" onClick={() => onNavigate("categories")}>{t.viewAll}<ArrowUpRight /></button></div>
         <div className="category-grid">
