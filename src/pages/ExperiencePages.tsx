@@ -112,7 +112,26 @@ return <main className="inner-page page-wrap traveller-stories-page">
 </section></>}
 </main>}
 
-export function GalleryPage(){return <main className="inner-page page-wrap"><div className="page-intro"><span className="eyebrow">TRAVEL IN FRAMES</span><h1>A little glimpse of the world.</h1><p>Sample destination imagery. Production gallery will use CMS media records.</p></div><div className="travel-gallery">{[...destinations,...destinations].map((d,i)=><figure key={d.name+i}><img src={d.image} alt={d.name} loading="lazy"/><figcaption>{d.name} · {d.country}</figcaption></figure>)}</div></main>}
+const galleryCollections=[
+{destination:"Kerala",country:"India",theme:"Coast & waterways",description:"Backwater mornings, green hills and life along the coast.",images:[["https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1200&q=85","Backwaters framed by palms"],["https://images.unsplash.com/photo-1593693397690-362cb9666fc2?auto=format&fit=crop&w=1200&q=85","Kerala houseboat"],["https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85","Green landscape and open sky"]]},
+{destination:"Bali",country:"Indonesia",theme:"Culture & islands",description:"Island landscapes, temples and moments shaped by local culture.",images:[["https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1200&q=85","Bali island landscape"],["https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?auto=format&fit=crop&w=1200&q=85","Balinese temple architecture"],["https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1200&q=85","Tropical coast"]]},
+{destination:"Japan",country:"Japan",theme:"Culture & heritage",description:"Traditional streets, thoughtful design and seasonal details.",images:[["https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1200&q=85","Kyoto street and pagoda"],["https://images.unsplash.com/photo-1528360983277-13d401acab6e?auto=format&fit=crop&w=1200&q=85","Japanese cityscape"],["https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1200&q=85","Cherry blossoms in Japan"]]},
+{destination:"Nepal",country:"Nepal",theme:"Mountains & outdoors",description:"Mountain horizons, lakeside towns and open-air adventures.",images:[["https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=85","Himalayan mountain landscape"],["https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=1200&q=85","Mountain lake"],["https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1200&q=85","Mountain trail"]]}
+];
+export function GalleryPage({onNavigate}:{onNavigate:(view:string)=>void}){
+const [filter,setFilter]=useState("All collections");const [active,setActive]=useState<string|null>(null);
+const filters=["All collections","Coast & waterways","Culture & islands","Culture & heritage","Mountains & outdoors"];
+const visible=filter==="All collections"?galleryCollections:galleryCollections.filter(x=>x.theme===filter);
+const collection=galleryCollections.find(x=>x.destination===active);
+return <main className="inner-page page-wrap destination-gallery-page">
+<div className="page-intro"><span className="eyebrow">TRAVEL IN FRAMES · DESTINATION COLLECTIONS</span><h1>See the world, one place at a time.</h1><p>Explore visual collections that bring destinations, landscapes and local character into focus. These are curated demo images; the production gallery will be connected to the media library.</p></div>
+{collection?<><button className="gallery-back" onClick={()=>setActive(null)}>← All photo collections</button><section className="gallery-collection-heading"><div><span className="eyebrow">{collection.theme}</span><h2>{collection.destination}</h2><p>{collection.description}</p></div><button className="btn btn-dark" onClick={()=>onNavigate("destination:"+collection.destination)}>Explore destination <ArrowUpRight/></button></section><div className="gallery-collection-grid">{collection.images.map(([src,alt],i)=><figure key={src} className={i===0?"gallery-featured":""}><img src={src} alt={alt} loading="lazy"/><figcaption>{alt}</figcaption></figure>)}</div></>:<>
+<div className="gallery-filter-row" role="group" aria-label="Filter photo collections">{filters.map(x=><button type="button" key={x} className={filter===x?"active":""} aria-pressed={filter===x} onClick={()=>setFilter(x)}>{x}</button>)}</div>
+<div className="gallery-collection-cards">{visible.map((item,i)=><button type="button" className="gallery-collection-card" key={item.destination} onClick={()=>setActive(item.destination)}><img src={item.images[0][0]} alt={item.images[0][1]} loading="lazy"/><span className="gallery-card-meta"><small>{item.country} · {item.theme}</small><strong>{item.destination}</strong><em>{item.images.length} photographs <ArrowUpRight/></em></span></button>)}</div>
+<section className="gallery-discover"><div><span className="eyebrow">FROM INSPIRATION TO ITINERARY</span><h2>Found a place you want to experience?</h2><p>Explore destination guides and discover journeys that bring the place to life.</p></div><button className="btn btn-dark" onClick={()=>onNavigate("destinations")}>Discover destinations <ArrowUpRight/></button></section>
+</>}
+</main>}
+
 
 export function AccountExperiencePage({kind}:{kind:"traveller"|"partner"}){
 const [tab,setTab]=useState("signin");const [submitted,setSubmitted]=useState(false);
