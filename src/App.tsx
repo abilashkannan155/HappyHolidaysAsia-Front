@@ -78,6 +78,7 @@ export default function App() {
     if (selectedTour) return <DetailPage tour={selectedTour} onBack={() => setSelectedTour(null)} onEnquire={(tour) => openEnquiry(tour)} />;
     if (view === "home") return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} onSearch={(filters) => { setHomeSearch(filters); navigate("tours"); }} />;
     if (view === "tours") return <ToursPage key={JSON.stringify(homeSearch)} onTour={openTour} initialQuery={homeSearch.destination} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
+    if (view.startsWith("tours:")) return <ToursPage key={view} onTour={openTour} initialQuery={view.slice("tours:".length)} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
     if (view === "destinations") return <DestinationsPage onNavigate={navigate} />;
     if (view === "matchmaker") return <HolidayMatchmaker onTour={openTour} onNavigate={navigate} onRefineWithDisha={(context) => { setDishaContext(context); navigate("home"); }} />;
     if (view === "categories") return <CategoriesPage onNavigate={navigate} />;
