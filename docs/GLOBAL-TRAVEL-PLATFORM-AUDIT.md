@@ -24,21 +24,33 @@ Newly added in this enhancement:
 - A public timeline service adapter with demo fallback.
 - The timeline CMS endpoint contract.
 
+## Continued frontend delivery
+
+The following work has since been merged into `main`:
+
+- Disha trip planning: downloadable HTML proposals, destination ranking, journey comparison, activity discovery, route sequencing, heuristic feasibility checks, editable budget scenarios, budget-fit guidance, browser draft persistence, flexible dates, date-aware route pacing, seasonal preparation, traveller-specific readiness checklist and route/traveller-aware experience ranking.
+- Destination discovery: all twelve editorial experience categories are now available directly from destination guides and link to their matching category landing pages.
+- Navigation: browser History API routes support direct journey, destination and experience URLs, destination-filtered journey discovery, and back/forward navigation.
+- PWA foundation: web app manifest, application icon, production service worker, same-origin app-shell/static-asset caching and branded offline navigation fallback. API responses and third-party media are intentionally excluded from cache.
+- SEO foundation: route-aware page titles, descriptions, canonical URLs, Open Graph and Twitter metadata; document language and direction follow the selected locale.
+
+Pull requests #24, #25, #26, #27 and #29 were merged after their frontend quality workflows passed TypeScript validation and production builds. PR #30 adds Playwright browser smoke coverage and is pending its browser workflow at the time of this update.
+
 ## Verified limitations
 
 These are important boundaries, not reasons to discard the existing implementation:
 - `src/App.tsx` uses local view state rather than a routing library. New pages should integrate with this existing navigation unless a separately justified migration is approved.
 - `src/services/contentService.ts` has adapters for home content, tours, destinations, tour detail and enquiry submission. The adapters do not prove the server endpoints are deployed.
-- The destination page currently discovers destinations, but the destination route mainly filters tours. A full destination editorial profile (history, culture, food, seasons, nearby places, tips, related experiences and packages) is not yet implemented.
-- Experience categories are currently narrower than the requested catalogue. Cultural, heritage, village, culinary, wildlife, wellness, family, honeymoon, photography, festival, slow, sustainable and community-based experiences need first-class content.
+- Destination guides contain editorial profiles for Kerala, Bali, Japan and Nepal. Other destinations use a generic editorial fallback until a complete, reviewed destination content catalogue is supplied through the CMS. The current demo destination catalogue is intentionally small.
+- The experience discovery taxonomy now exposes twelve editorial styles, but several specialist categories still have no dedicated catalogue records or verified supplier experiences. Expand them through the CMS rather than fabricating inventory.
 - Journal and gallery views exist, but traveller story submission, media upload, itinerary sharing, reviews and moderation are not demonstrated as live.
 - Referral partner and account views exist, but verified attribution, eligibility rules, reward ledger, payout and authentication are not demonstrated as live.
 - The admin workspace seeds local demo records and holds edits in browser state. It is not yet a persisted CMS. Do not describe it as production-ready.
 - The current booking enquiry endpoint does not provide confirmed inventory, price quotes, reservation holds or payment checkout.
 - The WhatsApp URL in `src/App.tsx` is a placeholder number and must be configured before launch.
 - `package.json` exposes build and typecheck scripts but no test script. CI returned no workflow run for the latest design/history commits at audit time.
-- The current app is not shown to use Tailwind, shadcn/ui, Zod, TanStack Table, or a centralized Axios client. Do not add them merely to satisfy a checklist; first confirm whether they are needed and introduce only where they solve an actual gap.
-- PWA, SEO route metadata, structured data, comprehensive translations and accessibility acceptance require separate verification.
+- The app uses its existing React/CSS component system and typed service adapters. It does not currently use Tailwind, shadcn/ui, Zod, TanStack Table or a centralized Axios client. Do not add them merely to satisfy a checklist; introduce them only where a concrete need justifies the migration.
+- SEO metadata is client-rendered; server-side rendering or prerendering, structured data, sitemap generation and deployed search/social crawler validation remain outstanding.\n- English, Malayalam, Arabic and Hindi are selectable, but translation coverage is partial: common navigation and homepage labels are translated while many inner-page, Disha and admin strings remain English.\n- PWA installation, update behavior and offline navigation still require real-device acceptance on the deployed HTTPS origin.\n- Automated browser smoke coverage is being added; comprehensive keyboard, screen-reader, contrast, visual-regression and multi-browser acceptance remains outstanding.
 
 ## Recommended implementation sequence
 
