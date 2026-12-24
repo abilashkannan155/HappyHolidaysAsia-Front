@@ -34,7 +34,7 @@ The following work has since been merged into `main`:
 - PWA foundation: web app manifest, application icon, production service worker, same-origin app-shell/static-asset caching and branded offline navigation fallback. API responses and third-party media are intentionally excluded from cache.
 - SEO foundation: route-aware page titles, descriptions, canonical URLs, Open Graph and Twitter metadata; document language and direction follow the selected locale.
 
-Pull requests #24, #25, #26, #27 and #29 were merged after their frontend quality workflows passed TypeScript validation and production builds. PR #30 adds Playwright browser smoke coverage and is pending its browser workflow at the time of this update.
+Pull requests #24, #25, #26, #27, #29, #30, #31 and #32 were merged. Their workflows passed TypeScript validation and production builds. PR #30 added six Playwright browser smoke tests covering the homepage, destination/category navigation, direct journey links, browser navigation, 320px overflow and the web app manifest. All six passed. PR #31 removed the unresolved homepage hero asset reference and moved homepage imagery onto the CMS media contract. PR #32 split route modules and reduced the initial JavaScript bundle from 698.47 kB to 317.78 kB in its verified build.
 
 ## Verified limitations
 
