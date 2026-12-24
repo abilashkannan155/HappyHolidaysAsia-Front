@@ -4,6 +4,7 @@ import type { Tour } from "../data";
 import Countdown from "../components/Countdown";
 import TourBookingExperience from "../components/TourBookingExperience";
 import { getPublicTourBySlug } from "../services/contentService";
+import RouteExplorer from "../components/RouteExplorer";
 
 export default function DetailPage({tour,onBack,onEnquire}:{tour:Tour;onBack:()=>void;onEnquire:(tour:Tour)=>void}) {
   const [current,setCurrent]=useState(tour);
@@ -38,6 +39,7 @@ export default function DetailPage({tour,onBack,onEnquire}:{tour:Tour;onBack:()=
       <p className="detail-lead">{current.summary}</p>
       {current.highlights.length>0&&<><h2>Journey highlights</h2><div className="detail-highlights">{current.highlights.map(item=><span key={item}><Check/>{item}</span>)}</div></>}
       {current.itinerary.length>0&&<><h2>The journey, day by day</h2><div className="itinerary">{current.itinerary.map((item,index)=><article className="itinerary-day-card" key={item.day}><div className="itinerary-day-marker"><span>{String(index+1).padStart(2,"0")}</span><i/></div><section><small>{item.day}</small><strong>{item.title}</strong><p>{item.detail}</p><div className="itinerary-day-meta"><span><Clock/> Day plan · subject to final confirmation</span></div></section></article>)}</div></>}
+      <RouteExplorer locations={current.location.split("·")} country={current.country}/>
       <section className="detail-transport" aria-labelledby="transport-heading">
         <div className="detail-transport-heading"><div><span className="eyebrow">GETTING AROUND</span><h2 id="transport-heading">The journey between places</h2><p>Understand how each part of the route connects, from arrival to local travel and onward transfers.</p></div><span className="detail-transport-tag">{current.transport?.length ? "Route overview" : "Planning on request"}</span></div>
         {current.transport?.length ? <div className="detail-transport-list">{current.transport.map((leg,index)=><article className="detail-transport-leg" key={leg.from+leg.to+index}><div className="detail-transport-index">{String(index+1).padStart(2,"0")}</div><div className="detail-transport-route"><span>{leg.from}</span><i/><span>{leg.to}</span></div><div className="detail-transport-facts">{leg.mode&&<span>{leg.mode==="flight"?"Flight":leg.mode==="rail"?"Rail":leg.mode==="boat"?"Boat":leg.mode==="motorcycle"?"Motorcycle":"Road transfer"}</span>}{leg.distance&&<span>{leg.distance}</span>}{leg.duration&&<span>{leg.duration}</span>}</div>{leg.note&&<p>{leg.note}</p>}</article>)}</div> : <div className="detail-transport-pending"><span className="detail-transport-symbol"><MapPin/></span><div><strong>Transfer plan confirmed with your itinerary</strong><p>Airport pickup point, intercity transport, local transfers, route distances and journey times will be shared with your quotation once the travel dates and operating arrangements are confirmed.</p></div></div>}
