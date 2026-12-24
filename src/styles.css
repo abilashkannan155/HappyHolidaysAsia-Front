@@ -2118,3 +2118,7 @@ a, button { touch-action: manipulation; }
 .destination-travel-tips li>span{color:#b56a54;font-size:10px;font-weight:800;letter-spacing:.08em;padding-top:4px}
 .destination-travel-tips li p{margin:0;color:#53645a;font-size:12px;line-height:1.7}
 @media(max-width:760px){.destination-story-context{grid-template-columns:1fr;gap:28px;padding:24px;margin:24px 0 48px}}
+
+/* Keyboard-visible focus for destination editorial navigation and notes */
+.destination-story-context a:focus-visible,.destination-travel-tips a:focus-visible{outline:3px solid #b56a54;outline-offset:4px;border-radius:4px}
+.destination-travel-tips li:focus-within{background:rgba(181,106,84,.045)}
