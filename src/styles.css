@@ -2480,3 +2480,8 @@ main.inner-page .eyebrow,
 main.inner-page .section-heading .eyebrow { color: #536258; }
 .trip-planner-preview-route article > span { color: #75513c; }
 .trip-planner-preview-route article div small { color: #536158; }
+
+.destination-detail-page .tour-route-stops span { color: #536158; }
+.destination-detail-page .tour-route-stops .route-end { color: #34483d; }
+.destination-detail-page .tour-card-section-label { color: #5b6258; }
+.destination-detail-page .tour-card-departure small { color: #5d665e; }
