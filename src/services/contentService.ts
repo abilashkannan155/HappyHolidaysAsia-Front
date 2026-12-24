@@ -18,13 +18,18 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
+function isHttpsUrl(value: unknown): value is string {
+  if (typeof value !== "string") return false;
+  try { return new URL(value).protocol === "https:"; } catch { return false; }
+}
+
 function isMediaAsset(value: unknown): value is MediaAsset {
   return isRecord(value)
     && typeof value.id === "string"
-    && typeof value.url === "string"
+    && isHttpsUrl(value.url)
     && typeof value.altText === "string"
-    && (value.videoUrl === undefined || typeof value.videoUrl === "string")
-    && (value.posterUrl === undefined || typeof value.posterUrl === "string")
+    && (value.videoUrl === undefined || isHttpsUrl(value.videoUrl))
+    && (value.posterUrl === undefined || isHttpsUrl(value.posterUrl))
     && ["hero", "category", "destination", "tour"].includes(String(value.role));
 }
 
@@ -32,7 +37,7 @@ function mergeMedia(remote: unknown): MediaAsset[] {
   if (!Array.isArray(remote)) return demoMedia;
   const valid = remote.filter(isMediaAsset);
   if (!valid.length) return demoMedia;
-  const byId = new Map(demoMedia.map(asset => [asset.id, asset]));
+  const byId = new Map(getDemoHomeContent().media.map(asset => [asset.id, asset]));
   valid.forEach(asset => byId.set(asset.id, asset));
   return [...byId.values()];
 }
@@ -48,14 +53,17 @@ function isDestination(value: unknown): value is (typeof demoDestinations)[numbe
   return isRecord(value)
     && typeof value.name === "string"
     && typeof value.country === "string"
-    && typeof value.image === "string"
+    && isHttpsUrl(value.image)
     && typeof value.note === "string"
     && typeof value.count === "number";
 }
 
 export function getDemoHomeContent(): HomeContent {
   return {
-    media: demoMedia,
+    media: [
+      ...demoMedia,
+      ...tours.map(tour => ({ id: "tour-" + tour.id, url: tour.image, altText: tour.imageAlt, role: "tour" as const })),
+    ],
     categories: demoCategories,
     destinations: demoDestinations,
     featuredTourIds: tours.slice(0, 4).map(tour => tour.id),
@@ -155,7 +163,7 @@ function isTour(value: unknown): value is Tour {
     && Array.isArray(value.highlights) && value.highlights.every(item => typeof item === "string")
     && Array.isArray(value.itinerary) && value.itinerary.every(item => isRecord(item) && typeof item.day === "string" && typeof item.title === "string" && typeof item.detail === "string")
     && Array.isArray(value.includes) && value.includes.every(item => typeof item === "string")
-    && (value.gallery === undefined || (Array.isArray(value.gallery) && value.gallery.every(item => isRecord(item) && typeof item.url === "string" && typeof item.altText === "string")));
+    && (value.gallery === undefined || (Array.isArray(value.gallery) && value.gallery.every(item => isRecord(item) && isHttpsUrl(item.url) && typeof item.altText === "string")));
 }
 
 function isPublicDestination(value: unknown): value is PublicDestination {
