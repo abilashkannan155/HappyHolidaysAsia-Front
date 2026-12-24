@@ -24,7 +24,7 @@ test("journey details support direct deep links", async ({ page }) => {
 test("destination routes return to the destination directory", async ({ page }) => {
   await page.goto("/destination/Japan");
   await expect(page.locator("main h1")).toBeVisible();
-  await page.getByRole("main").getByRole("button", { name: /All destinations/i }).click();
+  await page.getByRole("main").getByRole("button", { name: "← All destinations" }).click();
   await expect(page).toHaveURL(/\/destinations$/);
 });
 
