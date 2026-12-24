@@ -2,13 +2,13 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Airplane, ArrowRight, ChatCircleDots, Compass, MapPin, PaperPlaneTilt, X, WhatsappLogo, CalendarBlank, Users, Wallet, Sparkle, Minus, ArrowsOutCardinal } from "@phosphor-icons/react";
 import { destinations, tours, type Tour } from "../data";
 
-type Props = { onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null) => void };
+type Props = { onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null) => void; initialContext?: Record<string,string> | null };
 type Message = { role: "disha" | "traveller"; text: string };
 type DraftDay = { id: string; day: string; title: string; detail: string; stopId?: string };
 type RouteStop = { id: string; name: string; days: number };
 const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || "919895210343").replace(/\D/g, "");
 
-export default function DishaAssistant({ onTour, onNavigate, onEnquire }: Props) {
+export default function DishaAssistant({ onTour, onNavigate, onEnquire, initialContext }: Props) {
   const [open,setOpen]=useState(false);
   const [minimized,setMinimized]=useState(false);
   const [destination,setDestination]=useState("");
@@ -33,6 +33,7 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire }: Props)
   const panelRef=useRef<HTMLElement>(null);
   const messagesRef=useRef<HTMLDivElement>(null);
   useEffect(()=>{messagesRef.current?.scrollTo({top:messagesRef.current.scrollHeight,behavior:"smooth"});},[messages]);
+  useEffect(()=>{if(!initialContext)return;setOpen(true);setMinimized(false);setShowPlanner(true);if(initialContext.travellers)setTravelStyle(initialContext.travellers);if(initialContext.mood)setInterest(initialContext.mood);if(initialContext.budget)setBudget(initialContext.budget);if(initialContext.when)setTravelMonth(initialContext.when);setMessages(previous=>[...previous,{role:"disha",text:"I’ve brought your Holiday Matchmaker preferences into this conversation. We can refine the destination, route, dates and daily plan together."}]);},[initialContext]);
   useEffect(()=>{if(!open)return;const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==="Escape"){setOpen(false);setPosition(null);}};window.addEventListener("keydown",closeOnEscape);return()=>window.removeEventListener("keydown",closeOnEscape);},[open]);
   useEffect(()=>{
     const move=(event:PointerEvent)=>{if(!dragRef.current)return;const panel=panelRef.current;if(!panel)return;const rect=panel.getBoundingClientRect();setPosition({x:Math.max(8,Math.min(window.innerWidth-rect.width-8,event.clientX-dragRef.current.dx)),y:Math.max(8,Math.min(window.innerHeight-rect.height-8,event.clientY-dragRef.current.dy))});};
