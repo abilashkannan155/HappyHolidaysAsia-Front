@@ -104,7 +104,7 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire, initialC
     if(!routeStops.length)findings.push({kind:"info",title:"Route not set",detail:"Add destination stops with planned day counts to review the pacing of your trip."});
     if(!draftDays.length)findings.push({kind:"info",title:"No activities added yet",detail:"Add experiences from discovery or create itinerary days to check your daily workload."});
     draftDays.forEach((day,index)=>{
-      const dayNumber=Number(day.day.match(/\\d+/)?.[0]||index+1);
+      const dayNumber=Number(day.day.match(/\d+/)?.[0]||index+1);
       counts.set(dayNumber,(counts.get(dayNumber)||0)+1);
       if(!day.stopId||!routeStops.some(stop=>stop.id===day.stopId))findings.push({kind:"warning",title:day.title||"Activity "+(index+1)+" is unassigned",detail:"Choose a destination stop so this activity has a clear place in your route."});
       if(plannedDays&&dayNumber>plannedDays)findings.push({kind:"warning",title:"Day "+dayNumber+" is outside the route duration",detail:"Your route currently allows "+plannedDays+" planned days. Re-sequence the itinerary or extend a stop."});
