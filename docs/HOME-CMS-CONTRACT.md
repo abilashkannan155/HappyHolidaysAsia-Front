@@ -119,3 +119,36 @@ Return either an array or a paged envelope with `items`. Each destination includ
 - Do not treat a displayed price or sample rating as a confirmed quotation or availability guarantee.
 - Serve images through approved public CDN/storage URLs; never expose private storage keys or customer data.
 - Add contract tests for empty results, invalid filters, pagination boundaries, unpublished records, and API failure handling.
+
+### `GET /api/public/tours/{slug}`
+
+Returns one published tour in the same shape as a catalogue item, with optional `gallery` media:
+
+```json
+{
+  "data": {
+    "id": "tour-001",
+    "slug": "kerala-backwater-and-hills",
+    "title": "Kerala, slowly and beautifully",
+    "location": "Munnar · Alleppey · Kumarakom",
+    "country": "India",
+    "category": "Holiday packages",
+    "duration": "6 days · 5 nights",
+    "price": 24999,
+    "rating": 4.9,
+    "reviewCount": 126,
+    "image": "https://cdn.example.com/tours/kerala-cover.webp",
+    "imageAlt": "Kerala backwaters",
+    "gallery": [
+      { "url": "https://cdn.example.com/tours/kerala-hills.webp", "altText": "Tea gardens in Munnar" },
+      { "url": "https://cdn.example.com/tours/kerala-houseboat.webp", "altText": "Houseboat on the backwaters" }
+    ],
+    "summary": "A considered journey through Kerala.",
+    "highlights": ["Tea gardens", "Backwater houseboat"],
+    "itinerary": [{"day":"Day 1","title":"Arrival","detail":"Arrive and settle in."}],
+    "includes": ["Accommodation", "Breakfast"]
+  }
+}
+```
+
+The detail page requests the slug endpoint when a journey is opened. The initial catalogue record remains visible while details refresh; the endpoint may provide richer itinerary, highlights and gallery data. Return 404 for unpublished or unknown slugs. Do not return private supplier notes, internal margins or customer information.
