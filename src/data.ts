@@ -24,6 +24,8 @@ export type Tour = {
   highlights: string[];
   itinerary: { day: string; title: string; detail: string }[];
   includes: string[];
+  /** Optional property details supplied only when verified for this tour. */
+  accommodation?: { name: string; location: string; category: string; roomType: string; image: string; imageAlt: string; description: string }[];
   /** Temporary client-side enquiry prefill; not part of published tour data. */
   preferredTravelDate?: string;
   preferredTravellers?: string;
