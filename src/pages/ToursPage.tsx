@@ -12,7 +12,7 @@ export default function ToursPage({ onTour, category }: { onTour: (tour: Tour) =
   const [result, setResult] = useState<TourPage>({ items: [], page: 1, pageSize: 9, totalItems: 0, totalPages: 1 });
   const [loading, setLoading] = useState(true);
   const [source, setSource] = useState<"api" | "demo">("demo");
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState(false);\n  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -31,7 +31,7 @@ export default function ToursPage({ onTour, category }: { onTour: (tour: Tour) =
       })
       .finally(() => { if (!controller.signal.aborted) setLoading(false); });
     return () => controller.abort();
-  }, [page, query, selected, sort]);
+  }, [page, query, selected, sort, retry]);
 
   const resetPage = () => setPage(1);
   const changeCategory = (value: string) => { setSelected(value); resetPage(); };
@@ -50,7 +50,7 @@ export default function ToursPage({ onTour, category }: { onTour: (tour: Tour) =
         {categories.map(item => <button type="button" key={item.name} className={selected === item.name ? "active" : ""} aria-pressed={selected === item.name} onClick={() => changeCategory(item.name)}>{item.name}</button>)}
       </div>
       <div className="result-count" aria-live="polite">{loading ? "Finding journeys…" : `${result.totalItems} journeys to explore`}{!loading && source === "demo" && <span> · Preview catalogue</span>}</div>
-      {failed ? <div className="empty-state" role="alert"><h3>We could not load journeys</h3><p>Please try again. Your search filters will be kept.</p><button className="btn btn-dark" onClick={() => setPage(current => current)}>Try again</button></div>
+      {failed ? <div className="empty-state" role="alert"><h3>We could not load journeys</h3><p>Please try again. Your search filters will be kept.</p><button className="btn btn-dark" onClick={() => setRetry(current => current + 1)}>Try again</button></div>
       : loading ? <div className="catalog-loading" role="status" aria-label="Loading journeys"><span/><span/><span/></div>
       : result.items.length ? <>
         <div className="tour-grid catalog-grid">{result.items.map(tour => <TourCard key={tour.id} tour={tour} onOpen={onTour} />)}</div>
