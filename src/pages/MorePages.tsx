@@ -94,11 +94,13 @@ export function DestinationTours({ name, onTour, onNavigate }: { name: string; o
   useEffect(()=>{
     const controller=new AbortController();
     setLoading(true);
-    getPublicTours({page:1,pageSize:48,search:query.trim(),category,destination:name,sort:"recommended"},controller.signal)
-      .then(response=>{if(!controller.signal.aborted&&response.page){setResult(response.page);setSource(response.source);}})
-      .catch(()=>undefined)
-      .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
-    return ()=>controller.abort();
+    const timer=window.setTimeout(()=>{
+      getPublicTours({page:1,pageSize:48,search:query.trim(),category,destination:name,sort:"recommended"},controller.signal)
+        .then(response=>{if(!controller.signal.aborted&&response.page){setResult(response.page);setSource(response.source);}})
+        .catch(()=>undefined)
+        .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
+    },220);
+    return ()=>{window.clearTimeout(timer);controller.abort();};
   },[name,query,category]);
   const availableCategories=Array.from(new Set([...tours.filter(t=>(t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===name.toLowerCase())).map(t=>t.category),...result.items.map(t=>t.category)]));
   const destinationInfo=destinations.find(d=>d.name.toLowerCase()===name.toLowerCase()||d.country.toLowerCase()===name.toLowerCase());
@@ -110,6 +112,7 @@ export function DestinationTours({ name, onTour, onNavigate }: { name: string; o
     Japan:{lead:"A thoughtful contrast of energetic city neighbourhoods, quieter streets, design, food and enduring traditions.",culture:"Make room for everyday discoveries: craft, gardens, local etiquette and neighbourhood life.",food:"Explore regional food culture through markets, small restaurants and seasonal menus.",heritage:"Visit historic districts and cultural landmarks with time to understand the context and customs.",stay:"For a first journey, consider a multi-city route with enough unplanned time in each stop.",gallery:[{url:"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85",alt:"Traditional Kyoto street and pagoda"},{url:"https://images.unsplash.com/photo-1528360983277-13d401cdc186?auto=format&fit=crop&w=1000&q=85",alt:"Japanese city street"},{url:"https://images.unsplash.com/photo-1522383225653-ed111181a951?auto=format&fit=crop&w=1000&q=85",alt:"Cherry blossoms in Japan"}]},
     Nepal:{lead:"A destination for mountain landscapes, welcoming towns, cultural discovery and time outdoors.",culture:"Learn about local customs and community life through respectful, locally guided encounters.",food:"Try regional dishes and everyday meals, and ask hosts about the stories behind them.",heritage:"Explore historic squares, temples and architecture with a guide who can explain their significance.",stay:"Build in time to acclimatise where relevant and keep outdoor plans flexible around conditions.",gallery:[{url:"https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1000&q=85",alt:"Himalayan mountain landscape"},{url:"https://images.unsplash.com/photo-1518005020951-eccb494ad742?auto=format&fit=crop&w=1000&q=85",alt:"Historic architecture"},{url:"https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=85",alt:"Mountain range in Nepal"}]}
   };
+  const relatedDestinations=demoDestinations.filter(d=>d.name!==destinationInfo?.name).slice(0,3);
   const guide=guideContent[name]??guideContent[destinationInfo?.name??""]??{lead:destinationNote+". Let curiosity guide the pace and leave room for local discoveries.",culture:"Connect with local hosts and learn about customs before taking part.",food:"Ask about regional dishes, seasonal ingredients and local food traditions.",heritage:"Explore cultural places with context from a trusted local guide.",stay:"Choose a comfortable pace and leave space between travel days.",gallery:[{url:destinationImage,alt:name+" landscape"},{url:destinationImage,alt:name+" destination view"},{url:destinationImage,alt:name+" scenery"}]};
   const experienceIdeas=[{title:"Local culture",detail:"Meet the traditions, everyday rhythms and creative life of the place.",icon:"01"},{title:"Food & flavours",detail:"Discover regional dishes, markets and memorable local tables.",icon:"02"},{title:"Nature & outdoors",detail:"Make room for landscapes, fresh air and time outside.",icon:"03"},{title:"History & heritage",detail:"Explore the stories, architecture and places that give the destination character.",icon:"04"}];
   return <main className="inner-page page-wrap destination-detail-page">
@@ -125,6 +128,10 @@ export function DestinationTours({ name, onTour, onNavigate }: { name: string; o
     {loading?<div className="catalog-loading" role="status" aria-label="Loading destination journeys"><span/><span/><span/></div>
     :result.items.length?<div className="tour-grid">{result.items.map(t=><TourCard key={t.id} tour={t} onOpen={onTour}/>)}</div>
     :<div className="empty-state"><MapPin size={32}/><h3>No matching journeys</h3><p>We can still help plan a journey in {name} around your dates and preferences.</p><button className="btn btn-dark" onClick={()=>onNavigate("custom")}>Request a custom itinerary <ArrowUpRight/></button></div>}
+    <section className="destination-related-section">
+      <div className="section-heading"><div><span className="eyebrow">KEEP EXPLORING</span><h2>More places to fall for.</h2></div><button className="pathways-link" onClick={()=>onNavigate("destinations")}>All destinations <ArrowUpRight/></button></div>
+      <div className="destination-related-grid">{relatedDestinations.map(place=><button key={place.name} onClick={()=>onNavigate("destination:"+place.name)}><img src={place.image} alt={place.name+" landscape"} loading="lazy"/><span><small>{place.country}</small><strong>{place.name}</strong><em>{place.note}</em><b>Explore place <ArrowUpRight/></b></span></button>)}</div>
+    </section>
   </main>;
 }
 export function LegalPage({ kind }: { kind: "privacy" | "terms" }) {
