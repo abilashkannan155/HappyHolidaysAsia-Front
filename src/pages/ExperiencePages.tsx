@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle } from "@phosphor-icons/react";
 import { destinations, tours, type Tour } from "../data";
 import TourCard from "../components/TourCard";
+import Countdown from "../components/Countdown";
 
 const copy:Record<string,{lead:string;desc:string;fields:string[]}>={
 "Holiday packages":{lead:"Thoughtfully planned escapes, with the important details taken care of.",desc:"Explore curated journeys with clear itineraries, accommodation options and departure information.",fields:["Destination","Travel dates","Travellers","Budget per person","Room preference"]},
@@ -41,7 +42,40 @@ return <main className="inner-page page-wrap specialist-page">
 </form>}
 </main>;
 }
-export function OffersPage({onTour}:{onTour:(t:Tour)=>void}){const offers=tours.filter(t=>t.oldPrice||t.offerEndsAt);return <main className="inner-page page-wrap"><div className="page-intro"><span className="eyebrow">GOOD MOMENTS TO GO</span><h1>Offers worth making time for.</h1><p>Sample promotions. Final prices, dates, availability and eligibility must be confirmed.</p></div><div className="offer-list">{offers.map(t=><article key={t.id}><img src={t.image} alt={t.imageAlt}/><div><span className="eyebrow">{t.category} · {t.country}</span><h2>{t.title}</h2><p>{t.summary}</p><strong>₹{t.price.toLocaleString("en-IN")} {t.oldPrice&&<del>₹{t.oldPrice.toLocaleString("en-IN")}</del>}</strong><button className="btn btn-dark" onClick={()=>onTour(t)}>View journey <ArrowUpRight/></button></div></article>)}</div></main>}
+export function OffersPage({onTour}:{onTour:(t:Tour)=>void}){
+const [filter,setFilter]=useState<"all"|"available"|"ended">("all");
+const [sort,setSort]=useState<"ending"|"saving"|"price">("ending");
+const [now,setNow]=useState(Date.now());
+useEffect(()=>{const timer=window.setInterval(()=>setNow(Date.now()),30000);return()=>window.clearInterval(timer)},[]);
+const offers=tours.filter(t=>Boolean(t.oldPrice||t.offerEndsAt)).map(t=>{
+const expiry=t.offerEndsAt?new Date(t.offerEndsAt).getTime():NaN;
+const hasExpiry=Number.isFinite(expiry);
+const ended=hasExpiry&&expiry<=now;
+const saving=t.oldPrice&&t.oldPrice>t.price?t.oldPrice-t.price:0;
+return {tour:t,expiry,hasExpiry,ended,saving};
+});
+const visible=offers.filter(o=>filter==="all"||(filter==="available"&&!o.ended)||(filter==="ended"&&o.ended));
+visible.sort((a,b)=>sort==="price"?a.tour.price-b.tour.price:sort==="saving"?b.saving-a.saving:(a.hasExpiry?a.expiry:Number.MAX_SAFE_INTEGER)-(b.hasExpiry?b.expiry:Number.MAX_SAFE_INTEGER));
+const dateLabel=(value:number)=>new Intl.DateTimeFormat("en-IN",{day:"numeric",month:"short",year:"numeric"}).format(value);
+return <main className="inner-page page-wrap offers-page">
+<div className="page-intro"><span className="eyebrow">GOOD MOMENTS TO GO</span><h1>Offers worth making time for.</h1><p>Explore promotional sample prices and their stated validity. Confirm the final quotation, inclusions, eligibility and availability with our team before making plans.</p></div>
+<div className="offers-toolbar" aria-label="Offer filters and sorting">
+<div className="offers-filters" role="group" aria-label="Filter offers">
+{([{value:"all",label:"All offers"},{value:"available",label:"Available now"},{value:"ended",label:"Ended"}] as const).map(item=><button key={item.value} type="button" className={filter===item.value?"active":""} aria-pressed={filter===item.value} onClick={()=>setFilter(item.value)}>{item.label}</button>)}
+</div>
+<label className="offers-sort">Sort by <select value={sort} onChange={e=>setSort(e.target.value as typeof sort)}><option value="ending">Ending soon</option><option value="saving">Highest sample saving</option><option value="price">Lowest price</option></select></label>
+</div>
+<p className="offers-result-count" aria-live="polite">{visible.length} {visible.length===1?"promotion":"promotions"} shown</p>
+{visible.length?<div className="offer-list">{visible.map(({tour,expiry,hasExpiry,ended,saving})=><article className={ended?"offer-ended":""} key={tour.id}>
+<div className="offer-image-wrap"><img src={tour.image} alt={tour.imageAlt} loading="lazy"/><span className={ended?"offer-status ended":"offer-status"}>{ended?"Offer ended":hasExpiry?"Offer available":"Dates to confirm"}</span></div>
+<div className="offer-copy"><span className="eyebrow">{tour.category} · {tour.country}</span><h2>{tour.title}</h2><p>{tour.summary}</p>
+<div className="offer-price-line"><strong>₹{tour.price.toLocaleString("en-IN")}</strong>{!ended&&saving>0&&<del>₹{tour.oldPrice!.toLocaleString("en-IN")}</del>}{!ended&&saving>0&&<span className="offer-saving">Save ₹{saving.toLocaleString("en-IN")}</span>}</div>
+{hasExpiry?<div className="offer-validity">{ended?<span>Validity ended {dateLabel(expiry)}</span>:<><span>Valid until {dateLabel(expiry)}</span><Countdown until={tour.offerEndsAt!} label="Time remaining"/></>}</div>:<p className="offer-validity">Promotion dates and terms have not been supplied. Please confirm with our team.</p>}
+{ended?<button className="btn btn-light" type="button" onClick={()=>onTour(tour)}>View journey <ArrowUpRight/></button>:<button className="btn btn-dark" type="button" onClick={()=>onTour(tour)}>Check this journey <ArrowUpRight/></button>}
+</div></article>)}</div>:<div className="empty-state">No offers match this filter. Try viewing all offers.</div>}
+<p className="offers-disclaimer">These are demonstration promotions, not live inventory. A countdown reflects the sample validity date only; it does not reserve a place or guarantee a price. Final availability and pricing are confirmed by Happy Holidays Asia.</p>
+</main>;
+}
 export function JournalPage(){const posts=[["Travel notes","How to plan a slower Kerala escape","A considered route through tea country, backwaters and local experiences."],["Planning well","A practical guide to your first group trip","What to ask, what to pack and how to feel prepared."],["Learning journeys","Making an industrial visit count","Planning principles for meaningful educational travel."]];return <main className="inner-page page-wrap"><div className="page-intro"><span className="eyebrow">THE JOURNAL</span><h1>Stories, ideas and useful travel notes.</h1><p>Editorial previews for travellers planning their next journey.</p></div><div className="journal-grid">{posts.map((p,i)=><article key={p[1]}><img src={destinations[i%destinations.length].image} alt={p[1]}/><span className="eyebrow">{p[0]}</span><h2>{p[1]}</h2><p>{p[2]}</p></article>)}</div></main>}
 export function GalleryPage(){return <main className="inner-page page-wrap"><div className="page-intro"><span className="eyebrow">TRAVEL IN FRAMES</span><h1>A little glimpse of the world.</h1><p>Sample destination imagery. Production gallery will use CMS media records.</p></div><div className="travel-gallery">{[...destinations,...destinations].map((d,i)=><figure key={d.name+i}><img src={d.image} alt={d.name} loading="lazy"/><figcaption>{d.name} · {d.country}</figcaption></figure>)}</div></main>}
 
