@@ -1904,3 +1904,14 @@ body { color:var(--ink); background:var(--canvas); }
 .disha-review-actions{flex-wrap:wrap}
 .disha-review-actions button{border:0;border-radius:999px;padding:11px 15px;background:#222;color:#fff;font:inherit;font-size:12px;cursor:pointer}
 @media(max-width:520px){.disha-brief-fields{grid-template-columns:1fr}.disha-brief-editor{padding:12px}}
+
+
+/* Holiday Matchmaker trip basics */
+.matchmaker-trip-basics{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(180px,1fr) minmax(150px,.8fr);align-items:end;gap:14px;margin:0 0 26px;padding:18px;border:1px solid var(--line,#e6e1d9);border-radius:16px;background:rgba(255,255,255,.72)}
+.matchmaker-trip-basics h3{margin:5px 0;font-size:16px;letter-spacing:-.02em}
+.matchmaker-trip-basics p{margin:0;color:#77736b;font-size:12px;line-height:1.5}
+.matchmaker-trip-basics label{display:grid;gap:6px;color:#68645d;font-size:11px}
+.matchmaker-trip-basics input{width:100%;min-width:0;min-height:42px;padding:10px 11px;border:1px solid #ded9d0;border-radius:9px;background:#fff;color:#24231f;font:inherit;font-size:12px}
+.matchmaker-party-fields{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:760px){.matchmaker-trip-basics{grid-template-columns:1fr 1fr}.matchmaker-trip-basics>div:first-child{grid-column:1/-1}}
+@media(max-width:480px){.matchmaker-trip-basics{grid-template-columns:1fr}.matchmaker-trip-basics>div:first-child{grid-column:auto}}
