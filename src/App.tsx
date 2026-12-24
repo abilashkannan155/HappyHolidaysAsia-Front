@@ -166,10 +166,10 @@ export default function App() {
 
   const page = (() => {
     if (view === "admin") return <AdminPage onExit={() => navigate("home")} />;
-    if (selectedTour) return <DetailPage tour={selectedTour} onBack={() => navigate(previousViewRef.current || "tours", true)} onEnquire={(tour) => openEnquiry(tour)} onPlanWithDisha={(tour) => { setDishaContext({ destination: tour.location || tour.country, tourTitle: tour.title, when: "Flexible", source: "Journey detail" }); setSelectedTour(null); navigate("home"); }} />;
+    if (selectedTour) return <DetailPage locale={locale} tour={selectedTour} onBack={() => navigate(previousViewRef.current || "tours", true)} onEnquire={(tour) => openEnquiry(tour)} onPlanWithDisha={(tour) => { setDishaContext({ destination: tour.location || tour.country, tourTitle: tour.title, when: "Flexible", source: "Journey detail" }); setSelectedTour(null); navigate("home"); }} />;
     if (view === "home") return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} onSearch={(filters) => { setHomeSearch(filters); navigate(filters.destination.trim() ? "tours:" + filters.destination.trim() : "tours"); }} onPlanWithDisha={(filters) => { setDishaContext({destination:filters.destination,travellers:filters.traveller,when:filters.when,source:"Homepage search"}); navigate("home"); }} />;
-    if (view === "tours") return <ToursPage key={JSON.stringify(homeSearch)} onTour={openTour} initialQuery={homeSearch.destination} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
-    if (view.startsWith("tours:")) return <ToursPage key={view} onTour={openTour} initialQuery={view.slice("tours:".length)} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
+    if (view === "tours") return <ToursPage locale={locale} key={JSON.stringify(homeSearch)} onTour={openTour} initialQuery={homeSearch.destination} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
+    if (view.startsWith("tours:")) return <ToursPage locale={locale} key={view} onTour={openTour} initialQuery={view.slice("tours:".length)} initialTraveller={homeSearch.traveller} initialWhen={homeSearch.when} />;
     if (view === "destinations") return <DestinationsPage onNavigate={navigate} />;
     if (view === "trip-planner") return <TripPlanner locale={locale} onNavigate={navigate} onPlanWithDisha={(context) => { setDishaContext(context); navigate("home"); }} />;
     if (view === "matchmaker") return <HolidayMatchmaker onTour={openTour} onNavigate={navigate} onRefineWithDisha={(context) => { setDishaContext(context); navigate("home"); }} />;
@@ -195,7 +195,7 @@ export default function App() {
     if (view === "education") return <ServicePage kind="education" onEnquire={() => openEnquiry(null)} />;
     if (view === "privacy" || view === "terms") return <LegalPage kind={view} />;
     if (category) return <CategoryLandingPage category={category} onTour={openTour} onEnquire={() => navigate(({ "FIT":"fit-request","College IV":"college-request","School tours":"school-request","Pilgrimage":"pilgrimage-request","Strangers trips":"strangers-request","Bike tours":"bike-request","Custom trips":"custom" } as Record<string,string>)[category] ?? "custom")} />;
-    if (destination) return <DestinationTours name={destination} onTour={openTour} onNavigate={navigate} onPlanWithDisha={(name) => { setDishaContext({ destination: name, when: "Flexible", source: "Destination guide" }); navigate("home"); }} />
+    if (destination) return <DestinationTours locale={locale} name={destination} onTour={openTour} onNavigate={navigate} onPlanWithDisha={(name) => { setDishaContext({ destination: name, when: "Flexible", source: "Destination guide" }); navigate("home"); }} />
     return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} onSearch={(filters) => { setHomeSearch(filters); navigate(filters.destination.trim() ? "tours:" + filters.destination.trim() : "tours"); }} onPlanWithDisha={(filters) => { setDishaContext({ destination: filters.destination, travellers: filters.traveller, when: filters.when, source: "Homepage search" }); navigate("home"); }} />;
   })();
 
