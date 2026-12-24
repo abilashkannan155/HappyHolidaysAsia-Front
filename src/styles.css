@@ -2107,3 +2107,18 @@ a, button { touch-action: manipulation; }
 \n.admin-publish-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;color:#718078;font-size:11px}.admin-content-preview{padding:18px;margin:12px 0;border:1px solid #dfe7df;border-radius:13px;background:linear-gradient(145deg,#f7faf6,#fff)}.admin-content-preview>span{font-size:10px;letter-spacing:.12em;color:#74877a}.admin-content-preview h3{margin:8px 0;color:#1d392d;font-size:20px}.admin-content-preview p{color:#627168;line-height:1.6}.admin-content-preview small{color:#65766b}@media(max-width:520px){.admin-publish-tools{align-items:flex-start;flex-direction:column}}
 
 .admin-row-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.admin-review-action{border:1px solid #d8e4dc;border-radius:8px;padding:7px 9px;background:#f4f8f4;color:#315b43;font-size:11px;font-weight:700;cursor:pointer}.admin-revision-history{margin:18px 0;padding:16px;border:1px solid #e2e8e2;border-radius:12px;background:#fbfcfa}.admin-revision-history h3{margin:0 0 5px;font-size:14px}.admin-revision-history>p{margin:0 0 12px;color:#758179;font-size:11px}.admin-revision-history>div{display:grid;grid-template-columns:1fr auto;gap:4px 10px;padding:10px 0;border-top:1px solid #e9eee9}.admin-revision-history>div span,.admin-revision-history>div small{color:#758179;font-size:10px}.admin-revision-history>div small{grid-column:1/-1}
+
+/* Destination history and practical travel notes */
+.destination-story-context{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);padding:clamp(28px,5vw,58px);margin:34px 0 70px;border:1px solid #e1e8e2;border-radius:22px;background:linear-gradient(135deg,#f0f5f0 0%,#fff 72%);scroll-margin-top:120px}
+.destination-story-context-intro h2{max-width:480px;margin:12px 0 18px;color:#1c382d;font-family:Georgia,serif;font-size:clamp(28px,3.5vw,43px);font-weight:500;line-height:1.12;letter-spacing:-.035em}
+.destination-story-context-intro>p{max-width:590px;margin:0;color:#53645a;font-size:14px;line-height:1.85}
+.destination-travel-tips h3{margin:10px 0 18px;color:#20392e;font-size:19px;letter-spacing:-.025em}
+.destination-travel-tips ul{list-style:none;padding:0;margin:0}
+.destination-travel-tips li{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:13px 0;border-top:1px solid #e4ebe5}
+.destination-travel-tips li>span{color:#b56a54;font-size:10px;font-weight:800;letter-spacing:.08em;padding-top:4px}
+.destination-travel-tips li p{margin:0;color:#53645a;font-size:12px;line-height:1.7}
+@media(max-width:760px){.destination-story-context{grid-template-columns:1fr;gap:28px;padding:24px;margin:24px 0 48px}}
+
+/* Keyboard-visible focus for destination editorial navigation and notes */
+.destination-story-context a:focus-visible,.destination-travel-tips a:focus-visible{outline:3px solid #b56a54;outline-offset:4px;border-radius:4px}
+.destination-travel-tips li:focus-within{background:rgba(181,106,84,.045)}
