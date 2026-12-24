@@ -1,31 +1,62 @@
 import { useEffect, useState } from "react";
-import { ArrowRight, ArrowUpRight, Compass, Heart, ShieldCheck, Sparkle, GlobeHemisphereWest, HandHeart, CheckCircle, MapPin } from "@phosphor-icons/react";
+import { ArrowRight, ArrowUpRight, Compass, Heart, ShieldCheck, Sparkle, GlobeHemisphereWest, HandHeart, CheckCircle, MapPin, CalendarBlank, Users } from "@phosphor-icons/react";
 import { demoMedia, tours, translations } from "../data";
 import TourCard from "../components/TourCard";
-import MediaFrame from "../components/MediaFrame";
+
 import Countdown from "../components/Countdown";
 import type { Tour } from "../data";
+const UserCircleIcon = () => <Users size={19}/>;
+const CalendarIcon = () => <CalendarBlank size={19}/>;
 import { findHomeTour, getDemoHomeContent, getHomeContent } from "../services/contentService";
 
 export default function HomePage({ locale, onNavigate, onTour }: { locale: string; onNavigate: (view: string) => void; onTour: (tour: Tour) => void }) {
   const t = translations[locale] ?? translations.en;
   const [homeContent, setHomeContent] = useState(getDemoHomeContent);
+  const [heroDestination, setHeroDestination] = useState("Europe");
+  const [travellerType, setTravellerType] = useState("Couples & friends");
+  const [travelWhen, setTravelWhen] = useState("Any time");
+  const [destinationQuery, setDestinationQuery] = useState("");
   useEffect(() => {
     const controller = new AbortController();
     getHomeContent(controller.signal).then(result => setHomeContent(result.content)).catch(() => undefined);
     return () => controller.abort();
   }, []);
   const mediaFor = (id: string) => homeContent.media.find(media => media.id === id) ?? demoMedia.find(media => media.id === id);
-  const hero = mediaFor("hero-01")!;
+
   const featured = homeContent.featuredTourIds.map(findHomeTour).filter((tour): tour is Tour => Boolean(tour));
   const promotion = findHomeTour(homeContent.promotionalTourId) ?? tours.find(tour => tour.oldPrice || tour.offerEndsAt) ?? tours[0];
 
   return (
     <main>
-      <section className="lux-hero">
-        <MediaFrame className="lux-hero-image" image={hero.posterUrl ?? hero.url} alt={hero.altText} video={hero.videoUrl} />
-        <div className="lux-hero-inner page-wrap"><div className="lux-hero-copy"><span className="lux-eyebrow"><i /> THE ART OF GOING FURTHER</span><h1>{t.headline}</h1><p>{t.subhead}</p><div className="lux-hero-actions"><button className="lux-button lux-button-light" onClick={() => onNavigate("tours")}>Explore journeys <ArrowRight size={17}/></button><button className="lux-text-button" onClick={() => onNavigate("custom")}>Plan a journey around me <ArrowUpRight size={17}/></button></div></div><div className="lux-hero-note"><span>TRAVEL, THOUGHTFULLY</span><strong>Made for the moments<br/>you will remember.</strong><small>India · Asia · The world</small></div></div>
-        <div className="lux-hero-caption page-wrap"><span>01 — A WORLD OF POSSIBILITIES</span><span>SCROLL TO DISCOVER ↓</span></div>
+      <section className="global-hero">
+        <div className="global-hero-background" aria-hidden="true"/>
+        <div className="global-hero-shade" aria-hidden="true"/>
+        <div className="global-hero-content page-wrap">
+          <div className="global-hero-kicker"><span/> CURATED JOURNEYS WORLDWIDE</div>
+          <div className="global-hero-main">
+            <div className="global-hero-copy">
+              <span className="global-hero-season">FEATURED JOURNEY · 2027</span>
+              <h1>{heroDestination==="Europe"?<>See Europe,<br/><em>better than you imagined.</em></>:heroDestination==="Japan"?<>Discover Japan,<br/><em>beyond the familiar.</em></>:<>Find Vietnam,<br/><em>one moment at a time.</em></>}</h1>
+              <p>Expertly crafted holidays across the world, with every detail thoughtfully taken care of.</p>
+              <div className="global-hero-action-row"><button className="global-primary-cta" onClick={()=>onNavigate("tours")}>See the journey <ArrowRight size={18}/></button><div className="global-price-note"><span>Thoughtfully planned journeys</span><strong>Personal guidance · Clear details</strong></div></div>
+            </div>
+            <div className="global-heritage-stamp"><small>THE WORLD IS YOURS</small><strong>1758</strong><small>TRAVEL · DISCOVER · CONNECT</small></div>
+          </div>
+          <div className="global-hero-bottom">
+            <div className="global-search-panel">
+              <label><MapPin size={19}/><span>Where to?</span><input value={destinationQuery} onChange={e=>setDestinationQuery(e.target.value)} placeholder="Europe, Japan, Vietnam…"/></label>
+              <label><UserCircleIcon/><select value={travellerType} onChange={e=>setTravellerType(e.target.value)}><option>Couples & friends</option><option>Family</option><option>Solo traveller</option><option>Group / institution</option></select></label>
+              <label><CalendarIcon/><select value={travelWhen} onChange={e=>setTravelWhen(e.target.value)}><option>Any time</option><option>Next 3 months</option><option>Apr – Jun</option><option>Jul – Sep</option><option>Oct – Dec</option></select></label>
+              <button onClick={()=>onNavigate("tours")}><Compass size={18}/> Search</button>
+            </div>
+            <div className="global-seasonal">
+              <span>THIS SEASON</span>
+              {["Europe","Japan","Vietnam"].map((place,i)=><button key={place} className={heroDestination===place?"active":""} onClick={()=>setHeroDestination(place)}><small>0{i+1}</small>{place}<ArrowUpRight size={15}/></button>)}
+            </div>
+          </div>
+          <div className="global-discovery"><span>NOT SURE WHERE TO GO?</span><button onClick={()=>onNavigate("tours")}>↗ Most booked</button><button onClick={()=>onNavigate("tours")}>◎ Browse journeys <ArrowRight size={14}/></button><button onClick={()=>onNavigate("categories")}>✧ Pick a vibe</button><button onClick={()=>onNavigate("custom")}>✦ Talk to a specialist <ArrowRight size={14}/></button></div>
+          <div className="global-hero-caption"><span>INDIA · ASIA · THE WORLD</span><span>THOUGHTFUL JOURNEYS, WHEREVER YOU CALL HOME.</span></div>
+        </div>
       </section>
       <section className="lux-match page-wrap"><div className="lux-match-heading"><span className="eyebrow">A GOOD PLACE TO BEGIN</span><h2>How would you like<br/>to see the world?</h2><p>Choose a way to travel. We will take care of the details.</p></div>
         <button className="lux-way-card" onClick={() => onNavigate("tours")}><img src={demoMedia[0].url} alt="Travellers exploring a mountain destination"/><span className="lux-way-overlay"/><span className="lux-way-content"><small>01 / READY WHEN YOU ARE</small><strong>Escorted group<br/>journeys</strong><em>Thoughtful routes. Shared discoveries.</em><b>Explore group tours <ArrowUpRight/></b></span></button>
