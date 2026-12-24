@@ -1,13 +1,23 @@
+import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Compass, Heart, ShieldCheck, Sparkle, GlobeHemisphereWest, HandHeart, CheckCircle, MapPin } from "@phosphor-icons/react";
-import { categories, destinations, demoMedia, tours, translations } from "../data";
+import { demoMedia, tours, translations } from "../data";
 import TourCard from "../components/TourCard";
 import Countdown from "../components/Countdown";
 import type { Tour } from "../data";
+import { findHomeTour, getDemoHomeContent, getHomeContent } from "../services/contentService";
 
 export default function HomePage({ locale, onNavigate, onTour }: { locale: string; onNavigate: (view: string) => void; onTour: (tour: Tour) => void }) {
   const t = translations[locale] ?? translations.en;
-  const hero = demoMedia.find(media => media.id === "hero-01")!;
-  const featured = tours.slice(0, 4);
+  const [homeContent, setHomeContent] = useState(getDemoHomeContent);
+  useEffect(() => {
+    const controller = new AbortController();
+    getHomeContent(controller.signal).then(result => setHomeContent(result.content)).catch(() => undefined);
+    return () => controller.abort();
+  }, []);
+  const mediaFor = (id: string) => homeContent.media.find(media => media.id === id) ?? demoMedia.find(media => media.id === id);
+  const hero = mediaFor("hero-01")!;
+  const featured = homeContent.featuredTourIds.map(findHomeTour).filter((tour): tour is Tour => Boolean(tour));
+  const promotion = findHomeTour(homeContent.promotionalTourId) ?? tours.find(tour => tour.oldPrice || tour.offerEndsAt) ?? tours[0];
 
   return (
     <main>
@@ -40,8 +50,8 @@ export default function HomePage({ locale, onNavigate, onTour }: { locale: strin
       <section className="section page-wrap category-section">
         <div className="section-heading"><div><span className="eyebrow">MADE FOR THE WAY YOU TRAVEL</span><h2>{t.categories}</h2><p>From a few days away to a journey you have imagined for years.</p></div><button className="text-link" onClick={() => onNavigate("categories")}>{t.viewAll}<ArrowUpRight /></button></div>
         <div className="category-grid">
-          {categories.map((category, index) => {
-            const asset = demoMedia.find(media => media.id === category.mediaId)!;
+          {homeContent.categories.map((category, index) => {
+            const asset = mediaFor(category.mediaId) ?? demoMedia[1];
             return <button className={"category-tile tile-" + index} key={category.name} onClick={() => onNavigate("category:" + category.name)}>
               <img src={asset.url} alt={asset.altText} loading="lazy" /><span className="category-shade" />
               <span className="category-copy"><strong>{category.name}</strong><small>{category.description}</small></span><span className="category-arrow"><ArrowUpRight /></span>
@@ -58,17 +68,17 @@ export default function HomePage({ locale, onNavigate, onTour }: { locale: strin
       </section>
 
       <section className="offer-feature page-wrap">
-        <div className="offer-image"><img src={tours[3].image} alt={tours[3].imageAlt} loading="lazy" /></div>
+        <div className="offer-image"><img src={promotion.image} alt={promotion.imageAlt} loading="lazy" /></div>
         <div className="offer-copy"><span className="eyebrow">A LITTLE MORE REASON TO GO</span><h2>Some journeys are too good to leave for later.</h2><p>Enjoy a limited-time saving on selected departures. Dates, seats and offer terms are always clear before you book.</p>
-          <div className="offer-price"><strong>{tours[3].title}</strong><div><b>₹{tours[3].price.toLocaleString("en-IN")}</b>{tours[3].oldPrice && <del>₹{tours[3].oldPrice.toLocaleString("en-IN")}</del>}<small>per person</small></div></div>
-          {tours[3].offerEndsAt && <Countdown until={tours[3].offerEndsAt} label="Offer ends in" />}
-          <button className="btn btn-dark" onClick={() => onTour(tours[3])}>Explore this journey <ArrowUpRight /></button>
+          <div className="offer-price"><strong>{promotion.title}</strong><div><b>₹{promotion.price.toLocaleString("en-IN")}</b>{promotion.oldPrice && <del>₹{tours[3].oldPrice.toLocaleString("en-IN")}</del>}<small>per person</small></div></div>
+          {promotion.offerEndsAt && <Countdown until={tours[3].offerEndsAt} label="Offer ends in" />}
+          <button className="btn btn-dark" onClick={() => onTour(promotion)}>Explore this journey <ArrowUpRight /></button>
         </div>
       </section>
 
       <section className="section page-wrap destination-section">
         <div className="section-heading"><div><span className="eyebrow">PLACES THAT STAY WITH YOU</span><h2>Find a place that feels like yours.</h2><p>Start with a destination. We will help with the rest.</p></div><button className="text-link" onClick={() => onNavigate("destinations")}>All destinations <ArrowUpRight /></button></div>
-        <div className="destination-grid">{destinations.map((destination, index) => <button className={"destination-card destination-" + index} key={destination.name} onClick={() => onNavigate("destination:" + destination.name)}><img src={destination.image} alt={destination.name} loading="lazy" /><span className="destination-gradient" /><span className="destination-copy"><small>{destination.country} · {destination.count} journeys</small><strong>{destination.name}</strong><em>{destination.note}</em></span><ArrowUpRight className="destination-arrow" /></button>)}</div>
+        <div className="destination-grid">{homeContent.destinations.map((destination, index) => <button className={"destination-card destination-" + index} key={destination.name} onClick={() => onNavigate("destination:" + destination.name)}><img src={destination.image} alt={destination.name} loading="lazy" /><span className="destination-gradient" /><span className="destination-copy"><small>{destination.country} · {destination.count} journeys</small><strong>{destination.name}</strong><em>{destination.note}</em></span><ArrowUpRight className="destination-arrow" /></button>)}</div>
       </section>
 
       <section className="why-section">
