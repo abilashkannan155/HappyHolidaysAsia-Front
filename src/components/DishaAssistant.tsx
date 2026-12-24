@@ -131,7 +131,7 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire, initialC
     if(plannedDays&&tripLength==="4–6 days"&&(plannedDays<4||plannedDays>6))findings.push({kind:"warning",title:"Route and duration differ",detail:"The route has "+plannedDays+" planned days, outside the selected 4–6 day range."});
     if(plannedDays&&tripLength==="7+ days"&&plannedDays<7)findings.push({kind:"warning",title:"Route is shorter than selected duration",detail:"The route has "+plannedDays+" planned days, while the selected duration is 7+ days."});
     return {plannedDays,activityCount:draftDays.length,findings,hasWarnings:findings.some(item=>item.kind==="warning")};
-  },[routeStops,draftDays,tripLength]);
+  },[routeStops,draftDays,tripLength,startDate,endDate]);
   const comparisonTours = useMemo(() => comparisonIds.map(id=>tours.find(tour=>tour.id===id)).filter((tour):tour is Tour=>Boolean(tour)),[comparisonIds]);
   const toggleComparison = (tour:Tour) => setComparisonIds(previous=>previous.includes(tour.id)?previous.filter(id=>id!==tour.id):previous.length<3?[...previous,tour.id]:previous);
   const send=(text:string)=>{
@@ -195,7 +195,7 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire, initialC
     if(!startDate||!endDate||!routeStops.length)return;
     const start=Date.parse(startDate+"T00:00:00Z"),end=Date.parse(endDate+"T00:00:00Z");
     const totalDays=Math.round((end-start)/86400000)+1;
-    if(!Number.isFinite(totalDays)||totalDays<1){setDraftStorageMessage("Choose a valid return date after your departure date.");return;}
+    if(!Number.isFinite(totalDays)||totalDays<1){setDraftStorageMessage("Choose a valid return date after your departure date.");return;}\n    if(totalDays<routeStops.length){setDraftStorageMessage("Your date window has fewer days than destination stops. Extend the dates or remove a stop before fitting the route.");return;}
     const weights=routeStops.map(stop=>Math.max(1,Number(stop.days)||1));
     const weightTotal=weights.reduce((sum,value)=>sum+value,0);
     const exact=weights.map(weight=>totalDays*weight/weightTotal);
