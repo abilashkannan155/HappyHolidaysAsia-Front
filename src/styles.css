@@ -1780,3 +1780,21 @@ body { color:var(--ink); background:var(--canvas); }
   .disha-day-tools,.disha-proposal-actions,.disha-itinerary-heading>button{display:none!important}
   .disha-day-editor input,.disha-day-editor textarea,.disha-proposal-title input{border:0!important;padding:3px 0!important;resize:none!important}
 }
+
+
+/* Disha multi-destination route sequence */
+.disha-route-sequence{display:grid;gap:7px;margin-top:11px;padding:11px;background:#f5f8f5;border:1px solid #e2e9e1;border-radius:10px}
+.disha-route-sequence>strong{font-size:10px;color:#31513e}
+.disha-route-sequence>small{font-size:9px;line-height:1.5;color:#77847a}
+.disha-route-stop{display:grid;grid-template-columns:22px minmax(0,1fr) 62px auto;align-items:center;gap:6px}
+.disha-route-stop-number{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#31513e;color:white;font-size:9px;font-weight:800}
+.disha-route-stop>input,.disha-route-stop label input,.disha-add-stop input{width:100%;min-width:0;height:32px;padding:0 8px;border:1px solid #dce5dc;border-radius:7px;background:#fff;color:#304236;font:inherit;font-size:10px}
+.disha-route-stop label{display:grid;gap:2px;color:#77847a;font-size:8px}
+.disha-route-stop label input{height:27px}
+.disha-route-stop>div{display:flex;gap:3px}
+.disha-route-stop>div button{width:23px;height:25px;padding:0;border:1px solid #dce5dc;border-radius:6px;background:#fff;color:#526b59;font-size:12px}
+.disha-route-stop>div button:disabled{opacity:.3}
+.disha-add-stop{display:flex;gap:6px;margin-top:7px}
+.disha-add-stop button{flex:0 0 auto;padding:0 10px;border:0;border-radius:7px;background:#31513e;color:#fff;font-size:10px;font-weight:700}
+.disha-add-stop button:disabled{opacity:.4}
+@media(max-width:390px){.disha-route-stop{grid-template-columns:20px minmax(0,1fr) 54px auto;gap:4px}.disha-route-stop>div button{width:20px}}
