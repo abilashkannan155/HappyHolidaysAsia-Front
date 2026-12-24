@@ -2414,3 +2414,14 @@ a, button { touch-action: manipulation; }
     margin-inline: -20px;
   }
 }
+
+/* WCAG contrast corrections for the homepage editorial sections. */
+.pathways-intro > .eyebrow,
+.category-section > .section-heading .eyebrow,
+.featured-section > .page-wrap > .section-heading .eyebrow,
+.journey-carousel-heading .eyebrow { color: #536258; }
+.pathways-intro > p,
+.featured-section > .page-wrap > .section-heading p,
+.journey-carousel-heading p { color: #4f5d54; }
+.lux-proof-inner > span { color: #625d53; }
+.lux-proof-inner p b, p > b { color: #51452f; }
