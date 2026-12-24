@@ -5,12 +5,15 @@ import { destinations, tours, type Tour } from "../data";
 type Props = { onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null) => void };
 type Message = { role: "disha" | "traveller"; text: string };
 type DraftDay = { id: string; day: string; title: string; detail: string };
+type RouteStop = { id: string; name: string; days: number };
 const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || "919895210343").replace(/\D/g, "");
 
 export default function DishaAssistant({ onTour, onNavigate, onEnquire }: Props) {
   const [open,setOpen]=useState(false);
   const [minimized,setMinimized]=useState(false);
   const [destination,setDestination]=useState("");
+  const [routeStops,setRouteStops]=useState<RouteStop[]>([]);
+  const [newStop,setNewStop]=useState("");
   const [travelStyle,setTravelStyle]=useState("Any style");
   const [travellers,setTravellers]=useState("2");
   const [children,setChildren]=useState("0");
@@ -55,6 +58,7 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire }: Props)
     if(mentioned.length){
       const names=mentioned.map(d=>d.name);
       setDestination(names.join(", "));
+      setRouteStops(names.map((name,index)=>({id:"stop-"+index+"-"+name,name,days:2})));
       setMatches(tours.filter(t=>names.some(name=>{const d=destinations.find(item=>item.name===name);return [t.location,t.title,t.country].join(" ").toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===d?.country.toLowerCase();})).slice(0,3));
       setMessages(prev=>[...prev,{role:"disha",text:"Lovely choices: "+names.join(" and ")+". I’ve added them to your planner. You can now refine your group, interests, trip length and budget, then compare the sample journeys."}]);
       setShowPlanner(true);return;
@@ -81,19 +85,24 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire }: Props)
     setMessages(prev=>[...prev,{role:"disha",text:"I’ve kept your current trip preferences. To make the suggestions more useful, tell me a destination, your group size, or the kind of experience you enjoy. You can also use the planner fields below; your choices stay here while this page is open."}]);
   };
   useEffect(()=>{if(!matches?.length)return;const selected=matches[0];setDraftTitle(selected.title+" · "+selected.duration);setDraftDays(selected.itinerary.map((day,index)=>({id:selected.id+"-"+index+"-"+day.day,day:day.day,title:day.title,detail:day.detail})));},[matches]);
+  const syncRouteStops=(value:string)=>{setDestination(value);setRouteStops(value.split(",").map(name=>name.trim()).filter(Boolean).map((name,index)=>({id:"stop-"+index+"-"+name,name,days:2})));};
+  const addRouteStop=()=>{const name=newStop.trim();if(!name)return;const next=[...routeStops,{id:"stop-"+Date.now(),name,days:2}];setRouteStops(next);setDestination(next.map(stop=>stop.name).join(", "));setNewStop("");};
+  const updateRouteStop=(id:string,field:"name"|"days",value:string)=>setRouteStops(previous=>{const next=previous.map(stop=>stop.id===id?{...stop,[field]:field==="days"?Math.max(1,Math.min(30,Number(value)||1)):value}:stop);setDestination(next.map(stop=>stop.name).filter(Boolean).join(", "));return next;});
+  const moveRouteStop=(index:number,direction:-1|1)=>setRouteStops(previous=>{const target=index+direction;if(target<0||target>=previous.length)return previous;const next=[...previous];[next[index],next[target]]=[next[target],next[index]];setDestination(next.map(stop=>stop.name).join(", "));return next;});
+  const removeRouteStop=(id:string)=>setRouteStops(previous=>{const next=previous.filter(stop=>stop.id!==id);setDestination(next.map(stop=>stop.name).join(", "));return next;});
   const moveDraftDay=(index:number,direction:-1|1)=>setDraftDays(previous=>{const target=index+direction;if(target<0||target>=previous.length)return previous;const next=[...previous];[next[index],next[target]]=[next[target],next[index]];return next.map((day,i)=>({...day,day:"Day "+(i+1)}));});
   const addDraftDay=()=>setDraftDays(previous=>[...previous,{id:"custom-"+Date.now(),day:"Day "+(previous.length+1),title:"New experience",detail:"Add your activity, transfer or free-time idea."}]);
   const updateDraftDay=(id:string,field:"title"|"detail",value:string)=>setDraftDays(previous=>previous.map(day=>day.id===id?{...day,[field]:value}:day));
   const removeDraftDay=(id:string)=>setDraftDays(previous=>previous.filter(day=>day.id!==id).map((day,index)=>({...day,day:"Day "+(index+1)})));
   const printProposal=()=>window.print();
   const buildPlan=()=>{
-    const summary="Plan my trip: "+(destination||"Open to suggestions")+" · "+travelStyle+" · "+travellers+" adult(s), "+children+" child(ren) · "+tripLength+" · "+interest+" · "+budget+(travelMonth?" · "+travelMonth:"");
+    const summary="Plan my trip: "+(destination||"Open to suggestions")+" · "+travelStyle+" · "+travellers+" adult(s), "+children+" child(ren) · "+tripLength+" · "+interest+" · "+budget+(travelMonth?" · "+travelMonth:"")+" · Route: "+(routeStops.map(stop=>stop.name+" ("+stop.days+" days)").join(" → ")||"To be decided");
     setMessages(prev=>[...prev,{role:"traveller",text:summary},{role:"disha",text:filteredTours.length?"I found "+filteredTours.length+" sample journey match(es). These are catalogue examples, not live availability. Open a journey or send an enquiry and our team can confirm the details.":"I don’t see an exact match in the current demo catalogue. I can still help you request a tailor-made itinerary."}]);
     setMatches(filteredTours);
   };
-  const waText=encodeURIComponent("Hello Happy Holidays Asia, I need help planning a trip. "+(destination?"Destinations: "+destination+". ":"")+"Travel style: "+travelStyle+". Adults: "+travellers+". Children: "+children+". Duration: "+tripLength+". Interests: "+interest+". Budget: "+budget+".");
+  const waText=encodeURIComponent("Hello Happy Holidays Asia, I need help planning a trip. "+(destination?"Destinations: "+destination+". ":"")+"Travel style: "+travelStyle+". Adults: "+travellers+". Children: "+children+". Duration: "+tripLength+". Interests: "+interest+". Budget: "+budget+". Route sequence: "+routeStops.map(stop=>stop.name+" ("+stop.days+" days)").join(" → ")+".");
   const waUrl=whatsappNumber?"https://wa.me/"+whatsappNumber+"?text="+waText:null;
-  const reset=()=>{setDestination("");setTravelStyle("Any style");setTravellers("2");setChildren("0");setTripLength("Any duration");setInterest("A little of everything");setBudget("Flexible");setTravelMonth("");setMatches(null);setMessages([{role:"disha",text:"Let’s start fresh. Where would you love to go?"}]);setShowPlanner(true);};
+  const reset=()=>{setDestination("");setRouteStops([]);setNewStop("");setTravelStyle("Any style");setTravellers("2");setChildren("0");setTripLength("Any duration");setInterest("A little of everything");setBudget("Flexible");setTravelMonth("");setMatches(null);setMessages([{role:"disha",text:"Let’s start fresh. Where would you love to go?"}]);setShowPlanner(true);};
   return <>
     {!open&&<button className="disha-launcher" onClick={()=>{setOpen(true);setMinimized(false);}} aria-label="Open Disha AI travel planner"><span className="disha-launcher-icon"><Sparkle size={22}/></span><span><strong>Ask Disha AI</strong><small>Your travel companion</small></span><span className="disha-online-dot"/></button>}
     {open&&<section ref={panelRef} className={"disha-panel"+(minimized?" is-minimized":"")} style={position?{left:position.x,top:position.y,right:"auto",bottom:"auto"}:undefined} aria-label="Disha AI travel assistant">
@@ -105,7 +114,7 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire }: Props)
           <div className="disha-quick-prompts"><button onClick={()=>send("Help me plan a trip to Kerala")}>Explore Kerala</button><button onClick={()=>send("Show me trips within my budget")}>Budget ideas</button><button onClick={()=>send("I need a custom family holiday")}>Family trip</button></div>
           <button className="disha-planner-toggle" onClick={()=>setShowPlanner(v=>!v)}><Compass size={16}/> {showPlanner?"Hide trip planner":"Open trip planner"} <ArrowRight size={15}/></button>
           {showPlanner&&<div className="disha-planner">
-            <label><span><MapPin size={14}/> Where to?</span><input value={destination} onChange={e=>setDestination(e.target.value)} placeholder="e.g. Kerala, Bali (separate with commas)" list="disha-destination-options"/><datalist id="disha-destination-options">{destinations.map(d=><option key={d.name} value={d.name}/>)}</datalist><small className="disha-field-help">Choose one or more places, or leave blank for ideas.</small></label>
+            <label><span><MapPin size={14}/> Where to?</span><input value={destination} onChange={e=>syncRouteStops(e.target.value)} placeholder="e.g. Kerala, Bali (separate with commas)" list="disha-destination-options"/><datalist id="disha-destination-options">{destinations.map(d=><option key={d.name} value={d.name}/>)}</datalist><small className="disha-field-help">Choose one or more places, or leave blank for ideas.</small>{routeStops.length>0&&<div className="disha-route-sequence"><strong>Your destination sequence</strong>{routeStops.map((stop,index)=><div className="disha-route-stop" key={stop.id}><span className="disha-route-stop-number">{index+1}</span><input aria-label={"Destination stop "+(index+1)} value={stop.name} onChange={event=>updateRouteStop(stop.id,"name",event.target.value)} placeholder="Destination"/><label>Days<input aria-label={"Days at stop "+(index+1)} type="number" min="1" max="30" value={stop.days} onChange={event=>updateRouteStop(stop.id,"days",event.target.value)}/></label><div><button type="button" disabled={index===0} onClick={()=>moveRouteStop(index,-1)} aria-label="Move stop up">↑</button><button type="button" disabled={index===routeStops.length-1} onClick={()=>moveRouteStop(index,1)} aria-label="Move stop down">↓</button><button type="button" onClick={()=>removeRouteStop(stop.id)} aria-label="Remove destination">×</button></div></div>)}<small>Planning allocation: {routeStops.reduce((total,stop)=>total+stop.days,0)} days across {routeStops.length} stops. Route order is editable and does not represent verified travel times.</small></div>}<div className="disha-add-stop"><input value={newStop} onChange={event=>setNewStop(event.target.value)} placeholder="Add another destination"/><button type="button" onClick={addRouteStop} disabled={!newStop.trim()}>Add stop</button></div></label>
             <div className="disha-field-row"><label><span><Compass size={14}/> Travel style</span><select value={travelStyle} onChange={e=>setTravelStyle(e.target.value)}>{["Any style","Holiday packages","FIT","Bike tours","Pilgrimage","Adventure","Culture & heritage"].map(x=><option key={x}>{x}</option>)}</select></label><label><span><Users size={14}/> Adults</span><select value={travellers} onChange={e=>setTravellers(e.target.value)}>{["1","2","3","4","5","6","7","8","9","10+"].map(x=><option key={x}>{x}</option>)}</select></label></div>
             <div className="disha-field-row"><label><span><Users size={14}/> Children</span><select value={children} onChange={e=>setChildren(e.target.value)}>{["0","1","2","3","4","5","6"].map(x=><option key={x} value={x}>{x}</option>)}</select></label><label><span><CalendarBlank size={14}/> Trip length</span><select value={tripLength} onChange={e=>setTripLength(e.target.value)}>{["Any duration","1–3 days","4–6 days","7+ days"].map(x=><option key={x}>{x}</option>)}</select></label></div>
             <div className="disha-field-row"><label><span><Compass size={14}/> What do you enjoy?</span><select value={interest} onChange={e=>setInterest(e.target.value)}>{["A little of everything","Nature & outdoors","Culture & food","Relaxation"].map(x=><option key={x}>{x}</option>)}</select></label><label><span><Wallet size={14}/> Budget per person</span><select value={budget} onChange={e=>setBudget(e.target.value)}>{["Flexible","Under ₹15,000","₹15,000–₹35,000","₹35,000–₹75,000","₹75,000+"].map(x=><option key={x}>{x}</option>)}</select></label></div>
