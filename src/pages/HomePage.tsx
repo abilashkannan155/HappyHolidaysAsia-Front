@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ArrowUpRight, Compass, Heart, ShieldCheck, Sparkle, GlobeHemisphereWest, HandHeart, CheckCircle, MapPin, CalendarBlank, Users } from "@phosphor-icons/react";
 import { demoMedia, tours, translations } from "../data";
-import TourCard from "../components/TourCard";
+import JourneyCarousel from "../components/JourneyCarousel";
 
 import Countdown from "../components/Countdown";
 import type { Tour } from "../data";
@@ -81,15 +81,15 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch }: { loc
       <section className="section featured-section">
         <div className="page-wrap">
           <div className="section-heading"><div><span className="eyebrow">A FEW GOOD PLACES TO START</span><h2>{t.popular}</h2><p>Journeys selected for the moments they make possible.</p></div><button className="text-link" onClick={() => onNavigate("tours")}>{t.viewAll}<ArrowUpRight /></button></div>
-          <div className="tour-grid">{featured.map(tour => <TourCard key={tour.id} tour={tour} onOpen={onTour} />)}</div>
+          <JourneyCarousel tours={featured} onOpen={onTour}/>
         </div>
       </section>
 
       <section className="offer-feature page-wrap">
         <div className="offer-image"><img src={promotion.image} alt={promotion.imageAlt} loading="lazy" /></div>
         <div className="offer-copy"><span className="eyebrow">A LITTLE MORE REASON TO GO</span><h2>Some journeys are too good to leave for later.</h2><p>Enjoy a limited-time saving on selected departures. Dates, seats and offer terms are always clear before you book.</p>
-          <div className="offer-price"><strong>{promotion.title}</strong><div><b>₹{promotion.price.toLocaleString("en-IN")}</b>{promotion.oldPrice && <del>₹{tours[3].oldPrice.toLocaleString("en-IN")}</del>}<small>per person</small></div></div>
-          {promotion.offerEndsAt && <Countdown until={tours[3].offerEndsAt} label="Offer ends in" />}
+          <div className="offer-price"><strong>{promotion.title}</strong><div><b>₹{promotion.price.toLocaleString("en-IN")}</b>{promotion.oldPrice && <del>₹{promotion.oldPrice.toLocaleString("en-IN")}</del>}<small>per person</small></div></div>
+          {promotion.offerEndsAt && <Countdown until={promotion.offerEndsAt} label="Offer ends in" />}
           <button className="btn btn-dark" onClick={() => onTour(promotion)}>Explore this journey <ArrowUpRight /></button>
         </div>
       </section>
