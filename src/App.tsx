@@ -12,6 +12,7 @@ import TripPlanner from "./components/TripPlanner";
 import HolidayMatchmaker from "./components/HolidayMatchmaker";
 import { tours, type Tour } from "./data";
 import { pathForTour, pathForView, resolveRoute } from "./routing";
+import { canonicalPath, getPageMetadata } from "./seo";
 import type { TripBrief } from "./types/tripBrief";
 
 import { submitPublicBookingEnquiry } from "./services/contentService";
@@ -26,7 +27,22 @@ export default function App() {
   const initialRoute = resolveRoute(window.location.pathname, window.location.search);
   const initialTour = initialRoute.tourSlug ? tours.find(tour => tour.slug === initialRoute.tourSlug) ?? null : null;
   const previousViewRef = useRef(initialRoute.view === "tours" ? "tours" : initialRoute.view);
-  const [locale, setLocale] = useState("en");
+  const [locale, setLocale] = useState<string>(() => {
+    const supported = ["en", "ml", "ar", "hi"];
+    try {
+      const saved = window.localStorage.getItem("hha-locale");
+      if (saved && supported.includes(saved)) return saved;
+    } catch {
+      // Continue with the browser language when storage is unavailable.
+    }
+    const browserLanguage = window.navigator.language.split("-")[0];
+    return supported.includes(browserLanguage) ? browserLanguage : "en";
+  });
+  useEffect(() => {
+    try { window.localStorage.setItem("hha-locale", locale); } catch {
+      // Locale selection remains available for this session without storage.
+    }
+  }, [locale]);
   const [homeSearch, setHomeSearch] = useState<{ destination: string; traveller: string; when: string }>(() => ({ destination: initialRoute.view.startsWith("tours:") ? initialRoute.view.slice("tours:".length) : "", traveller: "Couples & friends", when: "Any time" }));
   const [view, setView] = useState(initialRoute.view);
   const [selectedTour, setSelectedTour] = useState<Tour | null>(initialTour);
@@ -38,6 +54,36 @@ export default function App() {
   const [dishaContext, setDishaContext] = useState<Record<string,string> | null>(null);
 
   const rtl = locale === "ar";
+  const pageMetadata = getPageMetadata(view, selectedTour?.title);
+  useEffect(() => {
+    document.title = pageMetadata.title;
+    document.documentElement.lang = locale;
+    document.documentElement.dir = rtl ? "rtl" : "ltr";
+    const setMeta = (selector: string, attribute: "name" | "property", key: string, content: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!element) {
+        element = document.createElement("meta");
+        element.setAttribute(attribute, key);
+        document.head.appendChild(element);
+      }
+      element.content = content;
+    };
+    setMeta('meta[name="description"]', "name", "description", pageMetadata.description);
+    setMeta('meta[property="og:title"]', "property", "og:title", pageMetadata.title);
+    setMeta('meta[property="og:description"]', "property", "og:description", pageMetadata.description);
+    setMeta('meta[property="og:type"]', "property", "og:type", pageMetadata.type);
+    setMeta('meta[property="og:url"]', "property", "og:url", window.location.href);
+    setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
+    setMeta('meta[name="twitter:title"]', "name", "twitter:title", pageMetadata.title);
+    setMeta('meta[name="twitter:description"]', "name", "twitter:description", pageMetadata.description);
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (!canonical) {
+      canonical = document.createElement("link");
+      canonical.rel = "canonical";
+      document.head.appendChild(canonical);
+    }
+    canonical.href = new URL(canonicalPath(view, selectedTour?.slug), window.location.origin).toString();
+  }, [view, selectedTour, pageMetadata.title, pageMetadata.description, pageMetadata.type, locale, rtl]);
   const navigate = (next: string, replace = false) => {
     setSelectedTour(null);
     setView(next);
