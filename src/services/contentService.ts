@@ -243,3 +243,20 @@ export async function getPublicDestinations(signal?: AbortSignal): Promise<Publi
     return { items: demoDestinations, source: "demo" };
   }
 }
+
+export async function getPublicTourBySlug(slug: string, signal?: AbortSignal): Promise<{ tour: Tour; source: "api" | "demo" } | null> {
+  const fallback = tours.find(item => item.slug === slug);
+  try {
+    const response = await fetch(endpoint(`/api/public/tours/${encodeURIComponent(slug)}`), {
+      headers: { Accept: "application/json" }, signal,
+    });
+    if (!response.ok) return fallback ? { tour: fallback, source: "demo" } : null;
+    const payload: unknown = await response.json();
+    const data = isRecord(payload) && isRecord(payload.data) ? payload.data : payload;
+    if (isTour(data) && data.slug === slug) return { tour: data, source: "api" };
+    return fallback ? { tour: fallback, source: "demo" } : null;
+  } catch (error) {
+    if (error instanceof DOMException && error.name === "AbortError") throw error;
+    return fallback ? { tour: fallback, source: "demo" } : null;
+  }
+}
