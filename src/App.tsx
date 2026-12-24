@@ -86,7 +86,7 @@ export default function App() {
       <Header locale={locale} setLocale={setLocale} onNavigate={navigate} />
       {page}
       <Footer locale={locale} onNavigate={navigate} />
-      {view !== "admin" && <DishaAssistant onTour={openTour} onNavigate={navigate} />}
+      {view !== "admin" && <DishaAssistant onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} />}
       <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></button>
       {enquiry.open && <EnquiryModal tour={enquiry.tour} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} />}
       {partnerDialog && (
