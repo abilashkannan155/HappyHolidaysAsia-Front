@@ -120,7 +120,7 @@ export function parseDishaMessage(message: string, destinationNames: string[]): 
     intent.dateQuestion = true;
   }
 
-  if (/\bexact dates?\b/.test(lower)) intent.dateFlexibility = "exact";
+  if (/\bexact dates?\b/.test(lower)) intent.dateFlexibility = "fixed";
   else if (/\b(?:7|seven)\s*(?:day|days)|±\s*7|within a week/.test(lower)) intent.dateFlexibility = "flexible-7";
   else if (/\b(?:3|three)\s*(?:day|days)|±\s*3|within three days/.test(lower)) intent.dateFlexibility = "flexible-3";
   else if (/flexible within (?:the )?month|whole month/.test(lower)) intent.dateFlexibility = "month";
