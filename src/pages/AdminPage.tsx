@@ -35,7 +35,8 @@ export default function AdminPage({onExit}:{onExit:()=>void}){
  const [tab,setTab]=useState<Tab>("overview");const [data,setData]=useState(initial);const [search,setSearch]=useState("");const [filter,setFilter]=useState("All");
  const [notice,setNotice]=useState("Demo workspace · edits are held in this browser session only");const [mobile,setMobile]=useState(false);
  const [drawer,setDrawer]=useState(false);const [editing,setEditing]=useState<Row|null>(null);const [navSearch,setNavSearch]=useState("");
- const [draft,setDraft]=useState({name:"",detail:"",status:"Draft",owner:"",next:"",amount:""});\n const [editorMeta,setEditorMeta]=useState({slug:"",country:"",duration:"",price:"",seoTitle:"",seoDescription:"",imageAlt:""});
+ const [draft,setDraft]=useState({name:"",detail:"",status:"Draft",owner:"",next:"",amount:""});
+ const [editorMeta,setEditorMeta]=useState({slug:"",country:"",duration:"",price:"",seoTitle:"",seoDescription:"",imageAlt:""});
  const [activity,setActivity]=useState<Record<string,string[]>>({});const [note,setNote]=useState("");const [media,setMedia]=useState<{name:string;url:string;size:string;kind:"image"|"video";altText:string;role:"hero"|"category"|"destination"|"tour"}[]>([]);
  const [blocks,setBlocks]=useState([{id:1,title:"Hero — discover your next journey",kind:"Hero",status:"Published"},{id:2,title:"Featured journeys",kind:"Tour collection",status:"Published"},{id:3,title:"Why travel with us",kind:"Trust strip",status:"Published"},{id:4,title:"Traveller stories",kind:"Testimonials",status:"Draft"}]);
  const [menu,setMenu]=useState([{id:1,label:"Home",path:"/"},{id:2,label:"Journeys",path:"/tours"},{id:3,label:"Destinations",path:"/destinations"},{id:4,label:"Travel styles",path:"/categories"},{id:5,label:"Offers",path:"/offers"}]);
