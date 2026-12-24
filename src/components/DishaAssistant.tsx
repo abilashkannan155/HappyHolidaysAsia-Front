@@ -2,11 +2,11 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Airplane, ArrowRight, ChatCircleDots, Compass, MapPin, PaperPlaneTilt, X, WhatsappLogo, CalendarBlank, Users, Wallet, Sparkle, Minus, ArrowsOutCardinal } from "@phosphor-icons/react";
 import { destinations, tours, type Tour } from "../data";
 
-type Props = { onTour: (tour: Tour) => void; onNavigate: (view: string) => void };
+type Props = { onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null) => void };
 type Message = { role: "disha" | "traveller"; text: string };
 const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || "919895210343").replace(/\D/g, "");
 
-export default function DishaAssistant({ onTour, onNavigate }: Props) {
+export default function DishaAssistant({ onTour, onNavigate, onEnquire }: Props) {
   const [open,setOpen]=useState(false);
   const [minimized,setMinimized]=useState(false);
   const [destination,setDestination]=useState("");
@@ -20,7 +20,7 @@ export default function DishaAssistant({ onTour, onNavigate }: Props) {
   const [matches,setMatches]=useState<Tour[]|null>(null);
   const [position,setPosition]=useState<{x:number;y:number}|null>(null);
   const dragRef=useRef<{dx:number;dy:number}|null>(null);
-  const panelRef=useRef<HTMLElement>(null);
+  const panelRef=useRef<HTMLElement>(null);\n  const messagesRef=useRef<HTMLDivElement>(null);\n  useEffect(()=>{messagesRef.current?.scrollTo({top:messagesRef.current.scrollHeight,behavior:"smooth"});},[messages]);\n  useEffect(()=>{if(!open)return;const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==="Escape"){setOpen(false);setPosition(null);}};window.addEventListener("keydown",closeOnEscape);return()=>window.removeEventListener("keydown",closeOnEscape);},[open]);
   useEffect(()=>{
     const move=(event:PointerEvent)=>{if(!dragRef.current)return;const panel=panelRef.current;if(!panel)return;const rect=panel.getBoundingClientRect();setPosition({x:Math.max(8,Math.min(window.innerWidth-rect.width-8,event.clientX-dragRef.current.dx)),y:Math.max(8,Math.min(window.innerHeight-rect.height-8,event.clientY-dragRef.current.dy))});};
     const stop=()=>{dragRef.current=null;};
@@ -59,7 +59,7 @@ export default function DishaAssistant({ onTour, onNavigate }: Props) {
       {!minimized&&<>
         <div className="disha-welcome-strip"><span className="disha-online-dot"/> Demo travel assistant</div>
         <div className="disha-chat-body">
-          <div className="disha-messages" aria-live="polite">{messages.map((message,index)=><div key={index} className={"disha-message "+message.role}><span>{message.role==="disha"?"D":"You"}</span><p>{message.text}</p></div>)}</div>
+          <div className="disha-messages" ref={messagesRef} aria-live="polite" aria-relevant="additions">{messages.map((message,index)=><div key={index} className={"disha-message "+message.role}><span>{message.role==="disha"?"D":"You"}</span><p>{message.text}</p></div>)}</div>
           <div className="disha-quick-prompts"><button onClick={()=>send("Help me plan a trip to Kerala")}>Explore Kerala</button><button onClick={()=>send("Show me trips within my budget")}>Budget ideas</button><button onClick={()=>send("I need a custom family holiday")}>Family trip</button></div>
           <button className="disha-planner-toggle" onClick={()=>setShowPlanner(v=>!v)}><Compass size={16}/> {showPlanner?"Hide trip planner":"Open trip planner"} <ArrowRight size={15}/></button>
           {showPlanner&&<div className="disha-planner">
@@ -68,10 +68,10 @@ export default function DishaAssistant({ onTour, onNavigate }: Props) {
             <div className="disha-field-row"><label><span><Wallet size={14}/> Budget per person</span><select value={budget} onChange={e=>setBudget(e.target.value)}>{["Flexible","Under ₹15,000","₹15,000–₹35,000","₹35,000–₹75,000","₹75,000+"].map(x=><option key={x}>{x}</option>)}</select></label><label><span><CalendarBlank size={14}/> When?</span><input type="month" value={travelMonth} onChange={e=>setTravelMonth(e.target.value)}/></label></div>
             <button className="disha-plan-button" onClick={buildPlan}><Sparkle size={16}/> Find my journeys <ArrowRight size={16}/></button>
           </div>}
-          {matches!==null&&<div className="disha-matches"><div className="disha-match-heading"><strong>{matches.length?"Suggested sample journeys":"No exact catalogue match"}</strong><button onClick={reset}>Reset</button></div>{matches.length?matches.map(t=><article key={t.id} className="disha-match-card"><img src={t.image} alt={t.imageAlt}/><div><strong>{t.title}</strong><small>{t.location} · {t.duration}</small><b>₹{t.price.toLocaleString("en-IN")} / person</b><button onClick={()=>{onTour(t);setOpen(false);}}>View journey <ArrowRight size={14}/></button></div></article>):<p className="disha-no-match">Try a flexible budget or request a custom itinerary.</p>}</div>}
+          {matches!==null&&<div className="disha-matches"><div className="disha-match-heading"><strong>{matches.length?"Suggested sample journeys":"No exact catalogue match"}</strong><button onClick={reset}>Reset</button></div>{matches.length?matches.map(t=><article key={t.id} className="disha-match-card"><img src={t.image} alt={t.imageAlt}/><div><strong>{t.title}</strong><small>{t.location} · {t.duration}</small><b>₹{t.price.toLocaleString("en-IN")} / person</b><div className="disha-match-actions"><button onClick={()=>{onTour(t);setOpen(false);}}>View journey <ArrowRight size={14}/></button><button onClick={()=>{onEnquire(t);setOpen(false);}}>Enquire <PaperPlaneTilt size={13}/></button></div></div></article>):<p className="disha-no-match">Try a flexible budget or request a custom itinerary.</p>}</div>}
         </div>
         <form className="disha-composer" onSubmit={e=>{e.preventDefault();send(question);}}><input value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Ask Disha anything about your trip…" aria-label="Message Disha"/><button type="submit" disabled={!question.trim()} aria-label="Send message"><PaperPlaneTilt size={18}/></button></form>
-        <div className="disha-footer-actions"><button onClick={()=>{onNavigate("custom");setOpen(false);}}><Airplane size={16}/> Custom trip enquiry</button>{waUrl?<a href={waUrl} target="_blank" rel="noreferrer"><WhatsappLogo size={17}/> Talk to a person</a>:<a href={"https://wa.me/919895210343?text="+waText} target="_blank" rel="noreferrer"><WhatsappLogo size={17}/> Talk to a person</a>}</div>
+        <div className="disha-footer-actions"><button onClick={()=>{onEnquire(null);setOpen(false);}}><Airplane size={16}/> Custom trip enquiry</button>{waUrl?<a href={waUrl} target="_blank" rel="noreferrer"><WhatsappLogo size={17}/> Talk to a person</a>:<a href={"https://wa.me/919895210343?text="+waText} target="_blank" rel="noreferrer"><WhatsappLogo size={17}/> Talk to a person</a>}</div>
         <p className="disha-disclaimer">Disha uses the current demo travel catalogue. It does not confirm live prices, availability, bookings, visa rules or payments.</p>
       </>}
     </section>}
