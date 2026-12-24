@@ -48,11 +48,34 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire }: Props)
     const value=text.trim();if(!value)return;
     setMessages(prev=>[...prev,{role:"traveller",text:value}]);setQuestion("");
     const lower=value.toLowerCase();
-    const found=destinations.find(d=>lower.includes(d.name.toLowerCase()));
-    if(found){setDestination(found.name);setMatches(tours.filter(t=>t.country.toLowerCase()===found.country.toLowerCase()).slice(0,3));setMessages(prev=>[...prev,{role:"disha",text:"Lovely choice. I’ve set "+found.name+" as your destination. Use the planner below to refine your travel style, budget and group size, then explore the matching sample journeys."}]);setShowPlanner(true);return;}
-    if(/price|cost|budget|cheap|afford/i.test(lower)){setShowPlanner(true);setMessages(prev=>[...prev,{role:"disha",text:"I can narrow the sample journeys by budget. Choose a budget range in the planner; final prices and inclusions must be confirmed with our team."}]);return;}
+    const mentioned=destinations.filter(d=>lower.includes(d.name.toLowerCase()));
+    if(mentioned.length){
+      const names=mentioned.map(d=>d.name);
+      setDestination(names.join(", "));
+      setMatches(tours.filter(t=>names.some(name=>{const d=destinations.find(item=>item.name===name);return [t.location,t.title,t.country].join(" ").toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===d?.country.toLowerCase();})).slice(0,3));
+      setMessages(prev=>[...prev,{role:"disha",text:"Lovely choices: "+names.join(" and ")+". I’ve added them to your planner. You can now refine your group, interests, trip length and budget, then compare the sample journeys."}]);
+      setShowPlanner(true);return;
+    }
+    const adultsMatch=lower.match(/(\\d+)\\s*(?:adult|adults|people|persons|travellers|travelers)/);
+    const childrenMatch=lower.match(/(\\d+)\\s*(?:child|children|kids)/);
+    if(adultsMatch)setTravellers(adultsMatch[1]);
+    if(childrenMatch)setChildren(childrenMatch[1]);
+    if(/family|kids|children/i.test(lower)&&!childrenMatch){setChildren("2");setMessages(prev=>[...prev,{role:"disha",text:"I’ve allowed for two children as a starting point. Please adjust the children field to match your family."}]);setShowPlanner(true);return;}
+    if(/budget|price|cost|cheap|afford/i.test(lower)){
+      const budgetChoice=["Under ₹15,000","₹15,000–₹35,000","₹35,000–₹75,000","₹75,000+"].find(option=>lower.includes(option.toLowerCase()));
+      if(budgetChoice)setBudget(budgetChoice);
+      setShowPlanner(true);setMessages(prev=>[...prev,{role:"disha",text:budgetChoice?"I’ve updated your budget preference. Select Find my journeys to refresh the catalogue matches.":"What budget per person would feel comfortable? You can choose a range in the planner. Sample prices are indicative and must be confirmed."}]);return;
+    }
+    if(/bike|motorcycle|ride/i.test(lower))setTravelStyle("Bike tours");
+    else if(/pilgrim|temple|spiritual/i.test(lower))setTravelStyle("Pilgrimage");
+    else if(/adventure|trek|hiking/i.test(lower))setTravelStyle("Adventure");
+    else if(/culture|heritage|food|local life/i.test(lower))setInterest("Culture & food");
+    else if(/nature|wildlife|forest|mountain/i.test(lower))setInterest("Nature & outdoors");
+    if(/history of travel|story of travel|travel history/i.test(lower)){onNavigate("travel-history");setOpen(false);return;}
     if(/visa|weather|safe|safety|flight|hotel|booking|payment|cancel/i.test(lower)){setMessages(prev=>[...prev,{role:"disha",text:"That detail can change by nationality, date and local conditions. I can help prepare the right questions, but please verify current requirements with official sources or our travel specialist before making arrangements."}]);return;}
-    setShowPlanner(true);setMessages(prev=>[...prev,{role:"disha",text:"I can help shape that. Choose a destination or let me suggest from our demo catalogue, then set your travel style, group size and budget. For a personal answer, you can also contact our team on WhatsApp."}]);
+    if(/itinerary|day by day|plan the trip|build.*plan/i.test(lower)){buildPlan();return;}
+    setShowPlanner(true);
+    setMessages(prev=>[...prev,{role:"disha",text:"I’ve kept your current trip preferences. To make the suggestions more useful, tell me a destination, your group size, or the kind of experience you enjoy. You can also use the planner fields below; your choices stay here while this page is open."}]);
   };
   const buildPlan=()=>{
     const summary="Plan my trip: "+(destination||"Open to suggestions")+" · "+travelStyle+" · "+travellers+" adult(s), "+children+" child(ren) · "+tripLength+" · "+interest+" · "+budget+(travelMonth?" · "+travelMonth:"");
