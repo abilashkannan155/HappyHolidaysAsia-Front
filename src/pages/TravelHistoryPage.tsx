@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, ArrowUpRight, BookOpen, Compass, MapPin, ClockCounterClockwise } from "@phosphor-icons/react";
+import { ArrowLeft, ArrowUpRight, BookOpen, MapPin } from "@phosphor-icons/react";
 import { getTravelTimeline, type TravelEra } from "../services/travelStoryService";
 
 export default function TravelHistoryPage({onNavigate}:{onNavigate:(view:string)=>void}) {
