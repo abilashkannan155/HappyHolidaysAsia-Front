@@ -23,7 +23,7 @@ export default function EnquiryModal({ tour, onClose, onSubmit }: {
   onSubmit: (payload: EnquiryPayload) => Promise<{ reference?: string }>;
 }) {
   const [step,setStep]=useState<"details"|"review"|"sent">("details");
-  const [form,setForm]=useState({name:"",email:"",phone:"",travelDate:tour?.preferredTravelDate ?? "",adults:tour?.preferredTravellers ?? "2",children:"0",rooms:"1",roomPreference:"Any suitable option",budget:"Not decided",message:""});
+  const [form,setForm]=useState({name:"",email:"",phone:"",travelDate:tour?.preferredTravelDate ?? "",adults:tour?.preferredTravellers ?? "2",children:"0",rooms:"1",roomPreference:"Any suitable option",budget:"Not decided",message:initialBrief ?? ""});
   const [consented,setConsented]=useState(false);
   const [errors,setErrors]=useState<string[]>([]);
   const [submitting,setSubmitting]=useState(false);
