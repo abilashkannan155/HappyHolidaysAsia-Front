@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Airplane, ArrowRight, ChatCircleDots, Compass, MapPin, PaperPlaneTilt, X, WhatsappLogo, CalendarBlank, Users, Wallet, Sparkle, Minus, ArrowsOutCardinal } from "@phosphor-icons/react";
 import { destinations, tours, type Tour } from "../data";
 import { formatTripBrief, type TripBrief } from "../types/tripBrief";
+import { parseDishaMessage } from "../lib/dishaIntentParser";
 
 type Props = { onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null, brief?: TripBrief) => void; initialContext?: Record<string,string> | null };
 type Message = { role: "disha" | "traveller"; text: string };
@@ -173,38 +174,93 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire, initialC
   const comparisonTours = useMemo(() => comparisonIds.map(id=>tours.find(tour=>tour.id===id)).filter((tour):tour is Tour=>Boolean(tour)),[comparisonIds]);
   const toggleComparison = (tour:Tour) => setComparisonIds(previous=>previous.includes(tour.id)?previous.filter(id=>id!==tour.id):previous.length<3?[...previous,tour.id]:previous);
   const send=(text:string)=>{
-    const value=text.trim();if(!value)return;
-    setMessages(prev=>[...prev,{role:"traveller",text:value}]);setQuestion("");
-    const lower=value.toLowerCase();
-    const mentioned=destinations.filter(d=>lower.includes(d.name.toLowerCase()));
-    if(mentioned.length){
-      const names=mentioned.map(d=>d.name);
+    const value=text.trim();
+    if(!value)return;
+    setMessages(previous=>[...previous,{role:"traveller",text:value}]);
+    setQuestion("");
+    const intent=parseDishaMessage(value,destinations.map(item=>item.name));
+    const updates:string[]=[];
+
+    if(intent.addStop){
+      const name=intent.addStop;
+      if(routeStops.some(stop=>stop.name.toLowerCase()===name.toLowerCase())){
+        updates.push(name+" is already in your route");
+      }else{
+        const next=[...routeStops,{id:"stop-"+Date.now(),name,days:2}];
+        setRouteStops(next);
+        setDestination(next.map(stop=>stop.name).join(", "));
+        updates.push("added "+name+" as a two-day route stop");
+      }
+    }else if(intent.removeStop){
+      const next=routeStops.filter(stop=>stop.name.toLowerCase()!==intent.removeStop?.toLowerCase());
+      if(next.length===routeStops.length)updates.push("could not find "+intent.removeStop+" in your current route");
+      else{setRouteStops(next);setDestination(next.map(stop=>stop.name).join(", "));updates.push("removed "+intent.removeStop+" from your route");}
+    }else if(intent.updateStopDays){
+      const target=routeStops.find(stop=>stop.name.toLowerCase()===intent.updateStopDays?.name.toLowerCase());
+      if(!target)updates.push("could not find "+intent.updateStopDays.name+" in your route");
+      else{
+        const next=routeStops.map(stop=>stop.id===target.id?{...stop,days:intent.updateStopDays!.days}:stop);
+        setRouteStops(next);
+        updates.push("set "+target.name+" to "+intent.updateStopDays.days+" days");
+      }
+    }else if(intent.moveStop){
+      const from=routeStops.findIndex(stop=>stop.name.toLowerCase()===intent.moveStop?.name.toLowerCase());
+      const to=routeStops.findIndex(stop=>stop.name.toLowerCase()===intent.moveStop?.before.toLowerCase());
+      if(from<0||to<0)updates.push("could not match both places in your current route");
+      else{
+        const next=[...routeStops];
+        const [moving]=next.splice(from,1);
+        next.splice(next.findIndex(stop=>stop.id===routeStops[to].id),0,moving);
+        setRouteStops(next);
+        setDestination(next.map(stop=>stop.name).join(", "));
+        updates.push("moved "+moving.name+" before "+routeStops[to].name);
+      }
+    }else if(intent.setDestination){
+      const name=intent.setDestination;
+      setDestination(name);
+      setRouteStops([{id:"stop-"+Date.now(),name,days:2}]);
+      setMatches(null);
+      updates.push("changed your destination to "+name);
+    }else if(intent.destinations.length){
+      const names=intent.destinations;
       setDestination(names.join(", "));
       setRouteStops(names.map((name,index)=>({id:"stop-"+index+"-"+name,name,days:2})));
-      setMatches(tours.filter(t=>names.some(name=>{const d=destinations.find(item=>item.name===name);return [t.location,t.title,t.country].join(" ").toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===d?.country.toLowerCase();})).slice(0,3));
-      setMessages(prev=>[...prev,{role:"disha",text:"Lovely choices: "+names.join(" and ")+". I’ve added them to your planner. You can now refine your group, interests, trip length and budget, then compare the sample journeys."}]);
-      setShowPlanner(true);return;
+      setMatches(tours.filter(tour=>names.some(name=>{
+        const match=destinations.find(item=>item.name===name);
+        return [tour.location,tour.title,tour.country].join(" ").toLowerCase().includes(name.toLowerCase())||tour.country.toLowerCase()===match?.country.toLowerCase();
+      })).slice(0,3));
+      updates.push("added "+names.join(" and ")+" to your route");
     }
-    const adultsMatch=lower.match(/(\d+)\s*(?:adult|adults|people|persons|travellers|travelers)/);
-    const childrenMatch=lower.match(/(\d+)\s*(?:child|children|kids)/);
-    if(adultsMatch)setTravellers(adultsMatch[1]);
-    if(childrenMatch)setChildren(childrenMatch[1]);
-    if(/family|kids|children/i.test(lower)&&!childrenMatch){setChildren("2");setMessages(prev=>[...prev,{role:"disha",text:"I’ve allowed for two children as a starting point. Please adjust the children field to match your family."}]);setShowPlanner(true);return;}
-    if(/budget|price|cost|cheap|afford/i.test(lower)){
-      const budgetChoice=["Under ₹15,000","₹15,000–₹35,000","₹35,000–₹75,000","₹75,000+"].find(option=>lower.includes(option.toLowerCase()));
-      if(budgetChoice)setBudget(budgetChoice);
-      setShowPlanner(true);setMessages(prev=>[...prev,{role:"disha",text:budgetChoice?"I’ve updated your budget preference. Select Find my journeys to refresh the catalogue matches.":"What budget per person would feel comfortable? You can choose a range in the planner. Sample prices are indicative and must be confirmed."}]);return;
+
+    if(intent.travellerGroup){setTravellerGroup(intent.travellerGroup);updates.push("set traveller type to "+intent.travellerGroup);}
+    if(intent.adults){setTravellers(intent.adults);updates.push("set adults to "+intent.adults);}
+    if(intent.children!==undefined){setChildren(intent.children);updates.push("set children to "+intent.children);}
+    if(intent.tripLength){setTripLength(intent.tripLength);updates.push("set trip length to "+intent.tripLength);}
+    if(intent.budget){setBudget(intent.budget);updates.push("set budget range to "+intent.budget);}
+    if(intent.budgetPerPerson){setBudgetPerPerson(intent.budgetPerPerson);updates.push("set budget per person to ₹"+Number(intent.budgetPerPerson).toLocaleString("en-IN"));}
+    if(intent.travelStyle){setTravelStyle(intent.travelStyle);updates.push("set travel style to "+intent.travelStyle);}
+    if(intent.interest){setInterest(intent.interest);updates.push("set interests to "+intent.interest);}
+    if(intent.startDate){setStartDate(intent.startDate);updates.push("set departure date to "+intent.startDate);}
+    if(intent.endDate){setEndDate(intent.endDate);updates.push("set return date to "+intent.endDate);}
+    if(intent.startDate&&intent.endDate&&!intent.dateFlexibility)setDateFlexibility("exact");
+    if(intent.dateFlexibility){setDateFlexibility(intent.dateFlexibility);updates.push("updated date flexibility");}
+
+    if(updates.length)setShowPlanner(true);
+    if(intent.historyRequest){onNavigate("travel-history");setOpen(false);return;}
+    if(intent.buildPlan&&!updates.length){buildPlan();return;}
+
+    const extra:string[]=[];
+    if(intent.dateQuestion)extra.push(intent.startDate?"What return date should I use? Send both dates as YYYY-MM-DD or DD/MM/YYYY.":"Send your departure and return dates as YYYY-MM-DD or DD/MM/YYYY so I can update the planner.");
+    if(intent.budgetQuestion)extra.push("What budget per person would feel comfortable? Send an amount such as ₹50,000 or choose a range in the planner.");
+    if(intent.safetyQuestion)extra.push("Visa rules, weather, transport, bookings and safety details change by nationality, date and local conditions. I can prepare the checks, but current requirements must be verified with official sources or our travel specialist.");
+    if(updates.length){
+      const summary="I’ve updated your trip: "+updates.join("; ")+". Review the planner below. You can keep changing it here or use the controls directly.";
+      setMessages(previous=>[...previous,{role:"disha",text:[summary,...extra].join(" ")}]);
+      return;
     }
-    if(/bike|motorcycle|ride/i.test(lower))setTravelStyle("Bike tours");
-    else if(/pilgrim|temple|spiritual/i.test(lower))setTravelStyle("Pilgrimage");
-    else if(/adventure|trek|hiking/i.test(lower))setTravelStyle("Adventure");
-    else if(/culture|heritage|food|local life/i.test(lower))setInterest("Culture & food");
-    else if(/nature|wildlife|forest|mountain/i.test(lower))setInterest("Nature & outdoors");
-    if(/history of travel|story of travel|travel history/i.test(lower)){onNavigate("travel-history");setOpen(false);return;}
-    if(/visa|weather|safe|safety|flight|hotel|booking|payment|cancel/i.test(lower)){setMessages(prev=>[...prev,{role:"disha",text:"That detail can change by nationality, date and local conditions. I can help prepare the right questions, but please verify current requirements with official sources or our travel specialist before making arrangements."}]);return;}
-    if(/itinerary|day by day|plan the trip|build.*plan/i.test(lower)){buildPlan();return;}
+    if(extra.length){setShowPlanner(true);setMessages(previous=>[...previous,{role:"disha",text:extra.join(" ")}]);return;}
     setShowPlanner(true);
-    setMessages(prev=>[...prev,{role:"disha",text:"I’ve kept your current trip preferences. To make the suggestions more useful, tell me a destination, your group size, or the kind of experience you enjoy. You can also use the planner fields below; your choices stay here while this page is open."}]);
+    setMessages(previous=>[...previous,{role:"disha",text:"I can update your route, stop durations, traveller group, trip length, budget, interests and travel dates from a message. Try “add Bali to my route”, “set Kerala to 3 days”, or “4 adults, ₹50,000 per person, 10/03/2027 to 16/03/2027”."}]);
   };
   useEffect(()=>{if(!matches?.length)return;const selected=matches[0];setDraftTitle(selected.title+" · "+selected.duration);setDraftDays(selected.itinerary.map((day,index)=>({id:selected.id+"-"+index+"-"+day.day,day:day.day,title:day.title,detail:day.detail,stopId:routeStops[0]?.id})));},[matches]);
   const syncRouteStops=(value:string)=>{setDestination(value);setRouteStops(value.split(",").map(name=>name.trim()).filter(Boolean).map((name,index)=>({id:"stop-"+index+"-"+name,name,days:2})));};
