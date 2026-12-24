@@ -152,3 +152,49 @@ Returns one published tour in the same shape as a catalogue item, with optional 
 ```
 
 The detail page requests the slug endpoint when a journey is opened. The initial catalogue record remains visible while details refresh; the endpoint may provide richer itinerary, highlights and gallery data. Return 404 for unpublished or unknown slugs. Do not return private supplier notes, internal margins or customer information.
+
+
+## Public booking enquiry submission
+
+### `POST /api/public/booking-enquiries`
+
+The website submits the reviewed enquiry only after the traveller confirms the review step.
+
+Request:
+
+```json
+{
+  "name": "A Traveller",
+  "email": "traveller@example.com",
+  "phone": "+91 9876543210",
+  "travelDate": "2027-03-15",
+  "travellers": 2,
+  "message": "Please share family room options.",
+  "tourId": "tour-001",
+  "source": "website"
+}
+```
+
+Success response (reference is optional):
+
+```json
+{
+  "data": {
+    "reference": "HHA-2027-000123"
+  }
+}
+```
+
+The frontend displays a reference only when the API returns one. A successful response means an enquiry was accepted, not that a booking, seat allocation, quote or payment exists.
+
+Backend requirements:
+- Validate and normalize all fields server-side; enforce request-size limits and bounded traveller counts.
+- Apply rate limiting, bot protection and abuse monitoring. Never trust client-side validation.
+- Store consent timestamp, privacy notice version and submission source with the enquiry.
+- Protect personal data with access controls, encryption at rest/in transit, retention/deletion rules and audit logging.
+- Return safe validation errors; never expose stack traces or internal customer/supplier data.
+- Use idempotency protection to avoid duplicate submissions on retries.
+- Send notifications through a durable outbox with retry and delivery status; do not make email/WhatsApp delivery a prerequisite for accepting the enquiry.
+- Add integration tests for valid requests, invalid email/phone/date, excessive travellers, missing consent, duplicate submissions, rate limits, persistence and notification retry.
+
+No availability endpoint, reservation hold, inventory allocation, payment checkout or live booking confirmation is implemented by this frontend change. Those require separate backend contracts.
