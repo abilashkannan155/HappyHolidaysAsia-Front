@@ -23,7 +23,7 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).then(response => {
-        if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put("/", response.clone()));
+        if (response.ok) await caches.open(CACHE_NAME).then(cache => cache.put("/", response.clone()));
         return response;
       }).catch(async () => (await caches.match(request)) || (await caches.match("/")) || (await caches.match("/offline.html")))
     );
@@ -34,7 +34,7 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       caches.match(request).then(cached => {
         const fresh = fetch(request).then(response => {
-          if (response.ok) caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
+          if (response.ok) await caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
           return response;
         });
         return cached || fresh;
