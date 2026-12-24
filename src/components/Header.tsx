@@ -7,12 +7,16 @@ type Props = { locale: string; setLocale: (value: string) => void; onNavigate: (
 export default function Header({ locale, setLocale, onNavigate }: Props) {
   const [open, setOpen] = useState(false);
   const [experienceOpen, setExperienceOpen] = useState(false);
+  const [storiesOpen, setStoriesOpen] = useState(false);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const experienceRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { const onScroll = () => { setScrolled(window.scrollY > 80); setExperienceOpen(false); }; onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
-  useEffect(() => { const onPointerDown = (event: PointerEvent) => { if (experienceRef.current && !experienceRef.current.contains(event.target as Node)) setExperienceOpen(false); }; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") { setExperienceOpen(false); setOpen(false); } }; document.addEventListener("pointerdown", onPointerDown); document.addEventListener("keydown", onKeyDown); return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); }; }, []);
+  const storiesRef = useRef<HTMLDivElement>(null);
+  const aboutRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { const onScroll = () => { setScrolled(window.scrollY > 80); setExperienceOpen(false); setStoriesOpen(false); setAboutOpen(false); }; onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
+  useEffect(() => { const onPointerDown = (event: PointerEvent) => { if (experienceRef.current && !experienceRef.current.contains(event.target as Node)) setExperienceOpen(false); if (storiesRef.current && !storiesRef.current.contains(event.target as Node)) setStoriesOpen(false); if (aboutRef.current && !aboutRef.current.contains(event.target as Node)) setAboutOpen(false); }; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") { setExperienceOpen(false); setStoriesOpen(false); setAboutOpen(false); setOpen(false); } }; document.addEventListener("pointerdown", onPointerDown); document.addEventListener("keydown", onKeyDown); return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); }; }, []);
   const t = translations[locale] ?? translations.en;
-  const navigate = (view: string) => { onNavigate(view); setOpen(false); setExperienceOpen(false); };
+  const navigate = (view: string) => { onNavigate(view); setOpen(false); setExperienceOpen(false); setStoriesOpen(false); setAboutOpen(false); };
 
   return (
     <header className={"site-header" + (scrolled ? " is-scrolled" : "") + (window.location.pathname === "/" ? " home-header" : "")}>
@@ -26,7 +30,7 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
           <button onClick={() => navigate("destinations")}>{t.destinations}</button>
           <button onClick={() => navigate("matchmaker")}>Holiday Matchmaker</button>
           <div ref={experienceRef} className={experienceOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"} >
-            <button aria-haspopup="true" aria-expanded={experienceOpen} onClick={() => setExperienceOpen(value => !value)}>{t.experiences} <CaretDown size={14} /></button>
+            <button aria-haspopup="true" aria-expanded={experienceOpen} onClick={() => { setExperienceOpen(value => !value); setStoriesOpen(false); setAboutOpen(false); }}>{t.experiences} <CaretDown size={14} /></button>
             <div className="dropdown-panel mega-menu">
               <section className="mega-menu-intro">
                 <span className="eyebrow">FIND YOUR WAY TO GO</span>
@@ -50,12 +54,23 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
               </section>
             </div>
           </div>
-          <button onClick={() => navigate("travel-history")}>The Story of Travel</button>
-          <button onClick={() => navigate("journal")}>Journal</button>
-          <button onClick={() => navigate("offers")}>Offers</button>
-          <button onClick={() => navigate("gallery")}>Gallery</button>
-          <button onClick={() => navigate("about")}>About Us</button>
-          <button onClick={() => navigate("contact")}>{t.contact}</button>
+          <div ref={storiesRef} className={storiesOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"}>
+            <button aria-haspopup="true" aria-expanded={storiesOpen} onClick={() => { setStoriesOpen(value => !value); setExperienceOpen(false); setAboutOpen(false); }}>Stories <CaretDown size={14}/></button>
+            <div className="dropdown-panel story-menu">
+              <button onClick={() => navigate("travel-history")}>The Story of Travel <span>↗</span></button>
+              <button onClick={() => navigate("journal")}>Travel Journal <span>↗</span></button>
+              <button onClick={() => navigate("gallery")}>Destination Gallery <span>↗</span></button>
+            </div>
+          </div>
+          <div ref={aboutRef} className={aboutOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"}>
+            <button aria-haspopup="true" aria-expanded={aboutOpen} onClick={() => { setAboutOpen(value => !value); setExperienceOpen(false); setStoriesOpen(false); }}>About <CaretDown size={14}/></button>
+            <div className="dropdown-panel about-menu">
+              <button onClick={() => navigate("about")}>About Happy Holidays <span>↗</span></button>
+              <button onClick={() => navigate("contact")}>{t.contact} <span>↗</span></button>
+              <button onClick={() => navigate("offers")}>Travel Offers <span>↗</span></button>
+              <button onClick={() => navigate("partner")}>Travel Partners <span>↗</span></button>
+            </div>
+          </div>
           <div className="mobile-locale">
             <label htmlFor="mobile-locale">Language</label>
             <select id="mobile-locale" value={locale} onChange={event => setLocale(event.target.value)}>
