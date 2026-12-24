@@ -8,6 +8,11 @@ export type EnquiryPayload = {
   phone: string;
   travelDate: string;
   travellers: string;
+  adults: string;
+  children: string;
+  rooms: string;
+  roomPreference: string;
+  budget: string;
   message: string;
   tourId?: string;
 };
@@ -18,7 +23,7 @@ export default function EnquiryModal({ tour, onClose, onSubmit }: {
   onSubmit: (payload: EnquiryPayload) => Promise<{ reference?: string }>;
 }) {
   const [step,setStep]=useState<"details"|"review"|"sent">("details");
-  const [form,setForm]=useState({name:"",email:"",phone:"",travelDate:tour?.preferredTravelDate ?? "",travellers:tour?.preferredTravellers ?? "2",message:""});
+  const [form,setForm]=useState({name:"",email:"",phone:"",travelDate:tour?.preferredTravelDate ?? "",adults:tour?.preferredTravellers ?? "2",children:"0",rooms:"1",roomPreference:"Any suitable option",budget:"Not decided",message:""});
   const [consented,setConsented]=useState(false);
   const [errors,setErrors]=useState<string[]>([]);
   const [submitting,setSubmitting]=useState(false);
@@ -40,7 +45,7 @@ export default function EnquiryModal({ tour, onClose, onSubmit }: {
   const confirm=async()=>{
     setSubmitting(true); setSubmitError("");
     try {
-      const result=await onSubmit({...form,name:form.name.trim(),email:form.email.trim(),phone:form.phone.trim(),message:form.message.trim(),tourId:tour?.id});
+      const result=await onSubmit({...form,travellers:String(Number(form.adults)+Number(form.children)),name:form.name.trim(),email:form.email.trim(),phone:form.phone.trim(),message:form.message.trim(),tourId:tour?.id});
       setReference(result.reference); setStep("sent");
     } catch(error) { setSubmitError(error instanceof Error ? error.message : "Unable to submit your enquiry. Please try again."); }
     finally { setSubmitting(false); }
@@ -48,7 +53,7 @@ export default function EnquiryModal({ tour, onClose, onSubmit }: {
   return <div className="modal-backdrop" role="presentation" onMouseDown={event=>{if(event.target===event.currentTarget)onClose();}}>
     <section className="enquiry-modal conversion-modal" role="dialog" aria-modal="true" aria-labelledby="enquiry-title">
       <button className="modal-close" onClick={onClose} aria-label="Close enquiry form"><X size={20}/></button>
-      {step==="sent"?<div className="success-state" role="status"><CheckCircle size={48}/><h2>Thank you, {form.name.split(" ")[0]}.</h2><p>Your enquiry has been securely submitted to the travel team. We will contact you using the details provided.</p><div className="conversion-reference">{reference&&<><span>Enquiry reference</span><strong>{reference}</strong></>}<span>Journey</span><strong>{tour?.title??"Custom travel enquiry"}</strong><span>Travellers</span><strong>{form.travellers}</strong>{form.travelDate&&<><span>Preferred date</span><strong>{form.travelDate}</strong></>}</div><button className="btn btn-dark" onClick={onClose}>Done</button></div>:
+      {step==="sent"?<div className="success-state" role="status"><CheckCircle size={48}/><h2>Thank you, {form.name.split(" ")[0]}.</h2><p>Your enquiry has been securely submitted to the travel team. We will contact you using the details provided.</p><div className="conversion-reference">{reference&&<><span>Enquiry reference</span><strong>{reference}</strong></>}<span>Journey</span><strong>{tour?.title??"Custom travel enquiry"}</strong><span>Travellers</span><strong>{Number(form.adults)+Number(form.children)} ({form.adults} adults, {form.children} children)</strong><span>Rooms</span><strong>{form.rooms} · {form.roomPreference}</strong><span>Budget</span><strong>{form.budget}</strong>{form.travelDate&&<><span>Preferred date</span><strong>{form.travelDate}</strong></>}</div><button className="btn btn-dark" onClick={onClose}>Done</button></div>:
       <>
         <div className="conversion-progress"><span className={step==="details"?"active":"complete"}>01 <b>Your details</b></span><i/><span className={step==="review"?"active":""}>02 <b>Review</b></span></div>
         {step==="details"?<>
@@ -58,12 +63,14 @@ export default function EnquiryModal({ tour, onClose, onSubmit }: {
           <form onSubmit={validate} className="enquiry-form" noValidate>
             <label>Your name<input required value={form.name} onChange={e=>update("name",e.target.value)} placeholder="Full name" autoComplete="name"/></label>
             <div className="form-two"><label>Email address<input required type="email" value={form.email} onChange={e=>update("email",e.target.value)} placeholder="you@example.com" autoComplete="email"/></label><label>Phone / WhatsApp<input required type="tel" value={form.phone} onChange={e=>update("phone",e.target.value)} placeholder="+91 phone number" autoComplete="tel"/></label></div>
-            <div className="form-two"><label>Preferred travel date<input type="date" min={today} value={form.travelDate} onChange={e=>update("travelDate",e.target.value)}/></label><label>Number of travellers<select value={form.travellers} onChange={e=>update("travellers",e.target.value)}>{Array.from({length:20},(_,i)=><option key={i+1} value={String(i+1)}>{i+1} {i===0?"traveller":"travellers"}</option>)}</select></label></div>
+            <div className="form-two"><label>Preferred travel date<input type="date" min={today} value={form.travelDate} onChange={e=>update("travelDate",e.target.value)}/></label><label>Adults<select value={form.adults} onChange={e=>update("adults",e.target.value)}>{Array.from({length:20},(_,i)=><option key={i+1} value={String(i+1)}>{i+1} {i===0?"adult":"adults"}</option>)}</select></label></div>
+            <div className="form-three"><label>Children<select value={form.children} onChange={e=>update("children",e.target.value)}>{Array.from({length:11},(_,i)=><option key={i} value={String(i)}>{i} {i===1?"child":"children"}</option>)}</select></label><label>Rooms required<select value={form.rooms} onChange={e=>update("rooms",e.target.value)}>{Array.from({length:11},(_,i)=><option key={i+1} value={String(i+1)}>{i+1} {i===0?"room":"rooms"}</option>)}</select></label><label>Room preference<select value={form.roomPreference} onChange={e=>update("roomPreference",e.target.value)}><option>Any suitable option</option><option>Single occupancy</option><option>Double / twin sharing</option><option>Family room</option><option>Connecting rooms</option></select></label></div>
+            <label>Approximate budget per person<select value={form.budget} onChange={e=>update("budget",e.target.value)}><option>Not decided</option><option>Under ₹25,000</option><option>₹25,000 – ₹50,000</option><option>₹50,000 – ₹1 lakh</option><option>₹1 lakh – ₹2 lakh</option><option>₹2 lakh+</option></select></label>
             <label>Anything we should know?<textarea value={form.message} onChange={e=>update("message",e.target.value)} rows={3} placeholder="Budget, interests, room preferences or special requests..."/></label>
             <label className="consent"><input type="checkbox" checked={consented} onChange={e=>setConsented(e.target.checked)}/> I agree to be contacted about this travel enquiry.</label>
             {errors.length>0&&<div className="enquiry-validation" role="alert">{errors.map(error=><span key={error}>{error}</span>)}</div>}
             <button className="btn btn-dark form-submit" type="submit">Review enquiry <ArrowRight/></button>
-            <p className="enquiry-privacy-note">Your details are shown here for review only. Secure submission will be enabled when the enquiry API and privacy workflow are connected.</p>
+            <p className="enquiry-privacy-note">Your details are shown for review before submission. Do not include passport numbers, payment details or other sensitive information.</p>
           </form>
         </>:<>
           <span className="eyebrow">PLEASE CHECK BEFORE CONTINUING</span><h2 id="enquiry-title">Review your enquiry.</h2><p className="modal-sub">Make sure the details are correct. No booking or payment is being made at this stage.</p>
