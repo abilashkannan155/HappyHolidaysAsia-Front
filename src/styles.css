@@ -2327,3 +2327,31 @@ a, button { touch-action: manipulation; }
 .disha-budget-breakdown .disha-budget-heading>span{padding:5px 8px;border-radius:99px;background:#edf3e9;color:#4c704e;font-size:9px;font-weight:800}
 .disha-budget-breakdown .disha-budget-row-copy b{font-size:10px;font-variant-numeric:tabular-nums}
 @media(max-width:520px){.disha-budget-controls{grid-template-columns:1fr}.disha-budget-totals>div{padding:10px}.disha-budget-totals strong{font-size:17px}}
+
+
+/* Disha budget fit and optimisation guidance */
+.disha-budget-optimiser{margin:16px 0;padding:14px;border:1px solid #e2eae0;border-radius:12px;background:#f9fbf8}
+.disha-budget-optimiser-heading{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.disha-budget-optimiser-heading>div{display:grid;gap:3px}
+.disha-budget-optimiser-heading strong{font-size:11px;color:#294332}
+.disha-budget-optimiser-heading small,.disha-budget-fit-note{font-size:9px;color:#77867a}
+.disha-budget-fit{flex:none;padding:5px 8px;border-radius:99px;font-size:8px;font-weight:800}
+.disha-budget-fit.fit-within{background:#e7f2e6;color:#376343}
+.disha-budget-fit.fit-below{background:#fff1e3;color:#98602b}
+.disha-budget-fit.fit-above{background:#eaf0f6;color:#4d657e}
+.disha-budget-fit.fit-flexible{background:#edf0ec;color:#647267}
+.disha-budget-fit-note{line-height:1.55;margin:9px 0 12px}
+.disha-budget-scenario-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.disha-budget-scenario-options button{display:grid;align-content:start;gap:4px;min-width:0;padding:9px;border:1px solid #e0e8df;border-radius:9px;background:#fff;text-align:left;cursor:pointer}
+.disha-budget-scenario-options button.is-selected{border-color:#729477;background:#eff6ed;box-shadow:inset 0 0 0 1px #729477}
+.disha-budget-scenario-options button:focus-visible{outline:2px solid #527e5d;outline-offset:2px}
+.disha-budget-scenario-options strong{font-size:9px;color:#304a37}
+.disha-budget-scenario-options small{font-size:8px;line-height:1.45;color:#78877b}
+.disha-budget-ideas{display:grid;gap:8px;margin-top:12px}
+.disha-budget-ideas article{display:grid;grid-template-columns:25px minmax(0,1fr);gap:8px;padding:9px;border:1px solid #e7ece5;border-radius:9px;background:#fff}
+.disha-budget-ideas article>span{font-size:9px;font-weight:800;color:#a06f52}
+.disha-budget-ideas article>div{min-width:0}
+.disha-budget-ideas strong{font-size:9px;color:#314637}
+.disha-budget-ideas p{margin:3px 0;font-size:9px;line-height:1.5;color:#637267}
+.disha-budget-ideas small{font-size:8px;line-height:1.45;color:#879188}
+@media(max-width:520px){.disha-budget-optimiser{padding:11px}.disha-budget-scenario-options{grid-template-columns:1fr}.disha-budget-scenario-options button{padding:10px}.disha-budget-optimiser-heading{align-items:flex-start;flex-direction:column}}
