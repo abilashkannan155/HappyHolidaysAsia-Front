@@ -195,7 +195,8 @@ export default function DishaAssistant({ onTour, onNavigate, onEnquire, initialC
     if(!startDate||!endDate||!routeStops.length)return;
     const start=Date.parse(startDate+"T00:00:00Z"),end=Date.parse(endDate+"T00:00:00Z");
     const totalDays=Math.round((end-start)/86400000)+1;
-    if(!Number.isFinite(totalDays)||totalDays<1){setDraftStorageMessage("Choose a valid return date after your departure date.");return;}\n    if(totalDays<routeStops.length){setDraftStorageMessage("Your date window has fewer days than destination stops. Extend the dates or remove a stop before fitting the route.");return;}
+    if(!Number.isFinite(totalDays)||totalDays<1){setDraftStorageMessage("Choose a valid return date after your departure date.");return;}
+    if(totalDays<routeStops.length){setDraftStorageMessage("Your date window has fewer days than destination stops. Extend the dates or remove a stop before fitting the route.");return;}
     const weights=routeStops.map(stop=>Math.max(1,Number(stop.days)||1));
     const weightTotal=weights.reduce((sum,value)=>sum+value,0);
     const exact=weights.map(weight=>totalDays*weight/weightTotal);
