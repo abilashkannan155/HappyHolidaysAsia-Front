@@ -7,7 +7,9 @@ import { getPublicDestinations, getPublicTours, type PublicDestination, type Tou
 
 export function DestinationsPage({ onNavigate }: { onNavigate: (view: string) => void }) {
   const [query,setQuery]=useState("");
-  const [country,setCountry]=useState("All regions");
+  const [country,setCountry]=useState("All countries");
+  const [region,setRegion]=useState("All Asia");
+  const [sort,setSort]=useState<"featured"|"az"|"journeys">("featured");
   const [items,setItems]=useState<PublicDestination[]>(demoDestinations);
   const [loading,setLoading]=useState(true);
   const [source,setSource]=useState<"api"|"demo">("demo");
@@ -18,19 +20,25 @@ export function DestinationsPage({ onNavigate }: { onNavigate: (view: string) =>
       .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
     return ()=>controller.abort();
   },[]);
-  const regions=useMemo(()=>["All regions",...Array.from(new Set(items.map(d=>d.country)))], [items]);
-  const filtered=items.filter(d=>(country==="All regions"||d.country===country)&&[d.name,d.country,d.note].join(" ").toLowerCase().includes(query.toLowerCase()));
+  const countries=useMemo(()=>["All countries",...Array.from(new Set(items.map(d=>d.country))).sort((a,b)=>a.localeCompare(b))], [items]);
+  const regionForCountry=(value:string)=>value==="India"||value==="Nepal"?"South Asia":value==="Indonesia"?"Southeast Asia":value==="Japan"?"East Asia":"Other Asia";
+  const regionOptions=["All Asia","South Asia","Southeast Asia","East Asia","Other Asia"];
   const totalPackages=(name:string,countryName:string)=>tours.filter(t=>t.location.toLowerCase().includes(name.toLowerCase())||t.country.toLowerCase()===countryName.toLowerCase()).length;
+  const filtered=items.filter(d=>(country==="All countries"||d.country===country)&&(region==="All Asia"||regionForCountry(d.country)===region)&&[d.name,d.country,d.note].join(" ").toLowerCase().includes(query.trim().toLowerCase()));
+  const sorted=[...filtered].sort((a,b)=>sort==="az"?a.name.localeCompare(b.name):sort==="journeys"?totalPackages(b.name,b.country)-totalPackages(a.name,a.country):items.indexOf(a)-items.indexOf(b));
+  const clearFilters=()=>{setQuery("");setCountry("All countries");setRegion("All Asia");setSort("featured");};
   return <main className="inner-page page-wrap destination-discovery">
     <div className="page-intro"><span className="eyebrow">GO WHERE YOU FEEL CALLED</span><h1>Find a place that feels like yours.</h1><p>Start with a destination. Discover the journeys, experiences and ways to travel that make it special.</p></div>
     <section className="destination-discovery-toolbar" aria-label="Find destinations">
       <label className="destination-search"><MagnifyingGlass/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search places, countries or experiences" aria-label="Search destinations"/>{query&&<button type="button" onClick={()=>setQuery("")} aria-label="Clear destination search"><X/></button>}</label>
-      <div className="destination-regions" aria-label="Filter destinations by country">{regions.map(region=><button type="button" key={region} className={country===region?"active":""} aria-pressed={country===region} onClick={()=>setCountry(region)}>{region}</button>)}</div>
+      <label className="destination-country-select"><span>Country</span><select value={country} onChange={e=>setCountry(e.target.value)}>{countries.map(value=><option key={value}>{value}</option>)}</select></label>
     </section>
-    <div className="destination-results-meta"><span>{loading?"Loading destinations…":`${filtered.length} destinations`}</span><span>{source==="demo"?"Preview content":"Published destinations"}</span></div>
-    {filtered.length?<div className="destination-discovery-grid">{filtered.map((d,i)=><button className={i===0&&!query&&country==="All regions"?"destination-featured":""} key={d.name} onClick={()=>onNavigate("destination:"+d.name)}>
-      <img src={d.image} alt={d.name+" — "+d.note} loading="lazy"/><span className="destination-card-shade"/><span className="destination-card-copy"><small>{d.country} · {totalPackages(d.name,d.country)} sample journeys</small><strong>{d.name}</strong><em>{d.note}</em><b>Explore destination <ArrowUpRight/></b></span>
-    </button>)}</div>:<div className="empty-state"><MagnifyingGlass size={32}/><h3>No destinations match</h3><p>Try another place or clear your filters.</p><button className="btn btn-dark" onClick={()=>{setQuery("");setCountry("All regions")}}>Clear search</button></div>}
+    <section className="destination-region-explorer" aria-label="Explore Asian regions"><div><span className="eyebrow">EXPLORE BY REGION</span><p>Begin with a part of Asia, then narrow your search.</p></div><div className="destination-region-chips">{regionOptions.map(value=><button type="button" key={value} className={region===value?"active":""} aria-pressed={region===value} onClick={()=>{setRegion(value);setCountry("All countries");}}>{value}</button>)}</div></section>
+    <div className="destination-results-meta"><span>{loading?"Loading destinations…":`${filtered.length} of ${items.length} destinations`}</span><label className="destination-sort">Sort <select value={sort} onChange={e=>setSort(e.target.value as typeof sort)}><option value="featured">Featured</option><option value="az">Name A–Z</option><option value="journeys">Most sample journeys</option></select></label><span>{source==="demo"?"Preview content":"Published destinations"}</span></div>
+    {sorted.length?<div className="destination-discovery-grid">{sorted.map((d,i)=><button className={i===0&&sort==="featured"&&!query&&country==="All countries"&&region==="All Asia"?"destination-featured":""} key={d.name} onClick={()=>onNavigate("destination:"+d.name)}>
+      <img src={d.image} alt={d.name+" — "+d.note} loading="lazy"/><span className="destination-card-shade"/><span className="destination-card-copy"><small>{regionForCountry(d.country)} · {d.country} · {totalPackages(d.name,d.country)} sample journeys</small><strong>{d.name}</strong><em>{d.note}</em><b>Explore destination <ArrowUpRight/></b></span>
+    </button>)}</div>:<div className="empty-state"><MagnifyingGlass size={32}/><h3>No destinations match</h3><p>Try another region or clear your search filters.</p><button className="btn btn-dark" onClick={clearFilters}>Clear filters</button></div>}
+    <section className="destination-discovery-cta"><div><span className="eyebrow">YOUR NEXT CHAPTER</span><h2>One region. A thousand ways to experience it.</h2><p>From culture and cuisine to open roads and quiet coastlines, discover a travel style that feels like yours.</p></div><button className="btn btn-dark" onClick={()=>onNavigate("categories")}>Explore travel experiences <ArrowUpRight/></button></section>
     <section className="destination-planner"><div><span className="eyebrow">NOT SURE WHERE TO BEGIN?</span><h2>Tell us the kind of trip you have in mind.</h2><p>Share your dates, interests and budget. Our team can suggest destinations and shape a route around you.</p></div><button className="btn btn-dark" onClick={()=>onNavigate("custom")}>Plan a custom journey <ArrowUpRight/></button></section>
   </main>;
 }
