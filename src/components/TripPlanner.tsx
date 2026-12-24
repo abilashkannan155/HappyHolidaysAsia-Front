@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, CalendarBlank, MapPin, Plus, Sparkle, Trash } from "@phosphor-icons/react";
+import { ArrowDown, ArrowRight, ArrowUp, CalendarBlank, MapPin, Plus, Sparkle, Trash } from "@phosphor-icons/react";
 import { destinations } from "../data";
 
 type Props = { onPlanWithDisha: (context: Record<string,string>) => void; onNavigate: (view:string) => void };
