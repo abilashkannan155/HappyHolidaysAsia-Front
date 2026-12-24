@@ -1939,3 +1939,8 @@ body { color:var(--ink); background:var(--canvas); }
 .matchmaker-compare-table tbody th{width:150px;color:#77736b;font-weight:600}
 .matchmaker-compare-table tbody td{color:#38342e}
 .matchmaker-compare-panel>small{display:block;margin-top:12px;line-height:1.5}
+
+
+.matchmaker-compare-heading{flex-wrap:wrap}
+.matchmaker-discuss{display:inline-flex;align-items:center;gap:6px;margin-top:10px;padding:10px 14px;border:0;border-radius:999px;background:#292722;color:#fff;font:inherit;font-size:11px;cursor:pointer}
+.matchmaker-discuss:hover{background:#51483c}
