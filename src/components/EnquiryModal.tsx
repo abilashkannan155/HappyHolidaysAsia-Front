@@ -30,7 +30,8 @@ export default function EnquiryModal({ tour, initialBrief, onClose, onSubmit }: 
   const [errors,setErrors]=useState<string[]>([]);
   const [submitting,setSubmitting]=useState(false);
   const [submitError,setSubmitError]=useState("");
-  const [reference,setReference]=useState<string>();\n  const [submissionSource,setSubmissionSource]=useState<"api"|"demo">("api");
+  const [reference,setReference]=useState<string>();
+  const [submissionSource,setSubmissionSource]=useState<"api"|"demo">("api");
   const update=(key:keyof typeof form,value:string)=>setForm(old=>({...old,[key]:value}));
   const today=new Date().toLocaleDateString("en-CA");
   const validate=(event:FormEvent<HTMLFormElement>)=>{
