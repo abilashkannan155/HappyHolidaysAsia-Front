@@ -2414,3 +2414,83 @@ a, button { touch-action: manipulation; }
     margin-inline: -20px;
   }
 }
+
+/* WCAG contrast corrections for the homepage editorial sections. */
+.pathways-intro > .eyebrow,
+.category-section > .section-heading .eyebrow,
+.featured-section > .page-wrap > .section-heading .eyebrow,
+.journey-carousel-heading .eyebrow { color: #536258; }
+.pathways-intro > p,
+.featured-section > .page-wrap > .section-heading p,
+.journey-carousel-heading p { color: #4f5d54; }
+.lux-proof-inner > span { color: #625d53; }
+.lux-proof-inner p b, p > b { color: #51452f; }
+
+/* Accessible contrast for the compact journey-card metadata. */
+.journey-carousel-section .tour-meta { color: #536158; }
+.journey-carousel-section .tour-meta span:last-child { color: #6f5123; }
+.journey-carousel-section .tour-route-stops span { color: #536158; }
+.journey-carousel-section .tour-route-stops .route-end { color: #34483d; }
+.journey-carousel-section .tour-card-section-label { color: #5b6258; }
+.journey-carousel-section .tour-card-departure small { color: #5d665e; }
+
+/* Additional WCAG AA text contrast corrections across public discovery pages. */
+.brand-copy small { color: #56645b; }
+.journey-carousel-foot { color: #536158; }
+.offer-copy > .eyebrow { color: #536258; }
+.offer-copy > p { color: #4f5d54; }
+.offer-price del { color: #62685f; }
+.countdown-label, .countdown-units small { color: #536158; }
+.destination-overview .eyebrow,
+.destination-guide-lead > .eyebrow,
+.destination-intelligence-heading > .eyebrow,
+.destination-season-panel .eyebrow { color: #536258; }
+.destination-guide-notes article > span { color: #75552e; }
+.experience-hero > div:first-child > .eyebrow,
+.experience-details > div > .eyebrow { color: #536258; }
+.experience-points b { color: #526b57; }
+.experience-points p { color: #4f5d54; }
+.trip-planner-section-head p,
+.trip-planner-empty span,
+.trip-planner-form-grid small,
+.trip-planner-preview > p,
+.trip-planner-preview-top > .eyebrow { color: #536158; }
+
+/* Remaining contrast refinements on the homepage and destination guide. */
+.destination-section .section-heading .eyebrow,
+.partner-copy > .eyebrow,
+.newsletter-inner > div > .eyebrow,
+.destination-overview .eyebrow,
+.destination-guide-lead > .eyebrow,
+.destination-essentials-title > .eyebrow,
+#destination-gallery .section-heading .eyebrow,
+#destination-highlights .section-heading .eyebrow { color: #536258; }
+.partner-stamp { background: #a8442e; }
+.newsletter-inner p,
+.destination-season-panel > div:first-child > p { color: #4f5d54; }
+.newsletter-inner form > small { color: #536158; }
+.btn-coral { background: #a8442e; color: #fff; }
+.btn-coral:hover { background: #873725; }
+.destination-detail-page .tour-meta { color: #536158; }
+.destination-detail-page .tour-meta span:last-child { color: #6f5123; }
+.destination-detail-page .tour-meta small { color: #536158; }
+
+/* Inner-page section labels and itinerary preview metadata meet readable contrast. */
+main.inner-page .eyebrow,
+main.inner-page .section-heading .eyebrow { color: #536258; }
+.trip-planner-preview-route article > span { color: #75513c; }
+.trip-planner-preview-route article div small { color: #536158; }
+
+.destination-detail-page .tour-route-stops span { color: #536158; }
+.destination-detail-page .tour-route-stops .route-end { color: #34483d; }
+.destination-detail-page .tour-card-section-label { color: #5b6258; }
+.destination-detail-page .tour-card-departure small { color: #5d665e; }
+
+.trip-planner-preview-foot > span { color: #536158; }
+.trip-planner-disclaimer { color: #536158; }
+.trip-planner-bottom > div > p { color: #4f5d54; }
+
+#destination-journeys > p,
+.destination-results-meta > span,
+.destination-category-filter > span,
+.empty-state > p { color: #4f5d54; }
