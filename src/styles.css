@@ -2474,3 +2474,9 @@ a, button { touch-action: manipulation; }
 .destination-detail-page .tour-meta { color: #536158; }
 .destination-detail-page .tour-meta span:last-child { color: #6f5123; }
 .destination-detail-page .tour-meta small { color: #536158; }
+
+/* Inner-page section labels and itinerary preview metadata meet readable contrast. */
+main.inner-page .eyebrow,
+main.inner-page .section-heading .eyebrow { color: #536258; }
+.trip-planner-preview-route article > span { color: #75513c; }
+.trip-planner-preview-route article div small { color: #536158; }
