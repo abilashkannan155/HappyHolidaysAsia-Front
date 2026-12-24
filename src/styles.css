@@ -1538,3 +1538,10 @@ body { color:var(--ink); background:var(--canvas); }
 .tour-date-selection-footnote{color:#90968e;font-size:9px;line-height:1.6}
 @media(max-width:800px){.tour-calendar-layout{grid-template-columns:1fr}.tour-date-summary{gap:14px}}
 @media(max-width:480px){.tour-calendar-card{padding:17px 12px}.tour-calendar-grid{gap:4px}.tour-calendar-grid>button,.tour-calendar-grid>span{min-height:37px;font-size:10px}.tour-calendar-head strong{font-size:19px}.tour-date-summary{padding:20px 16px}}
+
+.form-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.form-three label{min-width:0}
+.enquiry-review-card>div>span{display:block;color:#858d84;font-size:10px;margin-bottom:4px}
+.enquiry-review-card>div>strong{display:block;overflow-wrap:anywhere;color:#34473c;font-size:12px}
+.enquiry-review-card>div{padding:10px 0;border-bottom:1px solid #e9ebe5}
+@media(max-width:620px){.form-three{grid-template-columns:1fr 1fr;gap:10px}.form-three label:last-child{grid-column:1/-1}}
