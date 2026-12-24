@@ -2070,3 +2070,5 @@ a, button { touch-action: manipulation; }
 .global-search-disha{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 17px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:background .2s ease,transform .2s ease}
 .global-search-disha:hover{background:rgba(255,255,255,.24);transform:translateY(-1px)}
 @media(max-width:720px){.global-search-disha{width:100%;min-height:44px}}
+
+.detail-disha-cta{margin-top:9px}
