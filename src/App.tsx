@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { WhatsappLogo, ArrowUp, CheckCircle, X } from "@phosphor-icons/react";
+import { ArrowUp, CheckCircle, X } from "@phosphor-icons/react";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
@@ -7,6 +7,7 @@ import ToursPage from "./pages/ToursPage";
 import DetailPage from "./pages/DetailPage";
 import TravelHistoryPage from "./pages/TravelHistoryPage";
 import EnquiryModal, { type EnquiryPayload } from "./components/EnquiryModal";
+import DishaAssistant from "./components/DishaAssistant";
 import type { Tour } from "./data";
 import { submitPublicBookingEnquiry } from "./services/contentService";
 import AdminPage from "./pages/AdminPage";
@@ -85,7 +86,7 @@ export default function App() {
       <Header locale={locale} setLocale={setLocale} onNavigate={navigate} />
       {page}
       <Footer locale={locale} onNavigate={navigate} />
-      <a className="floating-whatsapp" href="https://wa.me/910000000000" target="_blank" rel="noreferrer" aria-label="WhatsApp contact placeholder, update number before launch"><WhatsappLogo size={25} /><span>WhatsApp setup pending</span></a>
+      {view !== "admin" && <DishaAssistant onTour={openTour} onNavigate={navigate} />}
       <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></button>
       {enquiry.open && <EnquiryModal tour={enquiry.tour} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} />}
       {partnerDialog && (
