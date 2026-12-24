@@ -1,6 +1,7 @@
 import { FormEvent, useState } from "react";
 import { X, CheckCircle, WhatsappLogo, ArrowLeft, ArrowRight, CalendarBlank, UsersThree, MapPin } from "@phosphor-icons/react";
 import type { Tour } from "../data";
+import { formatTripBrief, type TripBrief } from "../types/tripBrief";
 
 export type EnquiryPayload = {
   name: string;
@@ -19,12 +20,12 @@ export type EnquiryPayload = {
 
 export default function EnquiryModal({ tour, initialBrief, onClose, onSubmit }: {
   tour?: Tour | null;
-  initialBrief?: string;
+  initialBrief?: TripBrief;
   onClose: () => void;
   onSubmit: (payload: EnquiryPayload) => Promise<{ reference?: string }>;
 }) {
   const [step,setStep]=useState<"details"|"review"|"sent">("details");
-  const [form,setForm]=useState({name:"",email:"",phone:"",travelDate:tour?.preferredTravelDate ?? "",adults:tour?.preferredTravellers ?? "2",children:"0",rooms:"1",roomPreference:"Any suitable option",budget:"Not decided",message:initialBrief ?? ""});
+  const [form,setForm]=useState({name:"",email:"",phone:"",travelDate:tour?.preferredTravelDate ?? "",adults:tour?.preferredTravellers ?? "2",children:"0",rooms:"1",roomPreference:"Any suitable option",budget:"Not decided",message:initialBrief ? formatTripBrief(initialBrief) : ""});
   const [consented,setConsented]=useState(false);
   const [errors,setErrors]=useState<string[]>([]);
   const [submitting,setSubmitting]=useState(false);
@@ -61,7 +62,7 @@ export default function EnquiryModal({ tour, initialBrief, onClose, onSubmit }: 
           <span className="eyebrow">LET'S PLAN SOMETHING GOOD</span><h2 id="enquiry-title">Start with the details.</h2>
           <p className="modal-sub">{tour?"Enquire about "+tour.title+".":"Tell our travel team a little about the journey you have in mind."}</p>
           {tour&&<div className="enquiry-tour-summary"><img src={tour.image} alt={tour.imageAlt}/><div><strong>{tour.title}</strong><span><MapPin/> {tour.location}</span><b>From ₹{tour.price.toLocaleString("en-IN")} / person</b></div></div>}
-          <form onSubmit={validate} className="enquiry-form" noValidate>
+          {initialBrief&&<section className="enquiry-trip-brief" aria-label="Trip planning summary"><div><span className="eyebrow">YOUR TRIP BRIEF</span><strong>{initialBrief.destination||"Destination to be discussed"}</strong></div><div className="enquiry-trip-brief-grid"><span>Traveller type<strong>{initialBrief.travellerType}</strong></span><span>Travel style<strong>{initialBrief.travelStyle}</strong></span><span>Travellers<strong>{initialBrief.adults} adults · {initialBrief.children} children</strong></span><span>Duration<strong>{initialBrief.duration}</strong></span><span>Interests<strong>{initialBrief.interests}</strong></span><span>Budget<strong>{initialBrief.budget}</strong></span><span>Travel period<strong>{initialBrief.travelPeriod}</strong></span></div>{initialBrief.route.length>0&&<p><b>Route:</b> {initialBrief.route.map(stop=>stop.destination+" ("+stop.days+" days)").join(" → ")}</p>}<p className="enquiry-privacy-note">The full brief is copied into Additional notes below, where you can edit it.</p></section>}<form onSubmit={validate} className="enquiry-form" noValidate>
             <label>Your name<input required value={form.name} onChange={e=>update("name",e.target.value)} placeholder="Full name" autoComplete="name"/></label>
             <div className="form-two"><label>Email address<input required type="email" value={form.email} onChange={e=>update("email",e.target.value)} placeholder="you@example.com" autoComplete="email"/></label><label>Phone / WhatsApp<input required type="tel" value={form.phone} onChange={e=>update("phone",e.target.value)} placeholder="+91 phone number" autoComplete="tel"/></label></div>
             <div className="form-two"><label>Preferred travel date<input type="date" min={today} value={form.travelDate} onChange={e=>update("travelDate",e.target.value)}/></label><label>Adults<select value={form.adults} onChange={e=>update("adults",e.target.value)}>{Array.from({length:20},(_,i)=><option key={i+1} value={String(i+1)}>{i+1} {i===0?"adult":"adults"}</option>)}</select></label></div>
