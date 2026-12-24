@@ -52,8 +52,8 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
           <div className="global-hero-bottom">
             <div className="global-search-panel">
               <label><MapPin size={19}/><span>Where to?</span><input value={destinationQuery} onChange={e=>setDestinationQuery(e.target.value)} placeholder="Europe, Japan, Vietnam…"/></label>
-              <label><UserCircleIcon/><select value={travellerType} onChange={e=>setTravellerType(e.target.value)}><option>Couples & friends</option><option>Family</option><option>Solo traveller</option><option>Group / institution</option></select></label>
-              <label><CalendarIcon/><select value={travelWhen} onChange={e=>setTravelWhen(e.target.value)}><option>Any time</option><option>Next 3 months</option><option>Apr – Jun</option><option>Jul – Sep</option><option>Oct – Dec</option></select></label>
+              <label><UserCircleIcon/><select aria-label="Traveller type" value={travellerType} onChange={e=>setTravellerType(e.target.value)}><option>Couples & friends</option><option>Family</option><option>Solo traveller</option><option>Group / institution</option></select></label>
+              <label><CalendarIcon/><select aria-label="Travel period" value={travelWhen} onChange={e=>setTravelWhen(e.target.value)}><option>Any time</option><option>Next 3 months</option><option>Apr – Jun</option><option>Jul – Sep</option><option>Oct – Dec</option></select></label>
               <button onClick={()=>onSearch({ destination: destinationQuery.trim(), traveller: travellerType, when: travelWhen })}><Compass size={18}/> Search</button><button className="global-search-disha" onClick={()=>onPlanWithDisha({destination:destinationQuery.trim(),traveller:travellerType,when:travelWhen})}>Plan with Disha <ArrowUpRight size={16}/></button>
             </div>
             <div className="global-seasonal">
