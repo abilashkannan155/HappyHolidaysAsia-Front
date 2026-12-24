@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("Disha updates traveller, budget and date preferences from a natural-language message", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Open Disha AI travel planner" }).click();
+  await page.getByRole("button", { name: /Ask Disha AI/i }).click();
   const panel = page.locator(".disha-panel");
   const message = panel.getByRole("textbox", { name: "Message Disha" });
   await message.fill("We are 4 adults and 2 children, a family trip for 5 days, budget ₹50,000 per person, from 2027-03-10 to 2027-03-16");
