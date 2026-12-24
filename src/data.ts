@@ -26,6 +26,8 @@ export type Tour = {
   includes: string[];
   /** Optional property details supplied only when verified for this tour. */
   accommodation?: { name: string; location: string; category: string; roomType: string; image: string; imageAlt: string; description: string }[];
+  /** Optional transport legs; add only when the route and estimates are confirmed. */
+  transport?: { from: string; to: string; mode: "flight" | "road" | "rail" | "boat" | "motorcycle" | "walk"; distance?: string; duration?: string; note?: string }[];
   /** Temporary client-side enquiry prefill; not part of published tour data. */
   preferredTravelDate?: string;
   preferredTravellers?: string;
