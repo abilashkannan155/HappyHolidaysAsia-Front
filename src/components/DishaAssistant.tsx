@@ -4,7 +4,7 @@ import { destinations, tours, type Tour } from "../data";
 
 type Props = { onTour: (tour: Tour) => void; onNavigate: (view: string) => void };
 type Message = { role: "disha" | "traveller"; text: string };
-const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || "").replace(/\D/g, "");
+const whatsappNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || "919895210343").replace(/\D/g, "");
 
 export default function DishaAssistant({ onTour, onNavigate }: Props) {
   const [open,setOpen]=useState(false);
@@ -71,7 +71,7 @@ export default function DishaAssistant({ onTour, onNavigate }: Props) {
           {matches!==null&&<div className="disha-matches"><div className="disha-match-heading"><strong>{matches.length?"Suggested sample journeys":"No exact catalogue match"}</strong><button onClick={reset}>Reset</button></div>{matches.length?matches.map(t=><article key={t.id} className="disha-match-card"><img src={t.image} alt={t.imageAlt}/><div><strong>{t.title}</strong><small>{t.location} · {t.duration}</small><b>₹{t.price.toLocaleString("en-IN")} / person</b><button onClick={()=>{onTour(t);setOpen(false);}}>View journey <ArrowRight size={14}/></button></div></article>):<p className="disha-no-match">Try a flexible budget or request a custom itinerary.</p>}</div>}
         </div>
         <form className="disha-composer" onSubmit={e=>{e.preventDefault();send(question);}}><input value={question} onChange={e=>setQuestion(e.target.value)} placeholder="Ask Disha anything about your trip…" aria-label="Message Disha"/><button type="submit" disabled={!question.trim()} aria-label="Send message"><PaperPlaneTilt size={18}/></button></form>
-        <div className="disha-footer-actions"><button onClick={()=>{onNavigate("custom");setOpen(false);}}><Airplane size={16}/> Custom trip enquiry</button>{waUrl?<a href={waUrl} target="_blank" rel="noreferrer"><WhatsappLogo size={17}/> Talk to a person</a>:<span title="Set VITE_WHATSAPP_NUMBER in .env before launch"><WhatsappLogo size={17}/> WhatsApp number setup pending</span>}</div>
+        <div className="disha-footer-actions"><button onClick={()=>{onNavigate("custom");setOpen(false);}}><Airplane size={16}/> Custom trip enquiry</button>{waUrl?<a href={waUrl} target="_blank" rel="noreferrer"><WhatsappLogo size={17}/> Talk to a person</a>:<a href={"https://wa.me/919895210343?text="+waText} target="_blank" rel="noreferrer"><WhatsappLogo size={17}/> Talk to a person</a>}</div>
         <p className="disha-disclaimer">Disha uses the current demo travel catalogue. It does not confirm live prices, availability, bookings, visa rules or payments.</p>
       </>}
     </section>}
