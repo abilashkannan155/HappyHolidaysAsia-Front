@@ -23,6 +23,8 @@ function isMediaAsset(value: unknown): value is MediaAsset {
     && typeof value.id === "string"
     && typeof value.url === "string"
     && typeof value.altText === "string"
+    && (value.videoUrl === undefined || typeof value.videoUrl === "string")
+    && (value.posterUrl === undefined || typeof value.posterUrl === "string")
     && ["hero", "category", "destination", "tour"].includes(String(value.role));
 }
 
