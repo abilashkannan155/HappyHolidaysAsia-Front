@@ -8,7 +8,7 @@ export default function TourCard({ tour, onOpen, comparing = false, onCompare }:
       <img className="tour-image" src={tour.image} alt={tour.imageAlt} loading="lazy"/>
       {tour.tag && <span className="image-tag">{tour.tag}</span>}
       <span className="image-arrow"><ArrowUpRight size={19}/></span>
-      {onCompare && <span role="presentation" className="tour-compare-control" onClick={event => { event.stopPropagation(); onCompare(tour); }} onKeyDown={event => { if(event.key==="Enter"||event.key===" "){event.preventDefault();event.stopPropagation();onCompare(tour);} }} tabIndex={0} aria-label={comparing ? "Remove from comparison" : "Add to comparison"} aria-pressed={comparing}><Scales/>{comparing ? "Added" : "Compare"}</span>
+      {onCompare && <span role="presentation" className="tour-compare-control" onClick={event => { event.stopPropagation(); onCompare(tour); }} onKeyDown={event => { if(event.key==="Enter"||event.key===" "){event.preventDefault();event.stopPropagation();onCompare(tour);} }} tabIndex={0} aria-label={comparing ? "Remove from comparison" : "Add to comparison"} aria-pressed={comparing}><Scales/>{comparing ? "Added" : "Compare"}</span>}
       <span className="tour-image-caption"><small>{tour.country} · {tour.category}</small><strong>{tour.title}</strong><em>{tour.duration}</em></span>
     </button>
     <div className="tour-info">
