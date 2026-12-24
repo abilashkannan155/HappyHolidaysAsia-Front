@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1800 1000" fill="none">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#13212a"/><stop offset="1" stop-color="#06111b"/></radialGradient>
+ <linearGradient id="gold" x1="250" y1="180" x2="1510" y2="830" gradientUnits="userSpaceOnUse"><stop stop-color="#8b5b20"/><stop offset=".48" stop-color="#ffd47b"/><stop offset="1" stop-color="#a66b27"/></linearGradient>
+ <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#c58a3c" opacity=".22"/></pattern>
+</defs>
+<rect width="1800" height="1000" fill="url(#bg)"/>
+<g opacity=".82" stroke="url(#gold)" stroke-width="2.2" fill="url(#dots)" stroke-linejoin="round">
+<path d="M178 258 213 214 279 189 326 154 393 151 437 174 493 164 534 198 579 202 612 245 589 277 548 289 528 325 493 331 468 369 434 380 418 424 382 432 355 403 319 394 294 360 260 352 239 319 203 310Z"/>
+<path d="m415 438 42 15 32 43-9 44-28 27-12 60-37 57-20 71-29 36-20-49 5-57-22-50 10-59 31-57Z"/>
+<path d="m720 192 48-36 61 9 30 30 58-5 31 33 64 7 43 37-15 35-56 4-32 32-52-5-34 31-52-9-27-42-45-14-34-43Z"/>
+<path d="m812 365 45-34 63 9 38 33 31 58-10 64-36 31-22 58-42 57-31 81-35 65-32-33 4-69-30-61 12-68-17-55 23-60Z"/>
+<path d="m972 270 38-35 63 10 41 29 34-8 44 35 61 5 33 37 68-5 39 39 51 3 26 47-37 37-64-4-41 28-52-12-44 24-52-11-38-35-54 1-37-39-55 4-43-38-52-6-18-48Z"/>
+<path d="m1247 502 42-27 51 20 44 39 39 8 39 49-23 42-51 6-31 38-43-22-28-45-45-20-20-48Z"/>
+<path d="m1462 728 51-31 55 12 34 39-12 56-41 36-58-13-42-39Z"/>
+<path d="m1660 842 38-21 38 19-11 43-43 16-30-23Z"/>
+</g>
+<g stroke="#eebc65" stroke-width="3" opacity=".9" filter="url(#glow)">
+<path d="M914 360 Q730 145 520 286"/><path d="M914 360 Q1090 190 1280 310"/><path d="M914 360 Q1180 385 1460 500"/><path d="M914 360 Q980 565 1120 700"/><path d="M914 360 Q750 520 650 750"/><path d="M914 360 Q1060 600 1510 790"/>
+</g>
+<g fill="#ffdb91" filter="url(#glow)">
+<circle cx="914" cy="360" r="9"/><circle cx="520" cy="286" r="6"/><circle cx="1280" cy="310" r="6"/><circle cx="1460" cy="500" r="6"/><circle cx="1120" cy="700" r="6"/><circle cx="650" cy="750" r="6"/><circle cx="1510" cy="790" r="6"/>
+</g>
+<g fill="#d49a4d" opacity=".28"><circle cx="914" cy="360" r="42"/><circle cx="520" cy="286" r="22"/><circle cx="1280" cy="310" r="22"/></g>
+</svg>
