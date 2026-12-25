@@ -50,6 +50,9 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
     "--hero-accent": heroSettings.heroAccentColor,
     "--hero-button": heroSettings.heroButtonColor,
   } as CSSProperties;
+  // Apply the saved demo palette to the hero and its descendants explicitly.
+  // CSS custom properties on the section remain the source of truth for theme overrides.
+
   useEffect(() => {
     const controller = new AbortController();
     getHomeContent(controller.signal).then(result => setHomeContent(result.content)).catch(() => undefined);
