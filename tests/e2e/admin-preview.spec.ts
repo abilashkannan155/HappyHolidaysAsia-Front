@@ -98,7 +98,7 @@ test("public homepage reads the admin hero content and colour palette", async ({
       heroStampBottom: "TRAVEL · DISCOVER · CONNECT",
       heroImageUrl: "",
       heroOverlayColor: "#24172f",
-      heroAccentColor: "#a9d5fb",
+      heroAccentColor: "#ff806b",
       heroButtonColor: "#245f98"
     }));
   });
