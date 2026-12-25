@@ -57,7 +57,7 @@ export default function Header({ locale, onNavigate }: Props) {
           <div ref={storiesRef} className={storiesOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"}>
             <button aria-haspopup="true" aria-expanded={storiesOpen} onClick={() => { setStoriesOpen(value => !value); setExperienceOpen(false); setAboutOpen(false); }}>{t.stories} <CaretDown size={14}/></button>
             <div className="dropdown-panel story-menu">
-              <button onClick={() => navigate("travel-history")}>{t.storyOfTravel} <span>↗</span></button>
+              <button onClick={() => { navigate("home"); window.setTimeout(() => document.getElementById("story-of-travel")?.scrollIntoView({ behavior: "smooth", block: "start" }), 250); }}>{t.storyOfTravel} <span>↗</span></button>
               <button onClick={() => navigate("journal")}>{t.travelJournal} <span>↗</span></button>
               <button onClick={() => navigate("gallery")}>{t.destinationGallery} <span>↗</span></button>
             </div>
