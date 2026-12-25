@@ -2698,3 +2698,8 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
 .home-travel-film-runtime{margin-top:20px;padding:7px 10px;border:1px solid #ffffff65;border-radius:30px;color:#fff;font-size:8px;font-weight:800;letter-spacing:.15em}
 .home-travel-film-caption{display:flex;justify-content:space-between;gap:12px;color:#776f68;font-size:8px;font-weight:800;letter-spacing:.13em}
 @media(max-width:600px){.home-travel-film-screen{aspect-ratio:4/5;min-height:300px}.home-travel-film-placeholder>strong{font-size:44px}.home-travel-film-caption{flex-direction:column}}
+
+/* WCAG AA contrast for the homepage travel-history editorial labels */
+.home-travel-film-caption{color:#51483f}
+.home-travel-story-rail button.active>span{color:#1d1720}
+.home-travel-story-footer>span{color:#51483f}
