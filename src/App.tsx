@@ -188,12 +188,12 @@ export default function App() {
     if (view === "gallery") return <GalleryPage onNavigate={navigate} />;
     if (view === "customer-login") return <AccountExperiencePage kind="traveller" />;
     if (view === "partner-login") return <AccountExperiencePage kind="partner" />;
-    if (view === "partner") return <PartnerPage onRegister={() => setPartnerDialog(true)} />;
-    if (view === "portal") return <PortalPage onEnquire={() => navigate("customer-login")} onPartner={() => navigate("partner-login")} />;
-    if (view === "about") return <AboutPage />;
-    if (view === "contact") return <ContactPage onEnquire={() => openEnquiry(null)} />;
-    if (view === "corporate") return <ServicePage kind="corporate" onEnquire={() => openEnquiry(null)} />;
-    if (view === "education") return <ServicePage kind="education" onEnquire={() => openEnquiry(null)} />;
+    if (view === "partner") return <PartnerPage locale={locale} onRegister={() => setPartnerDialog(true)} />;
+    if (view === "portal") return <PortalPage locale={locale} onEnquire={() => navigate("customer-login")} onPartner={() => navigate("partner-login")} />;
+    if (view === "about") return <AboutPage locale={locale} />;
+    if (view === "contact") return <ContactPage locale={locale} onEnquire={() => openEnquiry(null)} />;
+    if (view === "corporate") return <ServicePage locale={locale} kind="corporate" onEnquire={() => openEnquiry(null)} />;
+    if (view === "education") return <ServicePage locale={locale} kind="education" onEnquire={() => openEnquiry(null)} />;
     if (view === "privacy" || view === "terms") return <LegalPage kind={view} />;
     if (category) return <CategoryLandingPage category={category} onTour={openTour} onEnquire={() => navigate(({ "FIT":"fit-request","College IV":"college-request","School tours":"school-request","Pilgrimage":"pilgrimage-request","Strangers trips":"strangers-request","Bike tours":"bike-request","Custom trips":"custom" } as Record<string,string>)[category] ?? "custom")} />;
     if (destination) return <DestinationTours locale={locale} name={destination} onTour={openTour} onNavigate={navigate} onPlanWithDisha={(name) => { setDishaContext({ destination: name, when: "Flexible", source: "Destination guide" }); navigate("home"); }} />
