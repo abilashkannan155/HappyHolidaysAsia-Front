@@ -6,7 +6,7 @@ export default function TravelStoryHomeSection({onNavigate}:{onNavigate:(view:st
  const [items,setItems]=useState<TravelEra[]>([]);
  const [active,setActive]=useState("");
  const [filmUrl,setFilmUrl]=useState("");
- const [filmFailed,setFilmFailed]=useState(false);
+ 
  useEffect(()=>{
   const controller=new AbortController();
   getTravelTimeline(controller.signal).then(result=>{if(!controller.signal.aborted){setItems(result.items);setActive(result.items[0]?.id||"");setFilmUrl(result.filmUrl);}});
@@ -21,7 +21,7 @@ export default function TravelStoryHomeSection({onNavigate}:{onNavigate:(view:st
    <div className="home-travel-story-heading"><div><span className="eyebrow">A STORY THAT BEGAN BEFORE HOLIDAYS</span><h2>Before there were holidays,<br/><em>there were journeys.</em></h2><p>Travel did not begin with bookings or boarding passes. It began with people moving—for belonging, belief, trade, discovery and wonder. This is the story that every modern journey carries forward.</p></div><div className="home-travel-story-mark"><BookOpen size={25}/><span>THE HUMAN STORY OF TRAVEL</span><strong>01—12</strong></div></div>
    <div className="home-travel-film" aria-label="Cinematic story of human travel">
     <div className="home-travel-film-screen">
-     {filmUrl&&!filmFailed?<video controls playsInline preload="metadata" poster={items[0]?.image} aria-label="Cinematic film: the story of human travel" onError={()=>setFilmFailed(true)}><source src={filmUrl} type="video/mp4"/>Your browser does not support HTML video.</video>:<div className="home-travel-film-placeholder" style={{backgroundImage:"linear-gradient(90deg,#17131bd9,#17131b55),url("+selected.image+")"}}><span className="home-travel-film-kicker"><FilmSlate size={15}/> THE HAPPY HOLIDAYS ASIA ORIGINAL</span><strong>A journey through<br/><em>the story of us.</em></strong><p>{filmFailed?"The film could not be loaded. Please check the configured video URL.":"The cinematic film will appear here when its MP4 is connected. Explore the twelve chapters below in the meantime."}</p><span className="home-travel-film-runtime">{filmFailed?"VIDEO UNAVAILABLE":"CINEMATIC FILM · 60–90 SEC"}</span></div>}
+     {filmUrl?<video controls playsInline preload="metadata" poster={items[0]?.image} aria-label="Cinematic film: the story of human travel"><source src={filmUrl} type="video/mp4"/>Your browser does not support HTML video.</video>:<div className="home-travel-film-placeholder" style={{backgroundImage:"linear-gradient(90deg,#17131bd9,#17131b55),url("+selected.image+")"}}><span className="home-travel-film-kicker"><FilmSlate size={15}/> THE HAPPY HOLIDAYS ASIA ORIGINAL</span><strong>A journey through<br/><em>the story of us.</em></strong><p>The cinematic film will appear here when its MP4 is connected. Explore the twelve chapters below in the meantime.</p><span className="home-travel-film-runtime">CINEMATIC FILM · 60–90 SEC</span></div>}
     </div>
     <div className="home-travel-film-caption"><span>FROM THE FIRST HUMAN MIGRATIONS TO THE JOURNEYS WE MAKE TODAY</span><span>{filmUrl&&!filmFailed?"WATCH THE FILM":"THE STORY CONTINUES BELOW"}</span></div>
    </div>
