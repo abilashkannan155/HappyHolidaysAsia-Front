@@ -10,6 +10,22 @@ const UserCircleIcon = () => <Users size={19}/>;
 const CalendarIcon = () => <CalendarBlank size={19}/>;
 import { findHomeTour, getDemoHomeContent, getHomeContent } from "../services/contentService";
 
+type HeroSettings = {
+  heroTitle: string;
+  heroAccent: string;
+  heroKicker: string;
+  heroSeason: string;
+  heroDescription: string;
+  heroCta: string;
+  heroStampTop: string;
+  heroStampNumber: string;
+  heroStampBottom: string;
+  heroImageUrl: string;
+  heroOverlayColor: string;
+  heroAccentColor: string;
+  heroButtonColor: string;
+};
+
 export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanWithDisha }: { locale: string; onNavigate: (view: string) => void; onTour: (tour: Tour) => void; onSearch: (filters: { destination: string; traveller: string; when: string }) => void; onPlanWithDisha: (filters: { destination: string; traveller: string; when: string }) => void }) {
   const t = getTranslations(locale);
   const [homeContent, setHomeContent] = useState(getDemoHomeContent);
@@ -17,7 +33,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
   const [travellerType, setTravellerType] = useState("Couples & friends");
   const [travelWhen, setTravelWhen] = useState("Any time");
   const [destinationQuery, setDestinationQuery] = useState("");
-  const [heroSettings, setHeroSettings] = useState(() => {
+  const [heroSettings, setHeroSettings] = useState<HeroSettings>(() => {
     const defaults = { heroTitle:"See the world,", heroAccent:"one story at a time.", heroKicker:"CURATED JOURNEYS WORLDWIDE", heroSeason:"FEATURED JOURNEY · 2027", heroDescription:"Expertly crafted holidays across the world, with every detail thoughtfully taken care of.", heroCta:"See the journey", heroStampTop:"THE WORLD IS YOURS", heroStampNumber:"1758", heroStampBottom:"TRAVEL · DISCOVER · CONNECT", heroImageUrl:"", heroOverlayColor:"#24172f", heroAccentColor:"#ff806b", heroButtonColor:"#ff806b" };
     try { return { ...defaults, ...JSON.parse(window.localStorage.getItem("happy-holidays-asia:admin-homepage:v1") || "{}") }; } catch { return defaults; }
   });
