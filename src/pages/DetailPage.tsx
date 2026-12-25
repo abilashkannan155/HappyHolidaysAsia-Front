@@ -64,6 +64,6 @@ export default function DetailPage({locale="en",tour,onBack,onEnquire,onPlanWith
       <p className="detail-price-disclaimer">{t.detailPriceDisclaimer}</p>
     </aside></div>
     <section className="detail-bottom-cta"><div><span className="eyebrow">{t.detailMakeItYours}</span><h2>{t.detailTailoredTitle}</h2><p>{t.detailTailoredIntro}</p></div><button className="btn btn-dark" onClick={()=>onEnquire(current)}>{t.detailAskTailored} <ArrowUpRight/></button></section>
-    <div id="journey-dates-prices"><TourBookingExperience tour={current} onEnquire={onEnquire}/></div>
+    <div id="journey-dates-prices"><TourBookingExperience tour={current} locale={locale} onEnquire={onEnquire}/></div>
   </main>;
 }
