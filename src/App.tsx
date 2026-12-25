@@ -207,7 +207,7 @@ export default function App() {
       <Footer locale={locale} onNavigate={navigate} />
       {view !== "admin" && <Suspense fallback={null}><DishaAssistant locale={locale} onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} initialContext={dishaContext} /></Suspense>}
       <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></button>
-      {enquiry.open && <Suspense fallback={null}><EnquiryModal tour={enquiry.tour} initialBrief={enquiry.brief} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} /></Suspense>}
+      {enquiry.open && <Suspense fallback={null}><EnquiryModal tour={enquiry.tour} initialBrief={enquiry.brief} locale={locale} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} /></Suspense>}
       {partnerDialog && (
         <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setPartnerDialog(false); }}>
           <section className="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="partner-title">

@@ -196,3 +196,29 @@ test("journey booking calendar, savings guide and route explorer follow Malayala
   await expect(booking.getByText("هدف الادخار الشهري التقديري")).toBeVisible();
   await expect(page.getByRole("heading", { name: "أماكن على الطريق" })).toBeVisible();
 });
+
+
+test("specialist enquiry capture and review follow Malayalam and Arabic locales", async ({ page }) => {
+  await page.goto("/journey/kerala-backwater-and-hills");
+  const locale = page.locator(".locale-select select");
+  await locale.selectOption("ml");
+  await page.getByRole("button", { name: "ഈ യാത്രയെക്കുറിച്ച് അന്വേഷിക്കൂ" }).click();
+
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "ആവശ്യമായ വിവരങ്ങൾ നൽകൂ." })).toBeVisible();
+  await expect(dialog.getByLabel("നിങ്ങളുടെ പേര്")).toBeVisible();
+  await expect(dialog.getByLabel("ഇമെയിൽ വിലാസം")).toBeVisible();
+  await expect(dialog.getByLabel("ഫോൺ / വാട്സ്ആപ്പ്")).toBeVisible();
+  await expect(dialog.getByText("ഈ യാത്രാ അന്വേഷണവുമായി ബന്ധപ്പെട്ട് എന്നെ ബന്ധപ്പെടാൻ ഞാൻ സമ്മതിക്കുന്നു.")).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "അന്വേഷണം പരിശോധിക്കുക" })).toBeVisible();
+
+  await dialog.getByRole("button", { name: "അന്വേഷണ ഫോം അടയ്ക്കുക" }).click();
+  await locale.selectOption("ar");
+  await page.getByRole("button", { name: "استفسر عن هذه الرحلة" }).click();
+  const arabicDialog = page.getByRole("dialog");
+  await expect(arabicDialog.getByRole("heading", { name: "ابدأ بالتفاصيل." })).toBeVisible();
+  await expect(arabicDialog.getByLabel("اسمك")).toBeVisible();
+  await expect(arabicDialog.getByLabel("البريد الإلكتروني")).toBeVisible();
+  await expect(arabicDialog.getByLabel("الهاتف / واتساب")).toBeVisible();
+  await expect(arabicDialog.getByRole("button", { name: "مراجعة الاستفسار" })).toBeVisible();
+});
