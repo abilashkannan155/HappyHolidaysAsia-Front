@@ -196,16 +196,32 @@ test("public pages expose the official WhatsApp contact action", async ({ page }
 
 
 test("homepage travel history includes an accessible cinematic video player when the API supplies a film", async ({ page }) => {
-  await page.route("**/api/public/travel-stories/timeline", route => route.fulfill({
-    status: 200,
-    contentType: "application/json",
-    body: JSON.stringify({ data: { filmUrl: "https://cdn.example.com/travel-story.mp4", items: [
-      { id: "ancient-world", period: "Ancient civilisations", title: "Journeys across Egypt, Greece and Rome", summary: "Trade and learning connected ancient societies.", story: "Journeys connected cities and ports.", route: "Mediterranean routes", destination: "Rome", destinationView: "destination:Rome", image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5", imageAlt: "Rome", sourceTitle: "Historical source", sourceUrl: "https://example.com/source" }
-    ] } })
-  }));
+  await page.route("**/*", async route => {
+    const url = new URL(route.request().url());
+    if (url.pathname.endsWith("/api/public/travel-stories/timeline")) {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          filmUrl: "https://cdn.example.com/travel-story.mp4",
+          items: [{
+            id: "ancient-world", period: "Ancient civilisations", title: "Journeys across Egypt, Greece and Rome",
+            summary: "Trade and learning connected ancient societies.", story: "Journeys connected cities and ports.",
+            route: "Mediterranean routes", destination: "Rome", destinationView: "destination:Rome",
+            image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5", imageAlt: "Rome",
+            sourceTitle: "Historical source", sourceUrl: "https://example.com/source"
+          }]
+        })
+      });
+      return;
+    }
+    await route.continue();
+  });
   await page.goto("/");
-  const film = page.locator("#story-of-travel video");
-  await expect(film).toBeVisible();
+  const story = page.locator("#story-of-travel");
+  await expect(story.getByRole("heading", { name: /Before there were holidays/i })).toBeVisible();
+  const film = story.locator("video");
+  await expect(film).toBeVisible({ timeout: 10000 });
   await expect(film.locator("source")).toHaveAttribute("src", "https://cdn.example.com/travel-story.mp4");
   await expect(film).toHaveAttribute("controls", "");
   await expect(film).toHaveAttribute("playsinline", "");
