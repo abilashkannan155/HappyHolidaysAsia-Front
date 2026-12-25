@@ -21,6 +21,11 @@ export type DishaIntent = {
   historyRequest: boolean;
   safetyQuestion: boolean;
   buildPlan: boolean;
+  helpRequest: boolean;
+  resetRequest: boolean;
+  offersRequest: boolean;
+  contactRequest: boolean;
+  compareRequest: boolean;
 };
 
 function parseDateToken(token: string): string | null {
@@ -45,7 +50,12 @@ export function parseDishaMessage(message: string, destinationNames: string[]): 
     budgetQuestion: false,
     historyRequest: /history of travel|story of travel|travel history/.test(lower),
     safetyQuestion: /visa|weather|safe|safety|flight|hotel|booking|payment|cancel|cancellation/.test(lower),
-    buildPlan: /itinerary|day by day|plan the trip|build.*plan/.test(lower),
+    buildPlan: /itinerary|day by day|plan the trip|build.*plan|show me (?:some )?(?:journeys|trips|packages)/.test(lower),
+    helpRequest: /\b(?:help|what can you do|how does this work|what can i ask)\b/.test(lower),
+    resetRequest: /\b(?:start over|start again|reset (?:my )?(?:trip|plan)|clear (?:my )?(?:trip|plan))\b/.test(lower),
+    offersRequest: /\b(?:offers|discounts|deals|promotions)\b/.test(lower),
+    contactRequest: /\b(?:contact (?:a person|your team|someone)|talk to (?:a person|someone|your team)|speak to (?:a person|someone|your team)|human help|travel specialist)\b/.test(lower),
+    compareRequest: /\b(?:compare|comparison|shortlist)\b/.test(lower),
   };
 
   const setDestination = message.match(/(?:change|set)\s+(?:my\s+)?destination\s+to\s+(.+?)(?:[.!?]|$)/i);
