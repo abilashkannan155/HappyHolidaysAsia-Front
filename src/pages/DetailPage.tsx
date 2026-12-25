@@ -42,7 +42,7 @@ export default function DetailPage({locale="en",tour,onBack,onEnquire,onPlanWith
       <p className="detail-lead">{current.summary}</p>
       {current.highlights.length>0&&<><h2 id="journey-highlights">{t.detailJourneyHighlights}</h2><div className="detail-highlights">{current.highlights.map(item=><span key={item}><Check/>{item}</span>)}</div></>}
       {current.itinerary.length>0&&<><h2 id="journey-itinerary">{t.detailItineraryTitle}</h2><div className="itinerary">{current.itinerary.map((item,index)=><article className="itinerary-day-card" key={item.day}><div className="itinerary-day-marker"><span>{String(index+1).padStart(2,"0")}</span><i/></div><section><small>{item.day}</small><strong>{item.title}</strong><p>{item.detail}</p><div className="itinerary-day-meta"><span><Clock/> {t.detailDayPlanNote}</span></div></section></article>)}</div></>}
-      <div id="journey-explore"><RouteExplorer locations={current.location.split("·")} country={current.country}/></div>
+      <div id="journey-explore"><RouteExplorer locations={current.location.split("·")} country={current.country} locale={locale}/></div>
       <section className="detail-transport" aria-labelledby="transport-heading">
         <div className="detail-transport-heading"><div><span className="eyebrow">{t.detailGettingAround}</span><h2 id="transport-heading">{t.detailBetweenPlaces}</h2><p>{t.detailTransportIntro}</p></div><span className="detail-transport-tag">{current.transport?.length ? t.detailRouteOverview : t.detailPlanningOnRequest}</span></div>
         {current.transport?.length ? <div className="detail-transport-list">{current.transport.map((leg,index)=><article className="detail-transport-leg" key={leg.from+leg.to+index}><div className="detail-transport-index">{String(index+1).padStart(2,"0")}</div><div className="detail-transport-route"><span>{leg.from}</span><i/><span>{leg.to}</span></div><div className="detail-transport-facts">{leg.mode&&<span>{leg.mode==="flight"?t.detailModeFlight:leg.mode==="rail"?t.detailModeRail:leg.mode==="boat"?t.detailModeBoat:leg.mode==="motorcycle"?t.detailModeMotorcycle:t.detailModeRoad}</span>}{leg.distance&&<span>{leg.distance}</span>}{leg.duration&&<span>{leg.duration}</span>}</div>{leg.note&&<p>{leg.note}</p>}</article>)}</div> : <div className="detail-transport-pending"><span className="detail-transport-symbol"><MapPin/></span><div><strong>{t.detailTransferConfirmed}</strong><p>{t.detailTransportNote}</p></div></div>}
@@ -64,6 +64,6 @@ export default function DetailPage({locale="en",tour,onBack,onEnquire,onPlanWith
       <p className="detail-price-disclaimer">{t.detailPriceDisclaimer}</p>
     </aside></div>
     <section className="detail-bottom-cta"><div><span className="eyebrow">{t.detailMakeItYours}</span><h2>{t.detailTailoredTitle}</h2><p>{t.detailTailoredIntro}</p></div><button className="btn btn-dark" onClick={()=>onEnquire(current)}>{t.detailAskTailored} <ArrowUpRight/></button></section>
-    <div id="journey-dates-prices"><TourBookingExperience tour={current} onEnquire={onEnquire}/></div>
+    <div id="journey-dates-prices"><TourBookingExperience tour={current} locale={locale} onEnquire={onEnquire}/></div>
   </main>;
 }

@@ -176,3 +176,23 @@ test("journey detail navigation and FAQs follow the selected locale", async ({ p
   await expect(page.locator(".journey-detail-nav")).toContainText("أبرز المزايا");
   await expect(page.getByRole("heading", { name: "الأسئلة الشائعة" })).toBeVisible();
 });
+
+
+test("journey booking calendar, savings guide and route explorer follow Malayalam and Arabic locales", async ({ page }) => {
+  await page.goto("/journey/kerala-backwater-and-hills");
+  const locale = page.locator(".locale-select select");
+  const booking = page.locator("#journey-dates-prices");
+
+  await locale.selectOption("ml");
+  await expect(booking.getByRole("heading", { name: "നിങ്ങൾക്ക് അനുയോജ്യമായ തീയതി കണ്ടെത്തൂ." })).toBeVisible();
+  await expect(booking.getByLabel("പുറപ്പെടൽ തീയതി കലണ്ടർ")).toBeVisible();
+  await expect(booking.getByText("സൂചനാ പ്രതിമാസ സമ്പാദ്യ ലക്ഷ്യം")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "വഴിയിലുള്ള സ്ഥലങ്ങൾ" })).toBeVisible();
+
+  await locale.selectOption("ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(booking.getByRole("heading", { name: "اعثر على موعد يناسبك." })).toBeVisible();
+  await expect(booking.getByLabel("تقويم مواعيد المغادرة")).toBeVisible();
+  await expect(booking.getByText("هدف الادخار الشهري التقديري")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "أماكن على الطريق" })).toBeVisible();
+});
