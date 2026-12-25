@@ -34,3 +34,21 @@ test("media uploads are clearly labelled as local preview", async ({ page }) => 
   await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Media library" }).click();
   await expect(page.getByText("Your media workspace is ready")).toBeVisible();
 });
+
+
+test("admin enforces English even when older preview storage contains another language", async ({ page }) => {
+  await page.addInitScript(() => {
+    localStorage.setItem("happy-holidays-asia:admin-settings:v1", JSON.stringify({
+      brand: "Happy Holidays Asia",
+      email: "",
+      whatsapp: "",
+      defaultCurrency: "INR",
+      defaultLanguage: "Arabic",
+      timezone: "Asia/Kolkata",
+      seo: "Thoughtful journeys across Asia"
+    }));
+  });
+  await page.goto("/admin");
+  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Website settings" }).click();
+  await expect(page.getByLabel("default Language")).toHaveValue("English");
+});
