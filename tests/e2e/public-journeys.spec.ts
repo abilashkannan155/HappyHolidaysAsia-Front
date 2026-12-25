@@ -193,3 +193,31 @@ test("public pages expose the official WhatsApp contact action", async ({ page }
   await expect(contact).toHaveAttribute("href", /^https:\/\/wa\.me\/919895210343/);
   await expect(page.locator(".footer-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/919895210343/);
 });
+
+
+test("homepage travel history includes an accessible cinematic video player when the API supplies a film", async ({ page }) => {
+  await page.route("**/api/public/travel-stories/timeline", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ data: { filmUrl: "https://cdn.example.com/travel-story.mp4", items: [
+      { id: "ancient-world", period: "Ancient civilisations", title: "Journeys across Egypt, Greece and Rome", summary: "Trade and learning connected ancient societies.", story: "Journeys connected cities and ports.", route: "Mediterranean routes", destination: "Rome", destinationView: "destination:Rome", image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5", imageAlt: "Rome", sourceTitle: "Historical source", sourceUrl: "https://example.com/source" }
+    ] } })
+  }));
+  await page.goto("/");
+  const film = page.locator("#story-of-travel video");
+  await expect(film).toBeVisible();
+  await expect(film.locator("source")).toHaveAttribute("src", "https://cdn.example.com/travel-story.mp4");
+  await expect(film).toHaveAttribute("controls", "");
+  await expect(film).toHaveAttribute("playsinline", "");
+});
+
+test("homepage shows a clear cinematic-film placeholder when no film asset is configured", async ({ page }) => {
+  await page.route("**/api/public/travel-stories/timeline", route => route.fulfill({
+    status: 200, contentType: "application/json",
+    body: JSON.stringify({ data: { items: [
+      { id: "ancient-world", period: "Ancient civilisations", title: "Journeys across Egypt, Greece and Rome", summary: "Trade and learning connected ancient societies.", story: "Journeys connected cities and ports.", route: "Mediterranean routes", destination: "Rome", destinationView: "destination:Rome", image: "https://images.unsplash.com/photo-1552832230-c0197dd311b5", imageAlt: "Rome", sourceTitle: "Historical source", sourceUrl: "https://example.com/source" }
+    ] } })
+  }));
+  await page.goto("/");
+  await expect(page.locator("#story-of-travel .home-travel-film-placeholder")).toContainText("cinematic film will appear here");
+});
