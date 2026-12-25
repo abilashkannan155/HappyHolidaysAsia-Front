@@ -99,7 +99,7 @@ test("public homepage reads the admin hero content and colour palette", async ({
       heroImageUrl: "",
       heroOverlayColor: "#24172f",
       heroAccentColor: "#ff806b",
-      heroButtonColor: "#ff806b"
+      heroButtonColor: "#245f98"
     }));
   });
   await page.goto("/");

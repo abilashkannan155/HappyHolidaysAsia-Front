@@ -34,7 +34,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
   const [travelWhen, setTravelWhen] = useState("Any time");
   const [destinationQuery, setDestinationQuery] = useState("");
   const [heroSettings, setHeroSettings] = useState<HeroSettings>(() => {
-    const defaults = { heroTitle:"See the world,", heroAccent:"one story at a time.", heroKicker:"CURATED JOURNEYS WORLDWIDE", heroSeason:"FEATURED JOURNEY · 2027", heroDescription:"Expertly crafted holidays across the world, with every detail thoughtfully taken care of.", heroCta:"See the journey", heroStampTop:"THE WORLD IS YOURS", heroStampNumber:"1758", heroStampBottom:"TRAVEL · DISCOVER · CONNECT", heroImageUrl:"", heroOverlayColor:"#24172f", heroAccentColor:"#ff806b", heroButtonColor:"#ff806b" };
+    const defaults = { heroTitle:"See the world,", heroAccent:"one story at a time.", heroKicker:"CURATED JOURNEYS WORLDWIDE", heroSeason:"FEATURED JOURNEY · 2027", heroDescription:"Expertly crafted holidays across the world, with every detail thoughtfully taken care of.", heroCta:"See the journey", heroStampTop:"THE WORLD IS YOURS", heroStampNumber:"1758", heroStampBottom:"TRAVEL · DISCOVER · CONNECT", heroImageUrl:"", heroOverlayColor:"#142f4d", heroAccentColor:"#a9d5fb", heroButtonColor:"#245f98" };
     try { return { ...defaults, ...JSON.parse(window.localStorage.getItem("happy-holidays-asia:admin-homepage:v1") || "{}") }; } catch { return defaults; }
   });
   useEffect(() => {
@@ -50,6 +50,9 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
     "--hero-accent": heroSettings.heroAccentColor,
     "--hero-button": heroSettings.heroButtonColor,
   } as CSSProperties;
+  // Apply the saved demo palette to the hero and its descendants explicitly.
+  // CSS custom properties on the section remain the source of truth for theme overrides.
+
   useEffect(() => {
     const controller = new AbortController();
     getHomeContent(controller.signal).then(result => setHomeContent(result.content)).catch(() => undefined);
@@ -69,7 +72,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
   const promotion = promotionMedia ? { ...promotionBase, image: promotionMedia.url, imageAlt: promotionMedia.altText } : promotionBase;
 
   return (
-    <main>
+    <main className="public-homepage">
       <section className="global-hero" style={heroStyle}>
         <div className="global-hero-background" aria-hidden="true" style={heroImage ? { backgroundImage: "url(" + heroImage + ")" } : undefined}/>
         <div className="global-hero-shade" aria-hidden="true"/>
