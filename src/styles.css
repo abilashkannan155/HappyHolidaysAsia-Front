@@ -2904,14 +2904,14 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
 .public-homepage :is(.text-link,.account-btn,.search-field,.search-icon,.category-arrow,.image-arrow) { color:#245f98; }
 .public-homepage :is(.btn-dark,.btn-coral) { background:#245f98; color:#fff; }
 .public-homepage :is(.btn-dark,.btn-coral):hover { background:#194a79; }
-.public-homepage .global-hero { --hero-overlay:#142f4d; --hero-accent:#a9d5fb; --hero-button:#245f98; background:#142f4d; }
+.public-homepage .global-hero { background:var(--hero-overlay,#142f4d); }
 .public-homepage .global-hero-copy h1 em { color:var(--hero-accent,#a9d5fb); }
 .public-homepage .global-primary-cta { background:var(--hero-button,#245f98); color:#fff; }
-.public-homepage .global-primary-cta:hover { filter:brightness(.9); }
+.public-homepage .global-primary-cta:hover { background:#173f66; filter:none; }
 .public-homepage .global-search-panel button:not(.global-search-disha) { background:#173f66; color:#fff; }
 .public-homepage .global-search-panel button:not(.global-search-disha):hover { background:#102f50; }
 .public-homepage .global-search-disha { background:#10243b; color:#fff; border-color:#10243b; }
-.public-homepage .global-search-disha:hover { background:#10243b; }
+.public-homepage .global-search-disha:hover { background:#0b1b2d; }
 .public-homepage .why-head h2 { color:#102943; }
 .public-homepage .why-head>p { color:#42566b; }
 .public-homepage .promise-list section>strong { color:#102943; }
@@ -2921,16 +2921,11 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
 .public-homepage .global-price-note strong,
 .public-homepage .global-seasonal>span,
 .public-homepage .global-seasonal button small,
-.public-homepage .global-discovery>span,
-.public-homepage .global-hero-copy h1 em { color:#a9d5fb; }
-.public-homepage .global-hero-kicker span { background:#a9d5fb; }
-.public-homepage .global-primary-cta,
-.public-homepage .global-search-panel button { background:#3b82c4; color:#fff; }
-.public-homepage .global-primary-cta:hover,
-.public-homepage .global-search-panel button:hover { background:#286da8; }
-.public-homepage .global-heritage-stamp { border-color:#a9d5fb; color:#d5eaff; }
-.public-homepage .global-seasonal button.active { border-bottom-color:#8fc5f2; }
-.public-homepage .global-discovery button:hover { border-color:#8fc5f2; }
+.public-homepage .global-discovery>span { color:var(--hero-accent,#a9d5fb); }
+.public-homepage .global-hero-kicker span { background:var(--hero-accent,#a9d5fb); }
+.public-homepage .global-heritage-stamp { border-color:var(--hero-accent,#a9d5fb); color:#d5eaff; }
+.public-homepage .global-seasonal button.active { border-bottom-color:var(--hero-accent,#a9d5fb); }
+.public-homepage .global-discovery button:hover { border-color:var(--hero-accent,#a9d5fb); }
 .public-homepage .global-search-panel { border-color:#dce7f1; background:#fff; }
 .public-homepage .global-search-panel :is(label,select,input) { color:#29445f; }
 .public-homepage .global-search-panel label>svg { color:#347fbd; }
