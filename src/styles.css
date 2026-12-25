@@ -3100,3 +3100,32 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-success {
       linear-gradient(0deg,color-mix(in srgb,var(--hero-overlay) 84%,transparent),transparent 72%);
   }
 }
+
+
+/* WCAG AA contrast follow-up for the shared public theme. */
+body:has(.site-header):not(:has(.admin-shell-v2)) .asia-atlas-heading h2,
+body:has(.site-header):not(:has(.admin-shell-v2)) .asia-atlas-heading p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .asia-atlas-legend,
+body:has(.site-header):not(:has(.admin-shell-v2)) .asia-atlas-aside .eyebrow,
+body:has(.site-header):not(:has(.admin-shell-v2)) .asia-atlas-place-list small,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-results-meta,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-region-explorer p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-search,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-search input::placeholder,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-regions button,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-country-select,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-sort {
+  color:#4b5d70;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-hero p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-details p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-points p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-aside span {
+  color:#4d5d6d;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-points b {
+  color:#245f98;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .fine-print {
+  color:#586879;
+}
