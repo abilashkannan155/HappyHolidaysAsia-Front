@@ -191,7 +191,7 @@ export default function App() {
       {view !== "admin" && <><div className="topline"><span>Thoughtful journeys, wherever you call home.</span><span>India · UAE · The world <b>↗</b></span></div><Header locale={locale} onNavigate={navigate} /></>}
       <Suspense fallback={<div className="page-loading" role="status">Preparing your journey…</div>}>{page}</Suspense>
       {view !== "admin" && <Footer locale={locale} onNavigate={navigate} />}
-      {view !== "admin" && <a className="global-whatsapp-contact" href={getWhatsAppUrl()} target="_blank" rel="noreferrer" aria-label="Chat with Happy Holidays Asia on WhatsApp"><WhatsappLogo size={21}/><span>Chat on WhatsApp</span><i>↗</i></a>}
+      {view !== "admin" && <a className="global-whatsapp-contact" href={getWhatsAppUrl()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><WhatsappLogo size={21}/><span>Chat on WhatsApp</span><i>↗</i></a>}
       {view !== "admin" && <Suspense fallback={null}><DishaAssistant locale={locale} onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} initialContext={dishaContext} /></Suspense>}
       <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></button>
       {enquiry.open && <Suspense fallback={null}><EnquiryModal tour={enquiry.tour} initialBrief={enquiry.brief} locale={locale} onClose={() => setEnquiry({ open: false })} onSubmit={submitEnquiry} /></Suspense>}
