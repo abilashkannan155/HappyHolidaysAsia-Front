@@ -4,6 +4,7 @@ import { destinations as demoDestinations, tours } from "../data";
 import TourCard from "../components/TourCard";
 import type { Tour } from "../data";
 import { getPublicDestinations, getPublicDestinationGuide, getPublicTours, type PublicDestination, type PublicDestinationGuide, type TourPage } from "../services/contentService";
+import { getTranslations } from "../i18n";
 
 export function DestinationsPage({ onNavigate }: { onNavigate: (view: string) => void }) {
   const [query,setQuery]=useState("");
