@@ -14,7 +14,6 @@ import { getTranslations } from "./i18n";
 const HomePage = lazy(() => import("./pages/HomePage"));
 const ToursPage = lazy(() => import("./pages/ToursPage"));
 const DetailPage = lazy(() => import("./pages/DetailPage"));
-const TravelHistoryPage = lazy(() => import("./pages/TravelHistoryPage"));
 const EnquiryModal = lazy(() => import("./components/EnquiryModal"));
 const DishaAssistant = lazy(() => import("./components/DishaAssistant"));
 const TripPlanner = lazy(() => import("./components/TripPlanner"));
@@ -170,7 +169,6 @@ export default function App() {
     if (view === "bike-request") return <SpecialistRequestPage kind="bike" locale={locale} />;
     if (view === "offers") return <OffersPage onTour={openTour} />;
     if (view === "journal") return <JournalPage onNavigate={navigate} />;
-    if (view === "travel-history") return <TravelHistoryPage onNavigate={navigate} />;
     if (view === "gallery") return <GalleryPage onNavigate={navigate} />;
     if (view === "customer-login") return <AccountExperiencePage kind="traveller" />;
     if (view === "partner-login") return <AccountExperiencePage kind="partner" />;
