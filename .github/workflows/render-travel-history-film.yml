@@ -1,0 +1,39 @@
+name: Render travel history film
+
+on:
+  pull_request:
+    paths:
+      - "film/**"
+      - ".github/workflows/render-travel-history-film.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render-film:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: film
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: film/package-lock.json
+      - name: Install dependencies
+        run: npm install
+      - name: Render MP4
+        run: npm run render
+      - name: Upload rendered film
+        uses: actions/upload-artifact@v4
+        with:
+          name: happy-holidays-asia-travel-history-mp4
+          path: film/out/happy-holidays-asia-travel-history.mp4
+          if-no-files-found: error
+          retention-days: 14
