@@ -23,7 +23,7 @@ export default function TravelStoryHomeSection({onNavigate}:{onNavigate:(view:st
     <div className="home-travel-film-screen">
      {filmUrl?<video controls playsInline preload="metadata" poster={items[0]?.image} aria-label="Cinematic film: the story of human travel"><source src={filmUrl} type="video/mp4"/>Your browser does not support HTML video.</video>:<div className="home-travel-film-placeholder" style={{backgroundImage:"linear-gradient(90deg,#17131bd9,#17131b55),url("+selected.image+")"}}><span className="home-travel-film-kicker"><FilmSlate size={15}/> THE HAPPY HOLIDAYS ASIA ORIGINAL</span><strong>A journey through<br/><em>the story of us.</em></strong><p>The cinematic film will appear here when its MP4 is connected. Explore the twelve chapters below in the meantime.</p><span className="home-travel-film-runtime">CINEMATIC FILM · 60–90 SEC</span></div>}
     </div>
-    <div className="home-travel-film-caption"><span>FROM THE FIRST HUMAN MIGRATIONS TO THE JOURNEYS WE MAKE TODAY</span><span>{filmUrl&&!filmFailed?"WATCH THE FILM":"THE STORY CONTINUES BELOW"}</span></div>
+    <div className="home-travel-film-caption"><span>FROM THE FIRST HUMAN MIGRATIONS TO THE JOURNEYS WE MAKE TODAY</span><span>{filmUrl?"WATCH THE FILM":"THE STORY CONTINUES BELOW"}</span></div>
    </div>
    <div className="home-travel-story-feature">
     <div className="home-travel-story-image"><img src={selected.image} alt={selected.imageAlt} loading="lazy"/><span>{selected.period}</span><div className="home-travel-story-image-controls"><button type="button" onClick={()=>choose(-1)} aria-label="Previous chapter"><ArrowLeft/></button><button type="button" onClick={()=>choose(1)} aria-label="Next chapter"><ArrowRight/></button></div></div>
