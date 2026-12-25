@@ -41,22 +41,7 @@ export default function App() {
   const initialRoute = resolveRoute(window.location.pathname, window.location.search);
   const initialTour = initialRoute.tourSlug ? tours.find(tour => tour.slug === initialRoute.tourSlug) ?? null : null;
   const previousViewRef = useRef(initialRoute.view === "tours" ? "tours" : initialRoute.view);
-  const [locale, setLocale] = useState<string>(() => {
-    const supported = ["en", "ml", "ar", "hi"];
-    try {
-      const saved = window.localStorage.getItem("hha-locale");
-      if (saved && supported.includes(saved)) return saved;
-    } catch {
-      // Continue with the browser language when storage is unavailable.
-    }
-    const browserLanguage = window.navigator.language.split("-")[0];
-    return supported.includes(browserLanguage) ? browserLanguage : "en";
-  });
-  useEffect(() => {
-    try { window.localStorage.setItem("hha-locale", locale); } catch {
-      // Locale selection remains available for this session without storage.
-    }
-  }, [locale]);
+  const locale = "en";
   const [homeSearch, setHomeSearch] = useState<{ destination: string; traveller: string; when: string }>(() => ({ destination: initialRoute.view.startsWith("tours:") ? initialRoute.view.slice("tours:".length) : "", traveller: "Couples & friends", when: "Any time" }));
   const [view, setView] = useState(initialRoute.view);
   const [selectedTour, setSelectedTour] = useState<Tour | null>(initialTour);
@@ -67,7 +52,7 @@ export default function App() {
   const [enquiryCount, setEnquiryCount] = useState(0);
   const [dishaContext, setDishaContext] = useState<Record<string,string> | null>(null);
 
-  const rtl = locale === "ar";
+  const rtl = false;
   const pageMetadata = getPageMetadata(view, selectedTour?.title);
   useEffect(() => {
     document.title = pageMetadata.title;
@@ -203,7 +188,7 @@ export default function App() {
   return (
     <div className="app-shell" dir={rtl ? "rtl" : "ltr"}>
       <div className="topline"><span>Thoughtful journeys, wherever you call home.</span><span>India · UAE · The world <b>↗</b></span></div>
-      <Header locale={locale} setLocale={setLocale} onNavigate={navigate} />
+      <Header locale={locale} onNavigate={navigate} />
       <Suspense fallback={<div className="page-loading" role="status">Preparing your journey…</div>}>{page}</Suspense>
       <Footer locale={locale} onNavigate={navigate} />
       {view !== "admin" && <Suspense fallback={null}><DishaAssistant locale={locale} onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} initialContext={dishaContext} /></Suspense>}

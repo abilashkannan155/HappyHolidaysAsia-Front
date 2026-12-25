@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
-import { Globe, List, X, CaretDown, UserCircle } from "@phosphor-icons/react";
+import { List, X, CaretDown, UserCircle } from "@phosphor-icons/react";
 import { getTranslations } from "../i18n";
 
-type Props = { locale: string; setLocale: (value: string) => void; onNavigate: (view: string) => void };
+type Props = { locale: string; onNavigate: (view: string) => void };
 
-export default function Header({ locale, setLocale, onNavigate }: Props) {
+export default function Header({ locale, onNavigate }: Props) {
   const [open, setOpen] = useState(false);
   const [experienceOpen, setExperienceOpen] = useState(false);
   const [storiesOpen, setStoriesOpen] = useState(false);
@@ -71,17 +71,8 @@ export default function Header({ locale, setLocale, onNavigate }: Props) {
               <button onClick={() => navigate("partner")}>{t.travelPartners} <span>↗</span></button>
             </div>
           </div>
-          <div className="mobile-locale">
-            <label htmlFor="mobile-locale">{t.language}</label>
-            <select id="mobile-locale" value={locale} onChange={event => setLocale(event.target.value)}>
-              <option value="en">English</option><option value="ml">മലയാളം</option><option value="ar">العربية</option><option value="hi">हिन्दी</option>
-            </select>
-          </div>
         </nav>
         <div className="header-actions">
-          <label className="locale-select"><Globe size={16} /><select value={locale} onChange={event => setLocale(event.target.value)} aria-label={t.selectLanguage}>
-            <option value="en">EN</option><option value="ml">ML</option><option value="ar">AR</option><option value="hi">HI</option>
-          </select><CaretDown size={13} /></label>
           <button className="account-btn" onClick={() => navigate("portal")} aria-label={t.customerPortal}><UserCircle size={20} /></button>
           <button className="btn btn-dark header-cta" onClick={() => navigate("custom")}>{t.talkToSpecialist}</button>
           <button className="menu-toggle" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-label={open ? t.closeMenu : t.openMenu}>{open ? <X size={24} /> : <List size={24} />}</button>
