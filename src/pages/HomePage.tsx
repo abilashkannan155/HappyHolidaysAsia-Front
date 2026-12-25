@@ -3,7 +3,6 @@ import { ArrowRight, ArrowUpRight, Compass, Heart, ShieldCheck, Sparkle, GlobeHe
 import { demoMedia, tours } from "../data";
 import { getTranslations } from "../i18n";
 import JourneyCarousel from "../components/JourneyCarousel";
-import TravelStoryHomeSection from "../components/TravelStoryHomeSection";
 
 import Countdown from "../components/Countdown";
 import type { Tour } from "../data";
@@ -143,7 +142,6 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
         <div className="destination-grid">{homeContent.destinations.map((destination, index) => <button className={"destination-card destination-" + index} key={destination.name} onClick={() => onNavigate("destination:" + destination.name)}><img src={destination.image} alt={destination.name} loading="lazy" /><span className="destination-gradient" /><span className="destination-copy"><small>{destination.country} · {destination.count} journeys</small><strong>{destination.name}</strong><em>{destination.note}</em></span><ArrowUpRight className="destination-arrow" /></button>)}</div>
       </section>
 
-      <TravelStoryHomeSection onNavigate={onNavigate}/>
 
       <section className="why-section">
         <div className="page-wrap why-inner"><div className="why-head"><span className="eyebrow">THE GOOD TRAVEL PROMISE</span><h2>{t.why}</h2><p>Good travel is thoughtful from the first conversation to the journey home.</p></div>

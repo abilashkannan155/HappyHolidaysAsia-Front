@@ -13,7 +13,6 @@ const routes = [
   { path: "/partners", name: "referral partner page" },
   { path: "/portal", name: "traveller and partner portal" },
   { path: "/corporate-travel", name: "corporate travel" },
-  { path: "/story-of-travel", name: "travel history" },
   { path: "/holiday-matchmaker", name: "holiday matchmaker" },
   { path: "/offers", name: "offers" },
   { path: "/journal", name: "travel journal" },

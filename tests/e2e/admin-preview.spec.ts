@@ -147,14 +147,3 @@ test("admin sidebar falls back to demo navigation when the API is unavailable", 
 });
 
 
-test("admin can configure the homepage travel-history film URL and the public story player uses it", async ({ page }) => {
-  await page.goto("/admin");
-  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Homepage builder" }).click();
-  await page.getByLabel("Travel history film URL").fill("https://cdn.example.com/hha-travel-history.mp4");
-  await page.getByRole("button", { name: "Save draft" }).click();
-  await page.goto("/");
-  const player = page.locator("#story-of-travel video");
-  await expect(player).toBeVisible();
-  await expect(player.locator("source")).toHaveAttribute("src", "https://cdn.example.com/hha-travel-history.mp4");
-  await expect(player).toHaveAttribute("controls", "");
-});
