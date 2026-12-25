@@ -3149,3 +3149,19 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-copy sma
 body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
   background:linear-gradient(0deg,rgba(8,24,39,.94) 0%,rgba(8,24,39,.72) 48%,rgba(8,24,39,.12) 100%);
 }
+
+
+/* WCAG AA: exact selectors reported by the destination and experience audits. */
+#destination-overview > p,
+.destination-intelligence-disclaimer,
+.destination-photo-story .section-heading > p,
+.destination-experience-grid > article > span {
+  color:#354b61 !important;
+}
+.experience-discovery-card .experience-discovery-copy small {
+  color:#ffffff !important;
+  text-shadow:0 1px 4px rgba(0,0,0,.95);
+}
+.experience-discovery-card .experience-discovery-shade {
+  background:linear-gradient(0deg,rgba(5,18,32,.98) 0%,rgba(5,18,32,.82) 58%,rgba(5,18,32,.24) 100%) !important;
+}
