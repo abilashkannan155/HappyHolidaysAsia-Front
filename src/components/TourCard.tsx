@@ -12,7 +12,7 @@ export default function TourCard({ tour, locale = "en", onOpen, comparing = fals
       <span className="image-arrow"><ArrowUpRight size={19}/></span>
       <span className="tour-image-caption"><small>{tour.country} · {tour.category}</small><strong>{tour.title}</strong><em>{tour.duration}</em></span>
     </button>
-    {onCompare && <button type="button" className="tour-compare-control" onClick={event => { event.stopPropagation(); onCompare(tour); }} aria-label={comparing ? t.tourCardRemoveCompare : t.tourCardAddCompare} aria-pressed={comparing}><Scales/>{comparing ? t.tourCardAdded : t.tourCardCompare}</button>}
+    {onCompare && <button type="button" className="tour-compare-control" onClick={event => { event.stopPropagation(); onCompare(tour); }} aria-label={comparing ? t.tourCardAdded + ": " + t.tourCardRemoveCompare : t.tourCardCompare + ": " + t.tourCardAddCompare} aria-pressed={comparing}><Scales/>{comparing ? t.tourCardAdded : t.tourCardCompare}</button>}
     <div className="tour-info">
       <div className="tour-meta"><span><MapPin size={14}/>{tour.location}</span><span><Star size={14} weight="fill"/>{tour.rating.toFixed(1)} <small>{t.tourCardPreview}</small></span></div>
       <div className="tour-route-preview" aria-label={t.tourCardRouteOverview+": "+tour.location}>
