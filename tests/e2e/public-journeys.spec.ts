@@ -280,3 +280,41 @@ test("portal and about pages follow Malayalam and Arabic locales", async ({ page
   await locale.selectOption("ar");
   await expect(page.getByRole("heading", { level: 1, name: "السفر ليس قائمة مهام. إنه شعور تحمله معك إلى المنزل." })).toBeVisible();
 });
+
+
+test("custom trip request follows Malayalam and Arabic locales", async ({ page }) => {
+  await page.goto("/plan-a-trip");
+  const locale = page.locator(".locale-select select");
+  await locale.selectOption("ml");
+  await expect(page.getByRole("heading", { level: 1, name: "നിങ്ങൾക്കായി ഒരു യാത്ര സൃഷ്ടിക്കാം" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "എങ്ങനെ നിങ്ങളെ ബന്ധപ്പെടാം?" })).toBeVisible();
+  await expect(page.getByLabel("നിങ്ങളുടെ പേര്")).toBeVisible();
+  await expect(page.getByLabel("ഇമെയിൽ")).toBeVisible();
+  await expect(page.getByLabel("ഫോൺ / വാട്സ്ആപ്പ്")).toBeVisible();
+  await expect(page.getByLabel("ലക്ഷ്യസ്ഥാന ആശയങ്ങൾ")).toBeVisible();
+  await expect(page.getByLabel("അധിക കുറിപ്പുകൾ")).toBeVisible();
+  await expect(page.getByRole("button", { name: "അഭ്യർത്ഥന പ്രിവ്യൂ തയ്യാറാക്കുക" })).toBeVisible();
+
+  await locale.selectOption("ar");
+  await expect(page.getByRole("heading", { level: 1, name: "صمم رحلة تناسبك" })).toBeVisible();
+  await expect(page.getByLabel("اسمك")).toBeVisible();
+  await expect(page.getByLabel("البريد الإلكتروني")).toBeVisible();
+  await expect(page.getByLabel("أفكار الوجهات")).toBeVisible();
+  await expect(page.getByRole("button", { name: "إعداد معاينة الطلب" })).toBeVisible();
+});
+
+test("experience and booking category discovery follows Malayalam and Arabic locales", async ({ page }) => {
+  await page.goto("/experiences");
+  const locale = page.locator(".locale-select select");
+  await locale.selectOption("ml");
+  await expect(page.getByRole("heading", { level: 1, name: "ഓരോ കൗതുകത്തിനും ഒരു യാത്രയുണ്ട്." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "നിങ്ങൾ അനുഭവിക്കാൻ ആഗ്രഹിക്കുന്നത് തിരഞ്ഞെടുക്കൂ." })).toBeVisible();
+  await expect(page.getByRole("button", { name: /സാംസ്കാരിക യാത്രകൾ/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /അവധി പാക്കേജുകൾ/ })).toBeVisible();
+
+  await locale.selectOption("ar");
+  await expect(page.getByRole("heading", { level: 1, name: "هناك رحلة لكل فضول." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "اختر ما ترغب في تجربته." })).toBeVisible();
+  await expect(page.getByRole("button", { name: /رحلات ثقافية/ })).toBeVisible();
+  await expect(page.getByRole("button", { name: /باقات العطلات/ })).toBeVisible();
+});
