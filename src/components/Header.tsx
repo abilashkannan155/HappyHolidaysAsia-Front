@@ -4,7 +4,7 @@ import { getTranslations } from "../i18n";
 
 type Props = { locale: string; onNavigate: (view: string) => void };
 
-export default function Header({ locale, setLocale, onNavigate }: Props) {
+export default function Header({ locale, onNavigate }: Props) {
   const [open, setOpen] = useState(false);
   const [experienceOpen, setExperienceOpen] = useState(false);
   const [storiesOpen, setStoriesOpen] = useState(false);
