@@ -151,5 +151,9 @@ test("referral partner interest can be previewed with consent", async ({ page })
   await dialog.getByLabel("I agree to be contacted about the referral partner program.").check();
   await dialog.getByRole("button", { name: "Save partner interest" }).click();
   await expect(dialog.getByRole("heading", { name: "Thank you for your interest." })).toBeVisible();
-  await expect(dialog.getByText(/saved in this browser preview only/i)).toBeVisible();
+  await expect(dialog.getByText(/recorded in this temporary preview only/i)).toBeVisible();
+  await dialog.getByRole("button", { name: "Done" }).click();
+  await page.getByRole("button", { name: "Become a referral partner" }).click();
+  await expect(page.getByRole("dialog").getByRole("heading", { name: "Let’s grow through good recommendations." })).toBeVisible();
+  await expect(page.getByLabel("Your name")).toHaveValue("");
 });
