@@ -2549,3 +2549,32 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
     max-width: 100%;
   }
 }
+
+
+/* WCAG AA contrast pass for discovery, specialist, offers and partner copy. */
+.page-intro > p,
+.asia-atlas-heading > div > p,
+.asia-atlas-place-list button small,
+.destination-discovery-cta > div > p,
+.destination-planner > div > p,
+.form-page-heading > p,
+.specialist-form-section .specialist-section-heading p,
+.specialist-submit-row > small,
+.offers-sort,
+.offers-result-count,
+.offer-price-line del,
+.offer-validity > span,
+.offers-disclaimer,
+.partner-hero > div > p,
+.partner-benefits p,
+.steps-row b,
+.steps-row p,
+.contact-layout small {
+  color: #45564a !important;
+}
+.category-list > button > span {
+  color: #45564a !important;
+}
+.asia-atlas-place-list button > span > small {
+  color: #45564a !important;
+}
