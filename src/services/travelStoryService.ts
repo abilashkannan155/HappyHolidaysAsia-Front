@@ -28,17 +28,17 @@ const demoTimeline: TravelEra[] = [
   {id:"experience-travel",period:"Today and emerging futures",title:"Travel shaped by experience and responsibility",summary:"More travellers seek meaningful local experiences, personal itineraries and ways to reduce negative impacts.",story:"Contemporary tourism includes cultural immersion, community-based experiences, wellness, adventure and personalised journeys. Sustainable tourism is not a label to apply casually: it requires attention to environmental, economic and socio-cultural impacts and the needs of host communities.",route:"Locally rooted experiences connected to global discovery",destination:"Explore Kerala experiences",destinationView:"destination:Kerala",image:"https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=1400&q=85",imageAlt:"Nature and community landscape",sourceTitle:"UN Tourism — Sustainable development",sourceUrl:"https://www.unwto.org/sustainable-development"}
 ];
 
-export async function getTravelTimeline(signal?: AbortSignal): Promise<{items:TravelEra[];source:"api"|"demo"}> {
+export async function getTravelTimeline(signal?: AbortSignal): Promise<{items:TravelEra[];source:"api"|"demo";filmUrl:string}> {
   const base=(import.meta.env.VITE_PUBLIC_API_BASE_URL||"").replace(/\/$/,"");
   try {
     const response=await fetch(base+"/api/public/travel-stories/timeline",{headers:{Accept:"application/json"},signal});
-    if(!response.ok) return {items:demoTimeline,source:"demo"};
+    if(!response.ok) return {items:demoTimeline,source:"demo",filmUrl:import.meta.env.VITE_TRAVEL_STORY_VIDEO_URL||""};
     const payload:unknown=await response.json();
-    const root=payload as {data?:unknown;items?:unknown};
+    const root=payload as {data?:unknown;items?:unknown;filmUrl?:unknown;videoUrl?:unknown};
     const list=Array.isArray(root?.data)?root.data:Array.isArray(root?.items)?root.items:null;
-    if(!list) return {items:demoTimeline,source:"demo"};
+    if(!list) return {items:demoTimeline,source:"demo",filmUrl:import.meta.env.VITE_TRAVEL_STORY_VIDEO_URL||""};
     const valid=list.filter((x):x is TravelEra=>!!x&&typeof x==="object"&&["id","period","title","summary","story","route","destination","destinationView","image","imageAlt","sourceTitle","sourceUrl"].every(k=>typeof (x as Record<string,unknown>)[k]==="string"));
-    return {items:valid,source:"api"};
+    const filmCandidate=typeof root.filmUrl==="string"?root.filmUrl:typeof root.videoUrl==="string"?root.videoUrl:typeof (root.data as {filmUrl?:unknown}|null)?.filmUrl==="string"?(root.data as {filmUrl:string}).filmUrl:"";\n    return {items:valid,source:"api",filmUrl:filmCandidate||import.meta.env.VITE_TRAVEL_STORY_VIDEO_URL||""};
   } catch(error) {
     if(error instanceof DOMException&&error.name==="AbortError") throw error;
     return {items:demoTimeline,source:"demo"};
