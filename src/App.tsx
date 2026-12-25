@@ -8,6 +8,7 @@ import { pathForTour, pathForView, resolveRoute } from "./routing";
 import { canonicalPath, getPageMetadata } from "./seo";
 import type { TripBrief } from "./types/tripBrief";
 import { submitPublicBookingEnquiry } from "./services/contentService";
+import { getTranslations } from "./i18n";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
 const ToursPage = lazy(() => import("./pages/ToursPage"));
