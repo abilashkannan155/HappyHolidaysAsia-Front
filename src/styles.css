@@ -2978,3 +2978,125 @@ body:has(.public-homepage) .topline b { color:#a9d5fb; }
   body:has(.public-homepage) .site-header.home-header .main-nav>button:hover,
   body:has(.public-homepage) .site-header.home-header .nav-dropdown>button:hover { color:#a9d5fb; }
 }
+
+
+/* Premium public brand system: midnight navy, warm ivory and restrained champagne gold. */
+:root {
+  --public-navy:#102943;
+  --public-navy-deep:#0b2035;
+  --public-blue:#245f98;
+  --public-blue-soft:#eaf2fa;
+  --public-ivory:#f7f5ef;
+  --public-paper:#fffefa;
+  --public-gold:#e6bd78;
+  --public-gold-deep:#b88742;
+  --public-ink:#203247;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) {
+  --ink:var(--public-ink);
+  --muted:#687789;
+  --line:#e7e2d8;
+  --coral:var(--public-gold);
+  --coral-dark:var(--public-gold-deep);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .site-header .header-cta,
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-coral,
+body:has(.site-header):not(:has(.admin-shell-v2)) .global-discovery button:last-child {
+  background:var(--public-gold);
+  border-color:var(--public-gold);
+  color:#172a3c;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .site-header .header-cta:hover,
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-coral:hover {
+  background:#f0ce91;
+  border-color:#f0ce91;
+  color:#172a3c;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-dark,
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-primary {
+  background:var(--public-navy);
+  border-color:var(--public-navy);
+  color:#fff;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-dark:hover,
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-primary:hover {
+  background:#1b4265;
+  border-color:#1b4265;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) :is(.page-intro h1,.experience-hero h1,.journal-grid h2,.traveller-story-copy h2) {
+  color:var(--public-navy);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) :is(.experience-points article,.experience-aside,.journal-grid article,.traveller-story-card) {
+  border-color:#e7e2d8;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-points article { border-top-color:var(--public-gold); }
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-points b,
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-aside svg,
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-details :is(a,button),
+body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-read,
+body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-full button,
+body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-back {
+  color:var(--public-blue);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-aside { background:var(--public-ivory); }
+body:has(.site-header):not(:has(.admin-shell-v2)) .travel-history-page {
+  background:var(--public-ivory);
+  color:var(--public-ink);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .history-hero {
+  background:#102943;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .history-hero-image {
+  background-image:linear-gradient(90deg,#102943e8 0%,#102943a8 48%,#10294324 100%),url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88");
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .history-route-band {
+  background:linear-gradient(120deg,#102943,#183c5d);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .history-route-art {
+  background:radial-gradient(ellipse at center,#315f86 0%,#183c5d 48%,transparent 75%);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .route-node {
+  background:#153653;
+  border-color:var(--public-gold);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) :is(.history-rail button.active>span,.history-lenses button.active) {
+  background:var(--public-navy);
+  border-color:var(--public-navy);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) :is(.history-rail button.active strong,.history-story-actions button,.history-present-links button) {
+  color:var(--public-blue);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .matchmaker-hero {
+  background:linear-gradient(105deg,#102943f2,#102943a8),url("https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .matchmaker-hero .eyebrow { color:#f0d39f; }
+body:has(.site-header):not(:has(.admin-shell-v2)) .matchmaker-hero :is(button,.btn) {
+  background:var(--public-gold);
+  border-color:var(--public-gold);
+  color:#172a3c;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .matchmaker-layout :is(input,select,textarea):focus {
+  border-color:var(--public-blue);
+  box-shadow:0 0 0 3px #245f9820;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-filters button.active {
+  background:var(--public-navy);
+  border-color:var(--public-navy);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-success {
+  border-color:#d9e3ed;
+  background:#f2f6fa;
+  color:var(--public-navy);
+}
+/* Let the illustrated route map and photography breathe instead of tinting the hero almost black. */
+.public-homepage .global-hero-shade {
+  background:
+    linear-gradient(90deg,color-mix(in srgb,var(--hero-overlay) 84%,transparent) 0%,color-mix(in srgb,var(--hero-overlay) 64%,transparent) 42%,color-mix(in srgb,var(--hero-overlay) 8%,transparent) 80%),
+    linear-gradient(0deg,color-mix(in srgb,var(--hero-overlay) 82%,transparent) 0%,transparent 55%,color-mix(in srgb,var(--hero-overlay) 22%,transparent) 100%);
+}
+@media(max-width:760px) {
+  .public-homepage .global-hero-shade {
+    background:linear-gradient(90deg,color-mix(in srgb,var(--hero-overlay) 88%,transparent),color-mix(in srgb,var(--hero-overlay) 52%,transparent)),
+      linear-gradient(0deg,color-mix(in srgb,var(--hero-overlay) 84%,transparent),transparent 72%);
+  }
+}
