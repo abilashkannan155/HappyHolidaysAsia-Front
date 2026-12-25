@@ -222,3 +222,27 @@ test("specialist enquiry capture and review follow Malayalam and Arabic locales"
   await expect(arabicDialog.getByLabel("الهاتف / واتساب")).toBeVisible();
   await expect(arabicDialog.getByRole("button", { name: "مراجعة الاستفسار" })).toBeVisible();
 });
+
+
+test("referral partner registration follows Malayalam and Arabic locales", async ({ page }) => {
+  await page.goto("/partner");
+  const locale = page.locator(".locale-select select");
+  await locale.selectOption("ml");
+  await page.getByRole("button", { name: "Become a referral partner" }).click();
+
+  let dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "നല്ല ശുപാർശകളിലൂടെ ഒരുമിച്ച് വളരാം." })).toBeVisible();
+  await expect(dialog.getByLabel("നിങ്ങളുടെ പേര്")).toBeVisible();
+  await expect(dialog.getByLabel("ഇമെയിൽ")).toBeVisible();
+  await expect(dialog.getByLabel("ഫോൺ / വാട്സ്ആപ്പ്")).toBeVisible();
+  await expect(dialog.getByLabel("യാത്രകൾ എങ്ങനെ പങ്കിടാൻ ആഗ്രഹിക്കുന്നു?")).toBeVisible();
+
+  await dialog.getByRole("button", { name: "പാർട്ണർ രജിസ്ട്രേഷൻ അടയ്ക്കുക" }).click();
+  await locale.selectOption("ar");
+  await page.getByRole("button", { name: "Become a referral partner" }).click();
+  dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "لننمو معاً من خلال التوصيات الجيدة." })).toBeVisible();
+  await expect(dialog.getByLabel("اسمك")).toBeVisible();
+  await expect(dialog.getByLabel("البريد الإلكتروني")).toBeVisible();
+  await expect(dialog.getByLabel("الهاتف / واتساب")).toBeVisible();
+});
