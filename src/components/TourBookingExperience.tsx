@@ -16,9 +16,10 @@ export default function TourBookingExperience({ tour, locale = "en", onEnquire }
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     return [...Array(firstWeekday).fill(null), ...Array.from({length:daysInMonth},(_,index)=>index+1)];
   }, [calendarMonth]);
-  const monthLabel = calendarMonth.toLocaleDateString("en-IN", {month:"long",year:"numeric"});
+  const dateLocale = locale === "ml" ? "ml-IN" : locale === "ar" ? "ar" : locale === "hi" ? "hi-IN" : "en-IN";
+  const monthLabel = calendarMonth.toLocaleDateString(dateLocale, {month:"long",year:"numeric"});
   const isDemoDate = (day: number) => [6,13,20,27].includes(day) && new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),day) >= new Date(new Date().setHours(0,0,0,0));
-  const selectedLabel = selectedDate ? new Date(`${selectedDate}T00:00:00`).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}) : t.bookingNoDate;
+  const selectedLabel = selectedDate ? new Date(`${selectedDate}T00:00:00`).toLocaleDateString(dateLocale,{day:"numeric",month:"long",year:"numeric"}) : t.bookingNoDate;
   const steps = [
     ["01", t.bookingStep1Title, t.bookingStep1Text],
     ["02", t.bookingStep2Title, t.bookingStep2Text],
@@ -54,7 +55,7 @@ export default function TourBookingExperience({ tour, locale = "en", onEnquire }
         <div className="tour-date-summary">
           <span className="eyebrow">{t.bookingYourPreference}</span><div className="tour-selected-date"><CalendarBlank/><span><small>{t.bookingSelectedDate}</small><strong>{selectedLabel}</strong></span></div>
           <label className="tour-traveller-count"><span><UsersThree/> {t.bookingTravellers}</span><select value={travellers} onChange={event=>setTravellers(Number(event.target.value))}>{[1,2,3,4,5,6,7,8,9,10].map(count=><option key={count} value={count}>{count} {t.bookingTraveller}</option>)}</select></label>
-          <div className="tour-date-note"><Info/><p>{t.bookingDatePreferenceNote}</p></div>
+          <div className="tour-date-note"><Info/><p>{t.bookingConfirmationNote}</p></div>
           <button type="button" className="btn btn-dark full-btn" onClick={()=>onEnquire({...tour, preferredTravelDate:selectedDate ?? "", preferredTravellers:String(travellers) })}>{t.bookingEnquireDate}</button>
           <small className="tour-date-selection-footnote">{t.bookingDatePreferenceNote}</small>
         </div>
