@@ -225,7 +225,7 @@ test("specialist enquiry capture and review follow Malayalam and Arabic locales"
 
 
 test("referral partner registration follows Malayalam and Arabic locales", async ({ page }) => {
-  await page.goto("/partner");
+  await page.goto("/partners");
   const locale = page.locator(".locale-select select");
   await locale.selectOption("ml");
   await page.getByRole("button", { name: "Become a referral partner" }).click();
