@@ -2685,4 +2685,16 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
 .global-whatsapp-contact:hover{transform:translateY(-3px);box-shadow:0 16px 38px #172d2450}
 .global-whatsapp-contact i{font-style:normal;font-size:15px}
 @media(max-width:900px){.home-travel-story-feature{grid-template-columns:1fr}.home-travel-story-image{min-height:360px}.home-travel-story-copy{padding:28px}.home-travel-story-rail{grid-template-columns:repeat(4,minmax(0,1fr))}.home-travel-story-rail button:nth-child(4n){border-right:0}}
-@media(max-width:600px){.home-travel-story{padding:56px 0}.home-travel-story-heading{align-items:flex-start}.home-travel-story-mark{display:none}.home-travel-story-heading h2{font-size:42px}.home-travel-story-image{min-height:280px}.home-travel-story-copy{padding:22px}.home-travel-story-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.home-travel-story-rail button:nth-child(2n){border-right:0}.home-travel-story-footer{align-items:flex-start;flex-direction:column}.global-whatsapp-contact{right:14px;bottom:14px;padding:13px;border-radius:50%;width:50px;height:50px;justify-content:center}.global-whatsapp-contact span,.global-whatsapp-contact i{display:none}}
+@media(max-width:600px){.home-travel-story{padding:56px 0}.home-travel-story-heading{align-items:flex-start}.home-travel-story-mark{display:none}.home-travel-story-heading h2{font-size:42px}.home-travel-story-image{min-height:280px}.home-travel-story-copy{padding:22px}.home-travel-story-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.home-travel-story-rail button:nth-child(2n){border-right:0}.home-travel-story-footer{align-items:flex-start;flex-direction:column}.global-whatsapp-contact{right:14px;bottom:14px;padding:13px;border-radius:50%;width:50px;height:50px;justify-content:center}.global-whatsapp-contact span,.global-whatsapp-contact i{display:none}}\n\n
+/* Cinematic homepage travel-history film */
+.home-travel-film{display:grid;gap:12px}
+.home-travel-film-screen{position:relative;overflow:hidden;aspect-ratio:16/7;min-height:260px;background:#17131b}
+.home-travel-film-screen video{display:block;width:100%;height:100%;object-fit:cover;background:#17131b}
+.home-travel-film-placeholder{position:absolute;inset:0;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(28px,7vw,88px);background-size:cover;background-position:center;color:#fff}
+.home-travel-film-kicker{display:flex;align-items:center;gap:9px;color:#ffad98;font-size:9px;font-weight:800;letter-spacing:.2em}
+.home-travel-film-placeholder>strong{margin:20px 0 12px;font:400 clamp(36px,6vw,76px)/.98 Georgia,serif;letter-spacing:-.04em}
+.home-travel-film-placeholder>strong em{color:#ffad98;font-weight:400}
+.home-travel-film-placeholder>p{max-width:490px;color:#eee8e9;font-size:12px;line-height:1.8}
+.home-travel-film-runtime{margin-top:20px;padding:7px 10px;border:1px solid #ffffff65;border-radius:30px;color:#fff;font-size:8px;font-weight:800;letter-spacing:.15em}
+.home-travel-film-caption{display:flex;justify-content:space-between;gap:12px;color:#776f68;font-size:8px;font-weight:800;letter-spacing:.13em}
+@media(max-width:600px){.home-travel-film-screen{aspect-ratio:4/5;min-height:300px}.home-travel-film-placeholder>strong{font-size:44px}.home-travel-film-caption{flex-direction:column}}
