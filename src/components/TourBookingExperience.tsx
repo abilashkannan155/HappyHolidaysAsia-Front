@@ -18,6 +18,7 @@ export default function TourBookingExperience({ tour, locale = "en", onEnquire }
   }, [calendarMonth]);
   const dateLocale = locale === "ml" ? "ml-IN" : locale === "ar" ? "ar" : locale === "hi" ? "hi-IN" : "en-IN";
   const monthLabel = calendarMonth.toLocaleDateString(dateLocale, {month:"long",year:"numeric"});
+  const dateKey = (year:number, month:number, day:number) => `${year}-${String(month+1).padStart(2,"0")}-${String(day).padStart(2,"0")}`;
   const isDemoDate = (day: number) => [6,13,20,27].includes(day) && new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),day) >= new Date(new Date().setHours(0,0,0,0));
   const selectedLabel = selectedDate ? new Date(`${selectedDate}T00:00:00`).toLocaleDateString(dateLocale,{day:"numeric",month:"long",year:"numeric"}) : t.bookingNoDate;
   const steps = [
@@ -45,10 +46,10 @@ export default function TourBookingExperience({ tour, locale = "en", onEnquire }
     <section className="tour-departure-explorer">
       <div className="tour-section-heading"><span className="eyebrow">{t.bookingChooseWhen}</span><h2>{t.bookingChooseWhenTitle}</h2><p>{t.bookingChooseWhenText}</p></div>
       <div className="tour-calendar-layout">
-        <div className="tour-calendar-card">
+        <div className="tour-calendar-card" aria-label={t.bookingCalendarAria}>
           <div className="tour-calendar-head"><button type="button" aria-label={t.bookingPreviousMonth} onClick={()=>setCalendarMonth(current=>new Date(current.getFullYear(),current.getMonth()-1,1))}><CaretLeft/></button><strong>{monthLabel}</strong><button type="button" aria-label={t.bookingNextMonth} onClick={()=>setCalendarMonth(current=>new Date(current.getFullYear(),current.getMonth()+1,1))}><CaretRight/></button></div>
           <div className="tour-calendar-grid tour-calendar-weekdays">{[t.bookingWeekSun,t.bookingWeekMon,t.bookingWeekTue,t.bookingWeekWed,t.bookingWeekThu,t.bookingWeekFri,t.bookingWeekSat].map(day=><span key={day}>{day}</span>)}</div>
-          <div className="tour-calendar-grid">{calendarDays.map((day,index)=>day===null?<span key={`blank-${index}`}/>:<button type="button" key={day} disabled={!isDemoDate(day)} className={`${isDemoDate(day)?"has-demo-date":""} ${selectedDate===new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),day).toISOString().slice(0,10)?"selected":""}`} onClick={()=>setSelectedDate(new Date(calendarMonth.getFullYear(),calendarMonth.getMonth(),day).toISOString().slice(0,10))}>{day}</button>)}</div>
+          <div className="tour-calendar-grid">{calendarDays.map((day,index)=>day===null?<span key={`blank-${index}`}/>:<button type="button" key={day} disabled={!isDemoDate(day)} className={`${isDemoDate(day)?"has-demo-date":""} ${selectedDate===dateKey(calendarMonth.getFullYear(),calendarMonth.getMonth(),day)?"selected":""}`} onClick={()=>setSelectedDate(dateKey(calendarMonth.getFullYear(),calendarMonth.getMonth(),day))}>{day}</button>)}</div>
           <div className="tour-calendar-legend"><span><i/> {t.bookingSampleDeparture}</span><span><i/> {t.bookingUnavailableDate}</span></div>
           <div className="tour-calendar-disclaimer">{t.bookingCalendarNote}</div>
         </div>
