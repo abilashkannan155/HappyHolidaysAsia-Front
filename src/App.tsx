@@ -173,7 +173,7 @@ export default function App() {
     if (view === "gallery") return <GalleryPage onNavigate={navigate} />;
     if (view === "customer-login") return <AccountExperiencePage kind="traveller" />;
     if (view === "partner-login") return <AccountExperiencePage kind="partner" />;
-    if (view === "partner") return <PartnerPage locale={locale} onRegister={() => setPartnerDialog(true)} />;
+    if (view === "partner") return <PartnerPage locale={locale} onRegister={() => { setPartnerSubmitted(false); setPartnerForm({ name: "", email: "", phone: "", channel: "Friends and community" }); setPartnerDialog(true); }} />;
     if (view === "portal") return <PortalPage locale={locale} onEnquire={() => navigate("customer-login")} onPartner={() => navigate("partner-login")} />;
     if (view === "about") return <AboutPage locale={locale} />;
     if (view === "contact") return <ContactPage locale={locale} onEnquire={() => openEnquiry(null)} />;

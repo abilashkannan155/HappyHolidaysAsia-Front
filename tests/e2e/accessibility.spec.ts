@@ -3,9 +3,16 @@ import { expect, test } from "@playwright/test";
 
 const routes = [
   { path: "/", name: "homepage" },
+  { path: "/journeys", name: "journey directory" },
+  { path: "/destinations", name: "destination directory" },
   { path: "/destination/Kerala", name: "destination guide" },
+  { path: "/experiences", name: "experience directory" },
   { path: "/experience/Cultural%20journeys", name: "experience category" },
   { path: "/trip-planner", name: "trip planner" },
+  { path: "/plan-a-trip", name: "custom trip request" },
+  { path: "/offers", name: "offers" },
+  { path: "/partners", name: "referral partner page" },
+  { path: "/contact", name: "contact page" },
 ];
 
 for (const route of routes) {
