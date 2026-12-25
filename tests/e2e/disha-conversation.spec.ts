@@ -56,3 +56,47 @@ test("Disha maps month flexibility to the planner's supported option", async ({ 
   await panel.getByRole("button", { name: "Review complete trip proposal" }).click();
   await expect(panel.getByLabel("Date flexibility")).toHaveValue("flexible-month");
 });
+
+
+test("Disha explains its capabilities and can reset a draft on request", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Ask Disha AI/i }).click();
+  const panel = page.locator(".disha-panel");
+  const message = panel.getByRole("textbox", { name: "Message Disha" });
+  const send = async (value: string) => {
+    await message.fill(value);
+    await panel.getByRole("button", { name: "Send message" }).click();
+  };
+
+  await send("What can you do?");
+  await expect(panel.locator(".disha-message.disha").last()).toContainText("compare up to three sample journeys");
+  await send("add Bali to my route");
+  await expect(panel.getByLabel("Destination stop 1")).toHaveValue("Bali");
+  await send("start over");
+  await expect(panel.locator(".disha-message.disha").last()).toContainText("Let’s start fresh");
+  await expect(panel.getByLabel("Destination stop 1")).toHaveCount(0);
+});
+
+test("Disha opens offers and contact journeys from natural-language requests", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Ask Disha AI/i }).click();
+  const panel = page.locator(".disha-panel");
+  await panel.getByRole("textbox", { name: "Message Disha" }).fill("Show me current offers");
+  await panel.getByRole("button", { name: "Send message" }).click();
+  await expect(page).toHaveURL(/offers/);
+  await expect(page.locator("main")).toContainText(/offer|escape/i);
+
+  await page.goto("/");
+  await page.getByRole("button", { name: /Ask Disha AI/i }).click();
+  await page.locator(".disha-panel").getByRole("textbox", { name: "Message Disha" }).fill("I want to talk to a travel specialist");
+  await page.locator(".disha-panel").getByRole("button", { name: "Send message" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("Disha does not expose a placeholder WhatsApp destination when no number is configured", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Ask Disha AI/i }).click();
+  const panel = page.locator(".disha-panel");
+  await expect(panel.locator('a[href*="wa.me"]')).toHaveCount(0);
+  await expect(panel.getByRole("button", { name: "Contact the travel team" })).toBeVisible();
+});
