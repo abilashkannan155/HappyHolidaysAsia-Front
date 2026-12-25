@@ -2533,3 +2533,19 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
   .partner-hero > div, .partner-hero img { min-width: 0; max-width: 100%; }
   .partner-hero h1 { font-size: clamp(31px, 9.5vw, 38px); overflow-wrap: anywhere; }
 }
+/* Keep secondary tour metadata readable even inside the catalogue's themed cards. */
+.tour-meta span:last-child,
+.tour-meta span:last-child small {
+  color: #4b5b50 !important;
+}
+.tour-compare-control {
+  color: #29483d;
+}
+@media (max-width: 380px) {
+  .filter-chips,
+  .destination-section-nav {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
