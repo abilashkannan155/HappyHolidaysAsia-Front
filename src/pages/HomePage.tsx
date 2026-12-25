@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { ArrowRight, ArrowUpRight, Compass, Heart, ShieldCheck, Sparkle, GlobeHemisphereWest, HandHeart, CheckCircle, MapPin, CalendarBlank, Users } from "@phosphor-icons/react";
 import { demoMedia, tours } from "../data";
 import { getTranslations } from "../i18n";
@@ -17,6 +17,23 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
   const [travellerType, setTravellerType] = useState("Couples & friends");
   const [travelWhen, setTravelWhen] = useState("Any time");
   const [destinationQuery, setDestinationQuery] = useState("");
+  const [heroSettings, setHeroSettings] = useState(() => {
+    const defaults = { heroTitle:"See the world,", heroAccent:"one story at a time.", heroKicker:"CURATED JOURNEYS WORLDWIDE", heroSeason:"FEATURED JOURNEY · 2027", heroDescription:"Expertly crafted holidays across the world, with every detail thoughtfully taken care of.", heroCta:"See the journey", heroStampTop:"THE WORLD IS YOURS", heroStampNumber:"1758", heroStampBottom:"TRAVEL · DISCOVER · CONNECT", heroImageUrl:"", heroOverlayColor:"#24172f", heroAccentColor:"#ff806b", heroButtonColor:"#ff806b" };
+    try { return { ...defaults, ...JSON.parse(window.localStorage.getItem("happy-holidays-asia:admin-homepage:v1") || "{}") }; } catch { return defaults; }
+  });
+  useEffect(() => {
+    const syncHero = (event: StorageEvent) => {
+      if (event.key !== "happy-holidays-asia:admin-homepage:v1" || !event.newValue) return;
+      try { setHeroSettings(current => ({ ...current, ...JSON.parse(event.newValue || "{}") })); } catch { /* Keep the last valid hero draft. */ }
+    };
+    window.addEventListener("storage", syncHero);
+    return () => window.removeEventListener("storage", syncHero);
+  }, []);
+  const heroStyle = {
+    "--hero-overlay": heroSettings.heroOverlayColor,
+    "--hero-accent": heroSettings.heroAccentColor,
+    "--hero-button": heroSettings.heroButtonColor,
+  } as CSSProperties;
   useEffect(() => {
     const controller = new AbortController();
     getHomeContent(controller.signal).then(result => setHomeContent(result.content)).catch(() => undefined);
@@ -25,6 +42,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
   const mediaFor = (id: string) => homeContent.media.find(media => media.id === id) ?? demoMedia.find(media => media.id === id);
   const mediaForTour = (tour: Tour) => mediaFor("tour-" + tour.id);
   const heroMedia = mediaFor("hero-01");
+  const heroImage = heroSettings.heroImageUrl.trim() || heroMedia?.url;
 
   const featured = homeContent.featuredTourIds.map(findHomeTour).filter((tour): tour is Tour => Boolean(tour)).map(tour => {
     const media = mediaForTour(tour);
@@ -36,19 +54,19 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
 
   return (
     <main>
-      <section className="global-hero">
-        <div className="global-hero-background" aria-hidden="true" style={heroMedia ? { backgroundImage: "url(" + heroMedia.url + ")" } : undefined}/>
+      <section className="global-hero" style={heroStyle}>
+        <div className="global-hero-background" aria-hidden="true" style={heroImage ? { backgroundImage: "url(" + heroImage + ")" } : undefined}/>
         <div className="global-hero-shade" aria-hidden="true"/>
         <div className="global-hero-content page-wrap">
-          <div className="global-hero-kicker"><span/> CURATED JOURNEYS WORLDWIDE</div>
+          <div className="global-hero-kicker"><span/> {heroSettings.heroKicker}</div>
           <div className="global-hero-main">
             <div className="global-hero-copy">
-              <span className="global-hero-season">FEATURED JOURNEY · 2027</span>
-              <h1>{heroDestination==="Europe"?<>See Europe,<br/><em>better than you imagined.</em></>:heroDestination==="Japan"?<>Discover Japan,<br/><em>beyond the familiar.</em></>:<>Find Vietnam,<br/><em>one moment at a time.</em></>}</h1>
-              <p>Expertly crafted holidays across the world, with every detail thoughtfully taken care of.</p>
-              <div className="global-hero-action-row"><button className="global-primary-cta" onClick={()=>onNavigate("tours")}>See the journey <ArrowRight size={18}/></button><div className="global-price-note"><span>Thoughtfully planned journeys</span><strong>Personal guidance · Clear details</strong></div></div>
+              <span className="global-hero-season">{heroSettings.heroSeason}</span>
+              <h1>{heroSettings.heroTitle==="See the world,"&&heroSettings.heroAccent==="one story at a time."?(heroDestination==="Europe"?<>See Europe,<br/><em>better than you imagined.</em></>:heroDestination==="Japan"?<>Discover Japan,<br/><em>beyond the familiar.</em></>:<>Find Vietnam,<br/><em>one moment at a time.</em></>):<>{heroSettings.heroTitle}<br/><em>{heroSettings.heroAccent}</em></>}</h1>
+              <p>{heroSettings.heroDescription}</p>
+              <div className="global-hero-action-row"><button className="global-primary-cta" onClick={()=>onNavigate("tours")}>{heroSettings.heroCta} <ArrowRight size={18}/></button><div className="global-price-note"><span>Thoughtfully planned journeys</span><strong>Personal guidance · Clear details</strong></div></div>
             </div>
-            <div className="global-heritage-stamp"><small>THE WORLD IS YOURS</small><strong>1758</strong><small>TRAVEL · DISCOVER · CONNECT</small></div>
+            <div className="global-heritage-stamp"><small>{heroSettings.heroStampTop}</small><strong>{heroSettings.heroStampNumber}</strong><small>{heroSettings.heroStampBottom}</small></div>
           </div>
           <div className="global-hero-bottom">
             <div className="global-search-panel">
