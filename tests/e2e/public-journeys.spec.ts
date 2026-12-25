@@ -188,7 +188,7 @@ test("homepage includes the story of travel and its chapter selector", async ({ 
 
 test("public pages expose the official WhatsApp contact action", async ({ page }) => {
   await page.goto("/");
-  const contact = page.getByRole("link", { name: /Chat on WhatsApp/i });
+  const contact = page.locator(".global-whatsapp-contact");
   await expect(contact).toBeVisible();
   await expect(contact).toHaveAttribute("href", /^https:\/\/wa\.me\/919895210343/);
   await expect(page.locator(".footer-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/919895210343/);
