@@ -80,13 +80,21 @@ const experienceStyles = [
 {name:"Cycling & motorcycle",desc:"Discover a destination one road and one ride at a time.",image:"https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=82",tag:"THE OPEN ROAD"},
 {name:"Sustainable & community",desc:"Travel with care for local livelihoods, culture and nature.",image:"https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?auto=format&fit=crop&w=900&q=82",tag:"TRAVEL THOUGHTFULLY"}
 ];
-export function CategoriesPage({ onNavigate }: { onNavigate: (view: string) => void }) {
- const commercial=["Holiday packages","Custom trips","FIT","College IV","School tours","Pilgrimage","Strangers trips","Bike tours"];
- const descriptions=["Ready-made escapes","Made around your wish list","Independent and flexible","Educational group travel","Safe learning experiences","Meaningful spiritual journeys","Open group adventures","Guided road journeys"];
+export function CategoriesPage({ locale = "en", onNavigate }: { locale?: string; onNavigate: (view: string) => void }) {
+ const t = getTranslations(locale);
+ const experiences = [
+  {name:t.categoryCulture,desc:t.categoryCultureDesc,tag:"PEOPLE & CULTURE",image:experienceStyles[0].image,route:"Cultural journeys"},
+  {name:t.categoryHeritage,desc:t.categoryHeritageDesc,tag:"STORIES & PLACE",image:experienceStyles[1].image,route:"Heritage & history"},
+  {name:t.categoryFood,desc:t.categoryFoodDesc,tag:"FOOD & FLAVOUR",image:experienceStyles[2].image,route:"Culinary escapes"},
+  {name:t.categoryNature,desc:t.categoryNatureDesc,tag:"NATURE & WILDLIFE",image:experienceStyles[3].image,route:"Wildlife & nature"},
+  {name:t.categoryAdventure,desc:t.categoryAdventureDesc,tag:"MOVE & EXPLORE",image:experienceStyles[4].image,route:"Adventure outdoors"},
+  {name:t.categoryWellness,desc:t.categoryWellnessDesc,tag:"REST & RESET",image:experienceStyles[5].image,route:"Wellness & slow travel"}
+ ];
+ const commercial=[{name:t.categoryHolidayPackages,route:"Holiday packages",desc:t.categoryReady},{name:t.categoryCustomTrips,route:"Custom trips",desc:t.categoryWish},{name:t.categoryFit,route:"FIT",desc:t.categoryIndependent},{name:t.categoryCollege,route:"College IV",desc:t.categoryEducational},{name:t.categorySchool,route:"School tours",desc:t.categoryLearning},{name:t.categoryPilgrimage,route:"Pilgrimage",desc:t.categorySpiritual},{name:t.categoryStrangers,route:"Strangers trips",desc:t.categoryGroup},{name:t.categoryBike,route:"Bike tours",desc:t.categoryRoad}];
  return <main className="inner-page page-wrap experience-discovery-page">
-  <div className="page-intro"><span className="eyebrow">TRAVEL IN YOUR OWN WAY</span><h1>There is a journey for every kind of curiosity.</h1><p>Start with the way you want to feel, the things you want to discover, or the people you want to travel with.</p></div>
-  <section className="experience-discovery-section"><div className="section-heading"><div><span className="eyebrow">TRAVEL EXPERIENCES</span><h2>Choose what you want to experience.</h2></div></div><div className="experience-discovery-grid">{experienceStyles.map(item=><button className="experience-discovery-card" key={item.name} onClick={()=>onNavigate("category:"+item.name)}><img src={item.image} alt="" loading="lazy"/><span className="experience-discovery-shade"/><span className="experience-discovery-copy"><small>{item.tag}</small><strong>{item.name}</strong><em>{item.desc}</em><b>Explore experience <ArrowUpRight/></b></span></button>)}</div></section>
-  <section className="commercial-category-section"><div className="section-heading"><div><span className="eyebrow">WAYS TO BOOK</span><h2>Choose how you want to travel.</h2></div></div><div className="category-list">{commercial.map((x,i)=><button key={x} onClick={() => onNavigate("category:" + x)}><span>0{i+1}</span><strong>{x}</strong><small>{descriptions[i]}</small><ArrowUpRight/></button>)}</div></section>
+  <div className="page-intro"><span className="eyebrow">{t.categoryDiscoveryEyebrow}</span><h1>{t.categoryDiscoveryTitle}</h1><p>{t.categoryDiscoveryIntro}</p></div>
+  <section className="experience-discovery-section"><div className="section-heading"><div><span className="eyebrow">{t.categoryExperiencesEyebrow}</span><h2>{t.categoryExperiencesTitle}</h2></div></div><div className="experience-discovery-grid">{experiences.map(item=><button className="experience-discovery-card" key={item.route} onClick={()=>onNavigate("category:"+item.route)}><img src={item.image} alt="" loading="lazy"/><span className="experience-discovery-shade"/><span className="experience-discovery-copy"><small>{item.tag}</small><strong>{item.name}</strong><em>{item.desc}</em><b>{t.categoryExplore} <ArrowUpRight/></b></span></button>)}</div></section>
+  <section className="commercial-category-section"><div className="section-heading"><div><span className="eyebrow">{t.categoryBookingEyebrow}</span><h2>{t.categoryBookingTitle}</h2></div></div><div className="category-list">{commercial.map((item,i)=><button key={item.route} onClick={() => onNavigate("category:" + item.route)}><span>0{i+1}</span><strong>{item.name}</strong><small>{item.desc}</small><ArrowUpRight/></button>)}</div></section>
  </main>;
 }
 export function CustomPage({ onEnquire }: { onEnquire: () => void }) {
