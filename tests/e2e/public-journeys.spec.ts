@@ -212,10 +212,13 @@ test("specialist enquiry capture and review follow Malayalam and Arabic locales"
   await expect(dialog.getByText("ഈ യാത്രാ അന്വേഷണവുമായി ബന്ധപ്പെട്ട് എന്നെ ബന്ധപ്പെടാൻ ഞാൻ സമ്മതിക്കുന്നു.")).toBeVisible();
   await expect(dialog.getByRole("button", { name: "അന്വേഷണം പരിശോധിക്കുക" })).toBeVisible();
 
+  await dialog.getByRole("button", { name: "അന്വേഷണ ഫോം അടയ്ക്കുക" }).click();
   await locale.selectOption("ar");
-  await expect(dialog.getByRole("heading", { name: "ابدأ بالتفاصيل." })).toBeVisible();
-  await expect(dialog.getByLabel("اسمك")).toBeVisible();
-  await expect(dialog.getByLabel("البريد الإلكتروني")).toBeVisible();
-  await expect(dialog.getByLabel("الهاتف / واتساب")).toBeVisible();
-  await expect(dialog.getByRole("button", { name: "مراجعة الاستفسار" })).toBeVisible();
+  await page.getByRole("button", { name: "استفسر عن هذه الرحلة" }).click();
+  const arabicDialog = page.getByRole("dialog");
+  await expect(arabicDialog.getByRole("heading", { name: "ابدأ بالتفاصيل." })).toBeVisible();
+  await expect(arabicDialog.getByLabel("اسمك")).toBeVisible();
+  await expect(arabicDialog.getByLabel("البريد الإلكتروني")).toBeVisible();
+  await expect(arabicDialog.getByLabel("الهاتف / واتساب")).toBeVisible();
+  await expect(arabicDialog.getByRole("button", { name: "مراجعة الاستفسار" })).toBeVisible();
 });
