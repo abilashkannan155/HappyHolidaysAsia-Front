@@ -228,7 +228,7 @@ test("referral partner registration follows Malayalam and Arabic locales", async
   await page.goto("/partners");
   const locale = page.locator(".locale-select select");
   await locale.selectOption("ml");
-  await page.getByRole("button", { name: "Become a referral partner" }).click();
+  await page.getByRole("button", { name: "റഫറൽ പാർട്ണറാകൂ" }).click();
 
   let dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "നല്ല ശുപാർശകളിലൂടെ ഒരുമിച്ച് വളരാം." })).toBeVisible();
@@ -239,10 +239,44 @@ test("referral partner registration follows Malayalam and Arabic locales", async
 
   await dialog.getByRole("button", { name: "പാർട്ണർ രജിസ്ട്രേഷൻ അടയ്ക്കുക" }).click();
   await locale.selectOption("ar");
-  await page.getByRole("button", { name: "Become a referral partner" }).click();
+  await page.getByRole("button", { name: "انضم كشريك إحالة" }).click();
   dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "لننمو معاً من خلال التوصيات الجيدة." })).toBeVisible();
   await expect(dialog.getByLabel("اسمك")).toBeVisible();
   await expect(dialog.getByLabel("البريد الإلكتروني")).toBeVisible();
   await expect(dialog.getByLabel("الهاتف / واتساب")).toBeVisible();
+});
+
+
+test("public partner contact and service pages follow Malayalam and Arabic locales", async ({ page }) => {
+  const locale = page.locator(".locale-select select");
+  await page.goto("/partners");
+  await locale.selectOption("ml");
+  await expect(page.getByRole("heading", { level: 1, name: "നല്ല ശുപാർശകൾക്ക് അംഗീകാരം ലഭിക്കണം." })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "നല്ല യാത്രകൾ പങ്കിടാനുള്ള ലളിതമായ വഴി" })).toBeVisible();
+  await locale.selectOption("ar");
+  await expect(page.locator("html")).toHaveAttribute("dir", "rtl");
+  await expect(page.getByRole("heading", { level: 1, name: "التوصيات الجيدة تستحق التقدير." })).toBeVisible();
+
+  await page.goto("/contact");
+  await expect(page.getByRole("heading", { level: 1, name: "لنتحدث عن المكان الذي ترغب في زيارته." })).toBeVisible();
+  await expect(page.getByRole("button", { name: "أرسل استفساراً" })).toBeVisible();
+
+  await page.goto("/corporate-travel");
+  await expect(page.getByRole("heading", { level: 1, name: "تنسيق السفر للفرق والشركات." })).toBeVisible();
+  await page.goto("/educational-travel");
+  await expect(page.getByRole("heading", { level: 1, name: "رحلات تجعل التعلم واقعاً." })).toBeVisible();
+});
+
+test("portal and about pages follow Malayalam and Arabic locales", async ({ page }) => {
+  const locale = page.locator(".locale-select select");
+  await page.goto("/portal");
+  await locale.selectOption("ml");
+  await expect(page.getByRole("heading", { level: 1, name: "നിങ്ങളുടെ യാത്രകളിലേക്ക് വീണ്ടും സ്വാഗതം." })).toBeVisible();
+  await expect(page.getByText("യാത്രിക അക്കൗണ്ട്")).toBeVisible();
+
+  await page.goto("/about");
+  await expect(page.getByRole("heading", { level: 1, name: "യാത്ര ഒരു പട്ടികയല്ല. വീട്ടിലേക്ക് കൊണ്ടുപോകുന്നൊരു അനുഭവമാണ്." })).toBeVisible();
+  await locale.selectOption("ar");
+  await expect(page.getByRole("heading", { level: 1, name: "السفر ليس قائمة مهام. إنه شعور تحمله معك إلى المنزل." })).toBeVisible();
 });
