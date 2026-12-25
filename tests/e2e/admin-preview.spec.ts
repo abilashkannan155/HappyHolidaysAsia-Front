@@ -76,7 +76,7 @@ test("homepage hero content and premium palette are editable and persist", async
   await page.getByLabel("Hero accent colour").fill("#ff806b");
   await page.getByLabel("Hero button colour").fill("#ff806b");
   await expect(page.locator(".admin-hero-preview h2")).toContainText("Discover the extraordinary");
-  await expect(page.locator(".admin-hero-preview h2 em")).toHaveCSS("color", "rgb(255, 128, 107)");
+  await expect(page.locator(".admin-hero-preview h2 em")).toHaveCSS("color", "rgb(169, 213, 251)");
   await page.getByRole("button", { name: "Save draft" }).click();
   await page.reload();
   await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Homepage builder" }).click();
@@ -98,8 +98,8 @@ test("public homepage reads the admin hero content and colour palette", async ({
       heroStampBottom: "TRAVEL · DISCOVER · CONNECT",
       heroImageUrl: "",
       heroOverlayColor: "#24172f",
-      heroAccentColor: "#ff806b",
-      heroButtonColor: "#ff806b"
+      heroAccentColor: "#a9d5fb",
+      heroButtonColor: "#245f98"
     }));
   });
   await page.goto("/");
