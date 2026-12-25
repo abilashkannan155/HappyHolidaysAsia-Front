@@ -76,7 +76,7 @@ test("homepage hero content and premium palette are editable and persist", async
   await page.getByLabel("Hero accent colour").fill("#ff806b");
   await page.getByLabel("Hero button colour").fill("#ff806b");
   await expect(page.locator(".admin-hero-preview h2")).toContainText("Discover the extraordinary");
-  await expect(page.locator(".admin-hero-preview h2 em")).toHaveCSS("color", "rgb(169, 213, 251)");
+  await expect(page.locator(".admin-hero-preview h2 em")).toHaveCSS("color", "rgb(255, 128, 107)");
   await page.getByRole("button", { name: "Save draft" }).click();
   await page.reload();
   await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Homepage builder" }).click();
