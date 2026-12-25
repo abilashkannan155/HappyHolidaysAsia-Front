@@ -2640,3 +2640,49 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
 .admin-top-actions-v2 button+button{margin-left:8px}
 .admin-login-card{box-sizing:border-box;max-width:100%;min-width:0}
 .admin-login-screen{box-sizing:border-box;overflow-x:hidden}
+
+
+/* Homepage-integrated editorial story of travel */
+.home-travel-story{padding:clamp(64px,8vw,112px) 0;background:#f0ece4;color:#282531;scroll-margin-top:90px}
+.home-travel-story-inner{display:grid;gap:32px}
+.home-travel-story-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:32px}
+.home-travel-story-heading>div:first-child{max-width:780px}
+.home-travel-story-heading .eyebrow{color:#a44e39}
+.home-travel-story-heading h2{margin:14px 0 16px;font:400 clamp(38px,5.5vw,68px)/1.02 Georgia,serif;letter-spacing:-.045em}
+.home-travel-story-heading h2 em{color:#a44e39;font-weight:400}
+.home-travel-story-heading p{max-width:690px;color:#5e5a58;font-size:14px;line-height:1.8}
+.home-travel-story-mark{display:grid;justify-items:end;gap:9px;padding:0 0 7px;color:#a44e39}
+.home-travel-story-mark span{font-size:8px;font-weight:800;letter-spacing:.15em}
+.home-travel-story-mark strong{font:400 30px Georgia,serif;color:#292431}
+.home-travel-story-feature{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);min-height:430px;background:#fff;border:1px solid #e4ded4}
+.home-travel-story-image{position:relative;min-height:430px;overflow:hidden;background:#d9d2c8}
+.home-travel-story-image:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(0deg,#17131b88,transparent)}
+.home-travel-story-image>img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.home-travel-story-image>span{position:absolute;z-index:1;left:22px;bottom:22px;padding:8px 11px;border:1px solid #ffffff70;border-radius:99px;background:#201b28a8;color:#fff;font-size:10px}
+.home-travel-story-image-controls{position:absolute;z-index:2;right:20px;bottom:18px;display:flex;gap:8px}
+.home-travel-story-image-controls button{width:39px;height:39px;display:grid;place-items:center;border:1px solid #ffffff80;border-radius:50%;background:#201b28b8;color:#fff;cursor:pointer}
+.home-travel-story-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(25px,4vw,52px)}
+.home-travel-story-chapter{color:#a44e39;font-size:9px;font-weight:800;letter-spacing:.17em}
+.home-travel-story-copy h3{margin:14px 0;font:400 clamp(28px,3.2vw,42px)/1.08 Georgia,serif;letter-spacing:-.03em}
+.home-travel-story-copy p{color:#625e5b;font-size:12px;line-height:1.8}
+.home-travel-story-copy .home-travel-story-lead{color:#332f35;font-size:14px;line-height:1.7}
+.home-travel-story-route{display:flex;gap:9px;align-items:flex-start;margin:13px 0;color:#a44e39;font-size:10px;line-height:1.6}
+.home-travel-story-route span{color:#55504e}
+.home-travel-story-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin:15px 0}
+.home-travel-story-actions button,.home-travel-story-actions a{display:inline-flex;align-items:center;gap:7px;border:0;background:none;color:#a44e39;font-size:10px;font-weight:800;text-decoration:none;cursor:pointer}
+.home-travel-story-copy>small{margin-top:8px;color:#79716a;font-size:9px;line-height:1.6}
+.home-travel-story-rail{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid #d9d1c6;border-bottom:1px solid #d9d1c6}
+.home-travel-story-rail button{display:grid;align-content:start;gap:7px;min-height:96px;padding:15px 13px;border:0;border-right:1px solid #d9d1c6;background:transparent;text-align:left;cursor:pointer}
+.home-travel-story-rail button:last-child{border-right:0}
+.home-travel-story-rail button>span{color:#a44e39;font-size:9px;font-weight:800}
+.home-travel-story-rail button strong{color:#655f59;font-size:9px}
+.home-travel-story-rail button small{color:#39343a;font:400 13px/1.35 Georgia,serif}
+.home-travel-story-rail button.active{background:#e7dfd4;box-shadow:inset 0 3px #a44e39}
+.home-travel-story-footer{display:flex;justify-content:space-between;align-items:center;gap:18px}
+.home-travel-story-footer>span{color:#756d65;font-size:8px;font-weight:800;letter-spacing:.15em}
+.home-travel-story-footer button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;color:#a44e39;font-size:11px;font-weight:800;cursor:pointer}
+.global-whatsapp-contact{position:fixed;z-index:90;right:24px;bottom:24px;display:flex;align-items:center;gap:10px;padding:13px 17px;border:1px solid #ffffff65;border-radius:999px;background:#176b4a;color:#fff;box-shadow:0 12px 34px #172d2440;font-size:12px;font-weight:750;text-decoration:none;transition:transform .2s,box-shadow .2s}
+.global-whatsapp-contact:hover{transform:translateY(-3px);box-shadow:0 16px 38px #172d2450}
+.global-whatsapp-contact i{font-style:normal;font-size:15px}
+@media(max-width:900px){.home-travel-story-feature{grid-template-columns:1fr}.home-travel-story-image{min-height:360px}.home-travel-story-copy{padding:28px}.home-travel-story-rail{grid-template-columns:repeat(4,minmax(0,1fr))}.home-travel-story-rail button:nth-child(4n){border-right:0}}
+@media(max-width:600px){.home-travel-story{padding:56px 0}.home-travel-story-heading{align-items:flex-start}.home-travel-story-mark{display:none}.home-travel-story-heading h2{font-size:42px}.home-travel-story-image{min-height:280px}.home-travel-story-copy{padding:22px}.home-travel-story-rail{grid-template-columns:repeat(2,minmax(0,1fr))}.home-travel-story-rail button:nth-child(2n){border-right:0}.home-travel-story-footer{align-items:flex-start;flex-direction:column}.global-whatsapp-contact{right:14px;bottom:14px;padding:13px;border-radius:50%;width:50px;height:50px;justify-content:center}.global-whatsapp-contact span,.global-whatsapp-contact i{display:none}}
