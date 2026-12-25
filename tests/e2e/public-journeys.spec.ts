@@ -123,3 +123,33 @@ test("the public site is English-only and has no language switcher", async ({ pa
   await expect(page.getByLabel("Email")).toBeVisible();
   await expect(page.getByLabel("Destination ideas")).toBeVisible();
 });
+
+
+test("offers filters and expiry states are usable", async ({ page }) => {
+  await page.goto("/offers");
+  await expect(page.getByRole("heading", { level: 1, name: "Offers worth making time for." })).toBeVisible();
+  const available = page.getByRole("button", { name: "Available now" });
+  const ended = page.getByRole("button", { name: "Ended" });
+  await available.click();
+  await expect(available).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".offers-result-count")).toBeVisible();
+  await ended.click();
+  await expect(ended).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".offers-result-count")).toBeVisible();
+  await page.getByRole("button", { name: "All offers" }).click();
+  await expect(page.getByRole("button", { name: "All offers" })).toHaveAttribute("aria-pressed", "true");
+});
+
+test("referral partner interest can be previewed with consent", async ({ page }) => {
+  await page.goto("/partners");
+  await page.getByRole("button", { name: "Become a referral partner" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Let’s grow through good recommendations." })).toBeVisible();
+  await dialog.getByLabel("Your name").fill("Demo Partner");
+  await dialog.getByLabel("Email").fill("partner@example.com");
+  await dialog.getByLabel("Phone / WhatsApp").fill("+919876543210");
+  await dialog.getByLabel("I agree to be contacted about the referral partner program.").check();
+  await dialog.getByRole("button", { name: "Save partner interest" }).click();
+  await expect(dialog.getByRole("heading", { name: "Thank you for your interest." })).toBeVisible();
+  await expect(dialog.getByText(/saved in this browser preview only/i)).toBeVisible();
+});
