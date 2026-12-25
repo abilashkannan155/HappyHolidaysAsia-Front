@@ -38,7 +38,8 @@ export async function getTravelTimeline(signal?: AbortSignal): Promise<{items:Tr
     const dataRoot=root?.data&&typeof root.data==="object"&&!Array.isArray(root.data)?root.data as {items?:unknown;filmUrl?:unknown;videoUrl?:unknown}:null;\n    const list=Array.isArray(root?.data)?root.data:Array.isArray(dataRoot?.items)?dataRoot.items:Array.isArray(root?.items)?root.items:null;
     if(!list) return {items:demoTimeline,source:"demo",filmUrl:import.meta.env.VITE_TRAVEL_STORY_VIDEO_URL||""};
     const valid=list.filter((x):x is TravelEra=>!!x&&typeof x==="object"&&["id","period","title","summary","story","route","destination","destinationView","image","imageAlt","sourceTitle","sourceUrl"].every(k=>typeof (x as Record<string,unknown>)[k]==="string"));
-    const filmCandidate=typeof root.filmUrl==="string"?root.filmUrl:typeof root.videoUrl==="string"?root.videoUrl:typeof (root.data as {filmUrl?:unknown}|null)?.filmUrl==="string"?(root.data as {filmUrl:string}).filmUrl:"";\n    return {items:valid,source:"api",filmUrl:filmCandidate||import.meta.env.VITE_TRAVEL_STORY_VIDEO_URL||""};
+    const filmCandidate=typeof root.filmUrl==="string"?root.filmUrl:typeof root.videoUrl==="string"?root.videoUrl:typeof dataRoot?.filmUrl==="string"?dataRoot.filmUrl:typeof dataRoot?.videoUrl==="string"?dataRoot.videoUrl:"";
+    return {items:valid,source:"api",filmUrl:filmCandidate||import.meta.env.VITE_TRAVEL_STORY_VIDEO_URL||""};
   } catch(error) {
     if(error instanceof DOMException&&error.name==="AbortError") throw error;
     return {items:demoTimeline,source:"demo",filmUrl:import.meta.env.VITE_TRAVEL_STORY_VIDEO_URL||""};
