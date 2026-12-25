@@ -3129,3 +3129,23 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-points b {
 body:has(.site-header):not(:has(.admin-shell-v2)) .fine-print {
   color:#586879;
 }
+
+
+/* Final focused AA text-contrast fixes for destination and experience editorial pages. */
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-guide-lead>p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-guide-notes p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-intelligence-heading>p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-season-panel>div>p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-season-cards article>span,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-season-cards article p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-essential-grid article>span,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-essential-grid article p {
+  color:#46596c;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-copy small {
+  color:#ffe0a6;
+  text-shadow:0 1px 3px rgba(0,0,0,.72);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
+  background:linear-gradient(0deg,rgba(8,24,39,.94) 0%,rgba(8,24,39,.72) 48%,rgba(8,24,39,.12) 100%);
+}
