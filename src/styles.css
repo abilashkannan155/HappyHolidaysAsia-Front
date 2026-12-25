@@ -2907,7 +2907,6 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
 .public-homepage .global-hero { background:var(--hero-overlay,#142f4d); }
 .public-homepage .global-hero-copy h1 em { color:var(--hero-accent,#a9d5fb); }
 /* Keep the default global hero typography from overriding saved homepage-builder palette values. */
-.public-homepage .global-hero { --hero-overlay:var(--hero-overlay,#142f4d); --hero-accent:var(--hero-accent,#a9d5fb); --hero-button:var(--hero-button,#245f98); }
 .public-homepage .global-hero-copy h1 em { color:var(--hero-accent); }
 .public-homepage .global-hero-kicker,.public-homepage .global-hero-season,.public-homepage .global-price-note strong,.public-homepage .global-seasonal>span,.public-homepage .global-seasonal button small,.public-homepage .global-discovery>span { color:var(--hero-accent); }
 .public-homepage .global-hero-kicker span { background:var(--hero-accent); }
