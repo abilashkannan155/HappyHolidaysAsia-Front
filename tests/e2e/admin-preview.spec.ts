@@ -1,5 +1,15 @@
 import { expect, test } from "@playwright/test";
 
+const DEMO_ADMIN_EMAIL = "demo.admin@happyholidays.asia";
+const DEMO_ADMIN_PASSWORD = "HappyDemo@2027";
+
+test.beforeEach(async ({ page }) => {
+  await page.goto("/admin");
+  await page.getByLabel("Password").fill(DEMO_ADMIN_PASSWORD);
+  await page.getByRole("button", { name: /enter admin workspace/i }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Good morning, team." })).toBeVisible();
+});
+
 test("admin content studio keeps the public site English-only", async ({ page }) => {
   await page.goto("/admin");
   await expect(page.getByRole("heading", { level: 1, name: "Good morning, team." })).toBeVisible();
@@ -99,4 +109,39 @@ test("public homepage reads the admin hero content and colour palette", async ({
   await expect(page.locator(".global-hero")).toHaveCSS("background-color", "rgb(36, 23, 47)");
   await expect(page.locator(".global-primary-cta")).toContainText("Explore journeys");
   await expect(page.locator(".global-heritage-stamp")).toContainText("2027");
+});
+
+
+test("admin demo access gate exposes credentials and supports sign out", async ({ page }) => {
+  await page.getByRole("button", { name: "Sign out" }).click();
+  await expect(page.getByRole("heading", { name: "Welcome back." })).toBeVisible();
+  await expect(page.getByText(DEMO_ADMIN_EMAIL)).toBeVisible();
+  await expect(page.getByText(DEMO_ADMIN_PASSWORD)).toBeVisible();
+  await page.getByLabel("Password").fill(DEMO_ADMIN_PASSWORD);
+  await page.getByRole("button", { name: /enter admin workspace/i }).click();
+  await expect(page.getByRole("heading", { name: "Good morning, team." })).toBeVisible();
+});
+
+test("admin sidebar uses the API response when a role-filtered navigation payload is available", async ({ page }) => {
+  await page.route("**/api/admin/navigation", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({ data: { groups: [
+      { id: "workspace", label: "MY WORKSPACE", sortOrder: 1, items: [
+        { id: "overview", label: "Overview", enabled: true, sortOrder: 1 },
+        { id: "packages", label: "Journey library", enabled: true, sortOrder: 2 }
+      ]}
+    ]}})
+  }));
+  await page.reload();
+  await expect(page.getByRole("navigation", { name: "Admin workspace navigation" }).getByRole("button", { name: "Journey library" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Admin workspace navigation" }).getByRole("button", { name: "Destinations" })).toHaveCount(0);
+  await expect(page.getByText("API connected")).toBeVisible();
+});
+
+test("admin sidebar falls back to demo navigation when the API is unavailable", async ({ page }) => {
+  await page.route("**/api/admin/navigation", route => route.abort());
+  await page.reload();
+  await expect(page.getByRole("navigation", { name: "Admin workspace navigation" }).getByRole("button", { name: "Packages & itineraries" })).toBeVisible();
+  await expect(page.getByText(/Demo navigation active/i)).toBeVisible();
 });
