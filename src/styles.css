@@ -2638,3 +2638,5 @@ main.inner-page .section-heading .eyebrow { color: #536258; }
 .admin-login-demo small{margin-top:4px;color:#c6b8cb;font-size:9px;line-height:1.6}
 .admin-login-back{margin-top:23px;padding:7px 0;border:0;background:transparent;color:#eadfeb;font-size:11px;cursor:pointer}
 .admin-top-actions-v2 button+button{margin-left:8px}
+.admin-login-card{box-sizing:border-box;max-width:100%;min-width:0}
+.admin-login-screen{box-sizing:border-box;overflow-x:hidden}
