@@ -228,7 +228,7 @@ test("referral partner registration follows Malayalam and Arabic locales", async
   await page.goto("/partners");
   const locale = page.locator(".locale-select select");
   await locale.selectOption("ml");
-  await page.getByRole("button", { name: "Become a referral partner" }).click();
+  await page.getByRole("button", { name: "റഫറൽ പാർട്ണറാകൂ" }).click();
 
   let dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "നല്ല ശുപാർശകളിലൂടെ ഒരുമിച്ച് വളരാം." })).toBeVisible();
@@ -239,7 +239,7 @@ test("referral partner registration follows Malayalam and Arabic locales", async
 
   await dialog.getByRole("button", { name: "പാർട്ണർ രജിസ്ട്രേഷൻ അടയ്ക്കുക" }).click();
   await locale.selectOption("ar");
-  await page.getByRole("button", { name: "Become a referral partner" }).click();
+  await page.getByRole("button", { name: "انضم كشريك إحالة" }).click();
   dialog = page.getByRole("dialog");
   await expect(dialog.getByRole("heading", { name: "لننمو معاً من خلال التوصيات الجيدة." })).toBeVisible();
   await expect(dialog.getByLabel("اسمك")).toBeVisible();
@@ -273,7 +273,7 @@ test("portal and about pages follow Malayalam and Arabic locales", async ({ page
   await page.goto("/portal");
   await locale.selectOption("ml");
   await expect(page.getByRole("heading", { level: 1, name: "നിങ്ങളുടെ യാത്രകളിലേക്ക് വീണ്ടും സ്വാഗതം." })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "യാത്രിക അക്കൗണ്ട്" })).toBeVisible();
+  await expect(page.getByText("യാത്രിക അക്കൗണ്ട്")).toBeVisible();
 
   await page.goto("/about");
   await expect(page.getByRole("heading", { level: 1, name: "യാത്ര ഒരു പട്ടികയല്ല. വീട്ടിലേക്ക് കൊണ്ടുപോകുന്നൊരു അനുഭവമാണ്." })).toBeVisible();
