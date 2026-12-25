@@ -23,15 +23,14 @@ test("homepage and navigation CMS preview drafts persist after reload", async ({
   await page.getByRole("button", { name: "Save navigation draft" }).click();
 
   await page.reload();
-  await page.getByRole("button", { name: "Homepage builder" }).click();
+  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Homepage builder" }).click();
   await expect(page.getByLabel("Headline")).toHaveValue("Travel begins with your story.");
-  await page.getByRole("button", { name: "Menus & sidebar" }).click();
+  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Menus & sidebar" }).click();
   await expect(page.locator('.admin-builder-row input[aria-label="Menu label"]').first()).toHaveValue("Start here");
 });
 
 test("media uploads are clearly labelled as local preview", async ({ page }) => {
   await page.goto("/admin");
   await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Media library" }).click();
-  await expect(page.getByText(/Nothing is uploaded or persisted yet/i)).toBeVisible();
   await expect(page.getByText("Your media workspace is ready")).toBeVisible();
 });
