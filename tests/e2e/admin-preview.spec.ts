@@ -13,12 +13,12 @@ test("admin content studio keeps the public site English-only", async ({ page })
 
 test("homepage and navigation CMS preview drafts persist after reload", async ({ page }) => {
   await page.goto("/admin");
-  await page.getByRole("button", { name: "Homepage builder" }).click();
+  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Homepage builder" }).click();
   await page.getByLabel("Headline").fill("Travel begins with your story.");
   await page.getByRole("button", { name: "Save draft" }).click();
   await expect(page.getByText(/saved in this browser preview only/i)).toBeVisible();
 
-  await page.getByRole("button", { name: "Menus & sidebar" }).click();
+  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Menus & sidebar" }).click();
   await page.locator('.admin-builder-row input[aria-label="Menu label"]').first().fill("Start here");
   await page.getByRole("button", { name: "Save navigation draft" }).click();
 
@@ -31,7 +31,7 @@ test("homepage and navigation CMS preview drafts persist after reload", async ({
 
 test("media uploads are clearly labelled as local preview", async ({ page }) => {
   await page.goto("/admin");
-  await page.getByRole("button", { name: "Media library" }).click();
+  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Media library" }).click();
   await expect(page.getByText(/Nothing is uploaded or persisted yet/i)).toBeVisible();
   await expect(page.getByText("Your media workspace is ready")).toBeVisible();
 });
