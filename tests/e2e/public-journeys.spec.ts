@@ -157,3 +157,20 @@ test("referral partner interest can be previewed with consent", async ({ page })
   await expect(page.getByRole("dialog").getByRole("heading", { name: "Let’s grow through good recommendations." })).toBeVisible();
   await expect(page.getByLabel("Your name")).toHaveValue("");
 });
+
+
+test("journey enquiry validates, reviews and clearly identifies the demo submission state", async ({ page }) => {
+  await page.goto("/journey/kerala-backwater-and-hills");
+  await page.getByRole("button", { name: "Enquire about this trip" }).click();
+  const dialog = page.getByRole("dialog");
+  await expect(dialog.getByRole("heading", { name: "Start with the details." })).toBeVisible();
+  await dialog.getByLabel("Your name").fill("Demo Traveller");
+  await dialog.getByLabel("Email address").fill("traveller@example.com");
+  await dialog.getByLabel("Phone / WhatsApp").fill("+919876543210");
+  await dialog.getByLabel("I agree to be contacted about this travel enquiry.").check();
+  await dialog.getByRole("button", { name: "Review enquiry" }).click();
+  await expect(dialog.getByRole("heading", { name: "Review your enquiry." })).toBeVisible();
+  await dialog.getByRole("button", { name: "Submit enquiry" }).click();
+  await expect(dialog.getByText(/frontend demo/i)).toBeVisible();
+  await expect(dialog.getByText(/have not been sent or stored/i)).toBeVisible();
+});
