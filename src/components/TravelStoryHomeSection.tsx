@@ -5,11 +5,11 @@ import { getTravelTimeline,type TravelEra } from "../services/travelStoryService
 export default function TravelStoryHomeSection({onNavigate}:{onNavigate:(view:string)=>void}){
  const [items,setItems]=useState<TravelEra[]>([]);
  const [active,setActive]=useState("");
- const [filmUrl,setFilmUrl]=useState("");
+ const [filmUrl,setFilmUrl]=useState(()=>{try{return JSON.parse(window.localStorage.getItem("happy-holidays-asia:admin-homepage:v1")||"{}").travelStoryVideoUrl||"";}catch{return "";}});
  
  useEffect(()=>{
   const controller=new AbortController();
-  getTravelTimeline(controller.signal).then(result=>{if(!controller.signal.aborted){setItems(result.items);setActive(result.items[0]?.id||"");setFilmUrl(result.filmUrl);}});
+  getTravelTimeline(controller.signal).then(result=>{if(!controller.signal.aborted){setItems(result.items);setActive(result.items[0]?.id||"");setFilmUrl(()=>{try{return JSON.parse(window.localStorage.getItem("happy-holidays-asia:admin-homepage:v1")||"{}").travelStoryVideoUrl||result.filmUrl;}catch{return result.filmUrl;}});}});
   return()=>controller.abort();
  },[]);
  const selected=items.find(item=>item.id===active)||items[0];
