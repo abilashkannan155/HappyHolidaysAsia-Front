@@ -174,3 +174,22 @@ test("journey enquiry validates, reviews and clearly identifies the demo submiss
   await expect(dialog.getByText(/frontend demo/i)).toBeVisible();
   await expect(dialog.getByText(/have not been sent or stored/i)).toBeVisible();
 });
+
+
+test("homepage includes the story of travel and its chapter selector", async ({ page }) => {
+  await page.goto("/");
+  const story = page.locator("#story-of-travel");
+  await expect(story).toBeVisible();
+  await expect(story.getByRole("heading", { name: /Before there were holidays/i })).toBeVisible();
+  await expect(story.getByRole("button", { name: /Ancient civilisations/i })).toBeVisible();
+  await story.getByRole("button", { name: /Ancient civilisations/i }).click();
+  await expect(story.getByRole("heading", { name: /Journeys across Egypt, Greece and Rome/i })).toBeVisible();
+});
+
+test("public pages expose the official WhatsApp contact action", async ({ page }) => {
+  await page.goto("/");
+  const contact = page.getByRole("link", { name: /Chat with Happy Holidays Asia on WhatsApp/i });
+  await expect(contact).toBeVisible();
+  await expect(contact).toHaveAttribute("href", /^https:\/\/wa\.me\/919895210343/);
+  await expect(page.locator(".footer-whatsapp")).toHaveAttribute("href", /^https:\/\/wa\.me\/919895210343/);
+});
