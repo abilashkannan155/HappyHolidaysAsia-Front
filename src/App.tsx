@@ -211,26 +211,26 @@ export default function App() {
       {partnerDialog && (
         <div className="modal-backdrop" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setPartnerDialog(false); }}>
           <section className="enquiry-modal" role="dialog" aria-modal="true" aria-labelledby="partner-title">
-            <button className="modal-close" onClick={() => setPartnerDialog(false)} aria-label="Close partner registration"><X /></button>
+            <button className="modal-close" onClick={() => setPartnerDialog(false)} aria-label={getTranslations(locale).partnerClose}><X /></button>
             {partnerSubmitted ? (
               <div className="success-state" role="status">
                 <CheckCircle size={48} />
-                <h2>Thank you for your interest.</h2>
-                <p>Your partner interest is saved in this browser preview only. Live verification and activation require the partner API.</p>
-                <button className="btn btn-dark" onClick={() => setPartnerDialog(false)}>Done</button>
+                <h2>{getTranslations(locale).partnerThankYou}</h2>
+                <p>{getTranslations(locale).partnerSaved}</p>
+                <button className="btn btn-dark" onClick={() => setPartnerDialog(false)}>{getTranslations(locale).partnerDone}</button>
               </div>
             ) : (
               <>
-                <span className="eyebrow">REFERRAL PARTNER COMMUNITY</span>
-                <h2 id="partner-title">Let's grow through good recommendations.</h2>
-                <p className="modal-sub">Register your interest. The team will review your details and share program terms before activation.</p>
+                <span className="eyebrow">{getTranslations(locale).partnerEyebrow}</span>
+                <h2 id="partner-title">{getTranslations(locale).partnerTitle}</h2>
+                <p className="modal-sub">{getTranslations(locale).partnerIntro}</p>
                 <form className="enquiry-form" onSubmit={event => { event.preventDefault(); setPartnerSubmitted(true); }}>
-                  <label>Your name<input required value={partnerForm.name} onChange={event => setPartnerForm({ ...partnerForm, name: event.target.value })} placeholder="Full name" autoComplete="name" /></label>
-                  <label>Email<input required type="email" value={partnerForm.email} onChange={event => setPartnerForm({ ...partnerForm, email: event.target.value })} placeholder="you@example.com" autoComplete="email" /></label>
-                  <label>Phone / WhatsApp<input required value={partnerForm.phone} onChange={event => setPartnerForm({ ...partnerForm, phone: event.target.value })} placeholder="+91" autoComplete="tel" /></label>
-                  <label>How would you like to share journeys?<select value={partnerForm.channel} onChange={event => setPartnerForm({ ...partnerForm, channel: event.target.value })}><option>Friends and community</option><option>Social media</option><option>As a customer / traveller</option><option>College or local community</option></select></label>
-                  <label className="consent"><input type="checkbox" required /> I agree to be contacted about the referral partner program.</label>
-                  <button className="btn btn-dark form-submit" type="submit">Save partner interest <span>→</span></button>
+                  <label>{getTranslations(locale).partnerName}<input required value={partnerForm.name} onChange={event => setPartnerForm({ ...partnerForm, name: event.target.value })} placeholder={getTranslations(locale).partnerNamePlaceholder} autoComplete="name" /></label>
+                  <label>{getTranslations(locale).partnerEmail}<input required type="email" value={partnerForm.email} onChange={event => setPartnerForm({ ...partnerForm, email: event.target.value })} placeholder={getTranslations(locale).partnerEmailPlaceholder} autoComplete="email" /></label>
+                  <label>{getTranslations(locale).partnerPhone}<input required value={partnerForm.phone} onChange={event => setPartnerForm({ ...partnerForm, phone: event.target.value })} placeholder={getTranslations(locale).partnerPhonePlaceholder} autoComplete="tel" /></label>
+                  <label>{getTranslations(locale).partnerChannel}<select value={partnerForm.channel} onChange={event => setPartnerForm({ ...partnerForm, channel: event.target.value })}><option value="Friends and community">{getTranslations(locale).partnerFriends}</option><option value="Social media">{getTranslations(locale).partnerSocial}</option><option value="As a customer / traveller">{getTranslations(locale).partnerCustomer}</option><option value="College or local community">{getTranslations(locale).partnerCollege}</option></select></label>
+                  <label className="consent"><input type="checkbox" required /> {getTranslations(locale).partnerConsent}</label>
+                  <button className="btn btn-dark form-submit" type="submit">{getTranslations(locale).partnerSave} <span>→</span></button>
                 </form>
               </>
             )}
