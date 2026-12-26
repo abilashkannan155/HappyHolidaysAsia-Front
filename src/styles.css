@@ -3228,7 +3228,7 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .destination-ticker-heading span{font-size:9px;letter-spacing:.17em;font-weight:800;color:#65451d}
 .destination-ticker-heading strong{font-family:Georgia,serif;font-size:clamp(17px,2vw,23px);font-weight:500;color:#18334c}
 .destination-ticker-window{overflow:hidden}
-.destination-ticker-track{display:flex;width:max-content;animation:destinationTickerMove 46s linear infinite}
+.destination-ticker-track{display:flex;width:max-content;animation:destinationTickerMove 90s linear infinite}
 .destination-ticker-window:hover .destination-ticker-track,.destination-ticker-window:focus-within .destination-ticker-track{animation-play-state:paused}
 .destination-ticker-group{display:flex;flex:none;align-items:center;gap:13px;padding-right:13px}
 .destination-ticker-item{display:flex;align-items:center;gap:13px;min-width:270px;padding:12px 17px;border:1px solid #e1d8c8;border-radius:12px;background:#fffdf9;text-align:left;color:#18334c;transition:transform .2s,border-color .2s}
@@ -3237,5 +3237,15 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .destination-ticker-item strong{font-family:Georgia,serif;font-size:14px;font-weight:500;white-space:nowrap}
 .ticker-arrow{margin-left:auto;color:#9a7747}
 @keyframes destinationTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-@media(max-width:640px){.floating-latest-offer{left:12px;bottom:84px;width:min(350px,calc(100vw - 24px));padding:12px 37px 12px 13px}.floating-offer-copy strong{font-size:15px}.floating-offer-cta{padding:9px 10px}.destination-ticker-heading{width:calc(100% - 36px);align-items:flex-start;flex-direction:column;gap:5px}.destination-ticker-item{min-width:235px;padding:11px 13px}.destination-ticker-track{animation-duration:38s}}
-@media(prefers-reduced-motion:reduce){.destination-ticker-track{animation:none}.floating-latest-offer{animation:none}}
+@media(max-width:640px){.floating-latest-offer{left:12px;bottom:84px;width:min(350px,calc(100vw - 24px));padding:12px 37px 12px 13px}.floating-offer-copy strong{font-size:15px}.floating-offer-cta{padding:9px 10px}.destination-ticker-heading{width:calc(100% - 36px);align-items:flex-start;flex-direction:column;gap:5px}.destination-ticker-item{min-width:235px;padding:11px 13px}.destination-ticker-track{animation-duration:110s}}
+@media(prefers-reduced-motion:reduce){.destination-ticker-track,.journey-carousel-marquee{animation:none!important;transform:none!important}.floating-latest-offer{animation:none}}
+
+/* Slow, seamless right-to-left featured journey marquee. */
+.journey-carousel-window{overflow:hidden;width:100%;}
+.journey-carousel-marquee{display:flex;width:max-content;overflow:visible;scroll-snap-type:none;scrollbar-width:none;padding:0 0 18px;animation:journeyMarqueeMove 100s linear infinite;}
+.journey-carousel-marquee::-webkit-scrollbar{display:none;}
+.journey-carousel-group{display:flex;flex:none;gap:22px;padding-right:22px;}
+.journey-carousel-marquee .journey-carousel-item{flex:0 0 clamp(285px,29vw,370px);}
+@keyframes journeyMarqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.journey-carousel-window:hover .journey-carousel-marquee{animation-play-state:paused;}
+@media(max-width:640px){.journey-carousel-group{gap:14px;padding-right:14px}.journey-carousel-marquee .journey-carousel-item{flex-basis:84vw}}
