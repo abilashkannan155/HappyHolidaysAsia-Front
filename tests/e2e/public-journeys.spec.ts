@@ -186,3 +186,10 @@ test("public pages expose the official WhatsApp contact action", async ({ page }
 });
 
 
+
+
+test("public navigation omits the removed Stories section", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("button", { name: "Stories" })).toHaveCount(0);
+  await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("button", { name: "Ways to Travel" })).toBeVisible();
+});
