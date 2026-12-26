@@ -63,6 +63,20 @@ export default function App() {
   });
   const [offerDismissed, setOfferDismissed] = useState(false);
   useEffect(() => {
+    if (view === "admin") return;
+    try {
+      const saved = JSON.parse(window.localStorage.getItem("happy-holidays-asia:admin-content:v1") || "{}");
+      const offers = Array.isArray(saved.offers) ? saved.offers : [];
+      const latest = [...offers].reverse().find((offer: unknown) => {
+        if (!offer || typeof offer !== "object") return false;
+        const row = offer as { name?: unknown; detail?: unknown; status?: unknown };
+        return typeof row.name === "string" && typeof row.detail === "string" && ["Published", "Scheduled"].includes(String(row.status));
+      });
+      setFloatingOffer(latest ? { name: latest.name, detail: latest.detail } : null);
+    } catch { setFloatingOffer(null); }
+  }, [view]);
+
+  useEffect(() => {
     const syncOffer = (event: StorageEvent) => {
       if (event.key !== "happy-holidays-asia:admin-content:v1") return;
       try {
