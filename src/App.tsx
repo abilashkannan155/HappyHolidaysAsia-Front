@@ -49,6 +49,52 @@ export default function App() {
   const [partnerForm, setPartnerForm] = useState({ name: "", email: "", phone: "", channel: "Friends and community" });
   const [enquiryCount, setEnquiryCount] = useState(0);
   const [dishaContext, setDishaContext] = useState<Record<string,string> | null>(null);
+  const [floatingOffer, setFloatingOffer] = useState<{ name: string; detail: string } | null>(() => {
+    try {
+      const saved = JSON.parse(window.localStorage.getItem("happy-holidays-asia:admin-content:v1") || "{}");
+      const offers = Array.isArray(saved.offers) ? saved.offers : [];
+      const latest = [...offers].reverse().find((offer: unknown) => {
+        if (!offer || typeof offer !== "object") return false;
+        const row = offer as { name?: unknown; detail?: unknown; status?: unknown };
+        return typeof row.name === "string" && typeof row.detail === "string" && ["Published", "Scheduled"].includes(String(row.status));
+      });
+      return latest ? { name: latest.name, detail: latest.detail } : null;
+    } catch { return null; }
+  });
+  const [offerDismissed, setOfferDismissed] = useState(false);
+  useEffect(() => {
+    if (view === "admin") return;
+    try {
+      const saved = JSON.parse(window.localStorage.getItem("happy-holidays-asia:admin-content:v1") || "{}");
+      const offers = Array.isArray(saved.offers) ? saved.offers : [];
+      const latest = [...offers].reverse().find((offer: unknown) => {
+        if (!offer || typeof offer !== "object") return false;
+        const row = offer as { name?: unknown; detail?: unknown; status?: unknown };
+        return typeof row.name === "string" && typeof row.detail === "string" && ["Published", "Scheduled"].includes(String(row.status));
+      });
+      setFloatingOffer(latest ? { name: latest.name, detail: latest.detail } : null);
+    } catch { setFloatingOffer(null); }
+  }, [view]);
+
+  useEffect(() => {
+    const syncOffer = (event: StorageEvent) => {
+      if (event.key !== "happy-holidays-asia:admin-content:v1") return;
+      try {
+        const saved = JSON.parse(event.newValue || "{}");
+        const offers = Array.isArray(saved.offers) ? saved.offers : [];
+        const latest = [...offers].reverse().find((offer: unknown) => {
+          if (!offer || typeof offer !== "object") return false;
+          const row = offer as { name?: unknown; detail?: unknown; status?: unknown };
+          return typeof row.name === "string" && typeof row.detail === "string" && ["Published", "Scheduled"].includes(String(row.status));
+        });
+        setFloatingOffer(latest ? { name: latest.name, detail: latest.detail } : null);
+        setOfferDismissed(false);
+      } catch { setFloatingOffer(null); }
+    };
+    window.addEventListener("storage", syncOffer);
+    return () => window.removeEventListener("storage", syncOffer);
+  }, []);
+
 
   const rtl = false;
   const pageMetadata = getPageMetadata(view, selectedTour?.title);
@@ -185,6 +231,14 @@ export default function App() {
       {view !== "admin" && <><div className="topline"><span>Thoughtful journeys, wherever you call home.</span><span>India · UAE · The world <b>↗</b></span></div><Header locale={locale} onNavigate={navigate} /></>}
       <Suspense fallback={<div className="page-loading" role="status">Preparing your journey…</div>}>{page}</Suspense>
       {view !== "admin" && <Footer locale={locale} onNavigate={navigate} />}
+      {view !== "admin" && floatingOffer && !offerDismissed && (
+        <aside className="floating-latest-offer" aria-label="Latest holiday offer">
+          <span className="floating-offer-label">LATEST OFFER</span>
+          <div className="floating-offer-copy"><strong>{floatingOffer.name}</strong><small>{floatingOffer.detail}</small></div>
+          <button className="floating-offer-cta" onClick={() => navigate("offers")}>View offer <span aria-hidden="true">↗</span></button>
+          <button className="floating-offer-close" onClick={() => setOfferDismissed(true)} aria-label="Dismiss latest offer">×</button>
+        </aside>
+      )}
       {view !== "admin" && <a className="global-whatsapp-contact" href={getWhatsAppUrl()} target="_blank" rel="noreferrer" aria-label="Chat on WhatsApp"><WhatsappLogo size={21}/><span>Chat on WhatsApp</span><i>↗</i></a>}
       {view !== "admin" && <Suspense fallback={null}><DishaAssistant locale={locale} onTour={openTour} onNavigate={navigate} onEnquire={openEnquiry} initialContext={dishaContext} /></Suspense>}
       <button className="back-top" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} aria-label="Back to top"><ArrowUp /></button>

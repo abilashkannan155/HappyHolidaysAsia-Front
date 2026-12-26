@@ -3209,3 +3209,33 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
   opacity:1 !important;
   font-weight:500;
 }
+
+
+/* Site-wide latest offer: compact, dismissible and clear of the primary contact controls. */
+.floating-latest-offer{position:fixed;z-index:45;left:22px;bottom:24px;width:min(370px,calc(100vw - 32px));display:grid;grid-template-columns:1fr auto;gap:7px 12px;padding:15px 42px 14px 17px;border:1px solid #e8d7b7;border-radius:15px;background:linear-gradient(135deg,#fffdf8,#f7f0e4);box-shadow:0 16px 44px #172b3b24;color:#18334c;animation:offerFloatIn .45s ease both}
+.floating-offer-label{grid-column:1/-1;font-size:9px;letter-spacing:.16em;font-weight:800;color:#9b7137}
+.floating-offer-copy{min-width:0;display:grid;gap:4px}
+.floating-offer-copy strong{font-family:Georgia,serif;font-size:17px;line-height:1.15}
+.floating-offer-copy small{font-size:11px;color:#64717a;line-height:1.35}
+.floating-offer-cta{align-self:center;border:0;border-radius:999px;background:#183b58;color:#fff;padding:10px 13px;font-size:10px;font-weight:700;white-space:nowrap}
+.floating-offer-cta span{margin-left:5px}
+.floating-offer-close{position:absolute;right:9px;top:8px;border:0;background:transparent;color:#66727a;font-size:20px;line-height:1;padding:3px}
+@keyframes offerFloatIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+/* Seamless right-to-left destination and package ticker. */
+.destination-ticker{overflow:hidden;padding:27px 0 30px;background:#f3efe7;border-block:1px solid #e8e0d2}
+.destination-ticker-heading{width:min(1240px,calc(100% - 64px));margin:0 auto 16px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
+.destination-ticker-heading span{font-size:9px;letter-spacing:.17em;font-weight:800;color:#65451d}
+.destination-ticker-heading strong{font-family:Georgia,serif;font-size:clamp(17px,2vw,23px);font-weight:500;color:#18334c}
+.destination-ticker-window{overflow:hidden}
+.destination-ticker-track{display:flex;width:max-content;animation:destinationTickerMove 46s linear infinite}
+.destination-ticker-window:hover .destination-ticker-track,.destination-ticker-window:focus-within .destination-ticker-track{animation-play-state:paused}
+.destination-ticker-group{display:flex;flex:none;align-items:center;gap:13px;padding-right:13px}
+.destination-ticker-item{display:flex;align-items:center;gap:13px;min-width:270px;padding:12px 17px;border:1px solid #e1d8c8;border-radius:12px;background:#fffdf9;text-align:left;color:#18334c;transition:transform .2s,border-color .2s}
+.destination-ticker-item:hover{transform:translateY(-2px);border-color:#b99868}
+.ticker-country{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#65451d;white-space:nowrap}
+.destination-ticker-item strong{font-family:Georgia,serif;font-size:14px;font-weight:500;white-space:nowrap}
+.ticker-arrow{margin-left:auto;color:#9a7747}
+@keyframes destinationTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:640px){.floating-latest-offer{left:12px;bottom:84px;width:min(350px,calc(100vw - 24px));padding:12px 37px 12px 13px}.floating-offer-copy strong{font-size:15px}.floating-offer-cta{padding:9px 10px}.destination-ticker-heading{width:calc(100% - 36px);align-items:flex-start;flex-direction:column;gap:5px}.destination-ticker-item{min-width:235px;padding:11px 13px}.destination-ticker-track{animation-duration:38s}}
+@media(prefers-reduced-motion:reduce){.destination-ticker-track{animation:none}.floating-latest-offer{animation:none}}
