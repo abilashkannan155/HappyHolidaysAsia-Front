@@ -113,8 +113,8 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
         <button className="pathway-card" onClick={()=>onNavigate("custom")}><img src={mediaFor("cat-custom")?.url ?? heroMedia?.url ?? ""} alt="A quiet mountain lake for a tailor-made escape" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">02 / MAKE IT YOURS</span><span className="pathway-copy"><strong>Tailor-made travel</strong><small>Your pace, your interests, your story.</small><b>Design your journey <ArrowUpRight size={16}/></b></span></button>
         <button className="pathway-card" onClick={()=>onNavigate("categories")}><img src={mediaFor("home-culture")?.url ?? mediaFor("cat-holiday")?.url ?? heroMedia?.url ?? ""} alt="A memorable cultural travel experience" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">03 / FOLLOW YOUR CURIOSITY</span><span className="pathway-copy"><strong>Meaningful experiences</strong><small>Culture, nature, food and stories.</small><b>Find your experience <ArrowUpRight size={16}/></b></span></button>
       </section>
-      <section className="destination-ticker" aria-label="Featured holiday packages and countries">
-        <div className="destination-ticker-heading"><span>THE WORLD, IN MOTION</span><strong>Explore packages across countries</strong></div>
+      {heroSettings.tickerEnabled && <section className="destination-ticker" aria-label="Featured holiday packages and countries">
+        <div className="destination-ticker-heading"><span>{heroSettings.tickerTitle || "THE WORLD, IN MOTION"}</span><strong>{heroSettings.tickerSubtitle || "Explore packages across countries"}</strong></div>
         <div className="destination-ticker-window">
           <div className="destination-ticker-track" style={{ animationDuration: Math.max(35, Math.min(240, Number(heroSettings.tickerSpeed) || 90)) + "s" }}>
             {[0, 1].map(copy => <div className="destination-ticker-group" key={copy} aria-hidden={copy === 1}>
@@ -127,7 +127,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
             </div>)}
           </div>
         </div>
-      </section>
+      </section>}
       <section className="lux-proof"><div className="page-wrap lux-proof-inner"><span>THE HAPPY HOLIDAYS ASIA DIFFERENCE</span><p>Considered journeys. Personal guidance. <b>Memories that stay.</b></p><button onClick={() => onNavigate("about")}>Our approach <ArrowUpRight/></button></div></section>
       <section className="section page-wrap category-section">
         <div className="section-heading"><div><span className="eyebrow">MADE FOR THE WAY YOU TRAVEL</span><h2>{t.categories}</h2><p>From a few days away to a journey you have imagined for years.</p></div><button className="text-link" onClick={() => onNavigate("categories")}>{t.viewAll}<ArrowUpRight /></button></div>
