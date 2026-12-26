@@ -12,9 +12,9 @@ export default function Header({ locale, onNavigate }: Props) {
   const experienceRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLDivElement>(null);
   useEffect(() => { const onScroll = () => { setScrolled(window.scrollY > 80); setExperienceOpen(false); setAboutOpen(false); }; onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
-  useEffect(() => { const onPointerDown = (event: PointerEvent) => { if (experienceRef.current && !experienceRef.current.contains(event.target as Node)) setExperienceOpen(false); if (aboutRef.current && !aboutRef.current.contains(event.target as Node)) setAboutOpen(false); }; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") { setExperienceOpen(false); setStoriesOpen(false); setAboutOpen(false); setOpen(false); } }; document.addEventListener("pointerdown", onPointerDown); document.addEventListener("keydown", onKeyDown); return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); }; }, []);
+  useEffect(() => { const onPointerDown = (event: PointerEvent) => { if (experienceRef.current && !experienceRef.current.contains(event.target as Node)) setExperienceOpen(false); if (aboutRef.current && !aboutRef.current.contains(event.target as Node)) setAboutOpen(false); }; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") { setExperienceOpen(false); setAboutOpen(false); setOpen(false); } }; document.addEventListener("pointerdown", onPointerDown); document.addEventListener("keydown", onKeyDown); return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); }; }, []);
   const t = getTranslations(locale);
-  const navigate = (view: string) => { onNavigate(view); setOpen(false); setExperienceOpen(false); setStoriesOpen(false); setAboutOpen(false); };
+  const navigate = (view: string) => { onNavigate(view); setOpen(false); setExperienceOpen(false); setAboutOpen(false); };
 
   return (
     <header className={"site-header" + (scrolled ? " is-scrolled" : "") + (window.location.pathname === "/" ? " home-header" : "")}>
@@ -28,7 +28,7 @@ export default function Header({ locale, onNavigate }: Props) {
           <button onClick={() => navigate("destinations")}>{t.destinations}</button>
           <button onClick={() => navigate("matchmaker")}>{t.matchmaker}</button>
           <div ref={experienceRef} className={experienceOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"} >
-            <button aria-haspopup="true" aria-expanded={experienceOpen} onClick={() => { setExperienceOpen(value => !value); setStoriesOpen(false); setAboutOpen(false); }}>{t.experiences} <CaretDown size={14} /></button>
+            <button aria-haspopup="true" aria-expanded={experienceOpen} onClick={() => { setExperienceOpen(value => !value); setAboutOpen(false); }}>{t.experiences} <CaretDown size={14} /></button>
             <div className="dropdown-panel mega-menu">
               <section className="mega-menu-intro">
                 <span className="eyebrow">{t.findYourWay}</span>
@@ -53,7 +53,7 @@ export default function Header({ locale, onNavigate }: Props) {
             </div>
           </div>
           <div ref={aboutRef} className={aboutOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"}>
-            <button aria-haspopup="true" aria-expanded={aboutOpen} onClick={() => { setAboutOpen(value => !value); setExperienceOpen(false); setStoriesOpen(false); }}>{t.about} <CaretDown size={14}/></button>
+            <button aria-haspopup="true" aria-expanded={aboutOpen} onClick={() => { setAboutOpen(value => !value); setExperienceOpen(false); }}>{t.about} <CaretDown size={14}/></button>
             <div className="dropdown-panel about-menu">
               <button onClick={() => navigate("about")}>{t.aboutBrand} <span>↗</span></button>
               <button onClick={() => navigate("contact")}>{t.contact} <span>↗</span></button>
