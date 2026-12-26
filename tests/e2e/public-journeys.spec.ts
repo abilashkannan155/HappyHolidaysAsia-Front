@@ -193,3 +193,12 @@ test("public navigation omits the removed Stories section", async ({ page }) => 
   await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("button", { name: "Stories" })).toHaveCount(0);
   await expect(page.getByRole("navigation", { name: "Main navigation" }).getByRole("button", { name: "Ways to Travel" })).toBeVisible();
 });
+
+
+test("retired journal and gallery URLs no longer expose story pages", async ({ page }) => {
+  for (const path of ["/journal", "/gallery"]) {
+    await page.goto(path);
+    await expect(page).toHaveURL(/\/$/);
+    await expect(page.locator("main h1").first()).toBeVisible();
+  }
+});
