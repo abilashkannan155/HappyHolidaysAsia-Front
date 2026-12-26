@@ -23,8 +23,6 @@ const AdminPage = lazy(() => import("./pages/AdminPage"));
 const CategoryLandingPage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.CategoryLandingPage })));
 const SpecialistRequestPage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.SpecialistRequestPage })));
 const OffersPage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.OffersPage })));
-const JournalPage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.JournalPage })));
-const GalleryPage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.GalleryPage })));
 const AccountExperiencePage = lazy(() => import("./pages/ExperiencePages").then(module => ({ default: module.AccountExperiencePage })));
 
 const AboutPage = lazy(() => import("./pages/MorePages").then(module => ({ default: module.AboutPage })));
@@ -168,8 +166,6 @@ export default function App() {
     if (view === "strangers-request") return <SpecialistRequestPage kind="strangers" locale={locale} />;
     if (view === "bike-request") return <SpecialistRequestPage kind="bike" locale={locale} />;
     if (view === "offers") return <OffersPage onTour={openTour} />;
-    if (view === "journal") return <JournalPage onNavigate={navigate} />;
-    if (view === "gallery") return <GalleryPage onNavigate={navigate} />;
     if (view === "customer-login") return <AccountExperiencePage kind="traveller" />;
     if (view === "partner-login") return <AccountExperiencePage kind="partner" />;
     if (view === "partner") return <PartnerPage locale={locale} onRegister={() => { setPartnerSubmitted(false); setPartnerForm({ name: "", email: "", phone: "", channel: "Friends and community" }); setPartnerDialog(true); }} />;
