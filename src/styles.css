@@ -3249,3 +3249,46 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 @keyframes journeyMarqueeMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 .journey-carousel-window:hover .journey-carousel-marquee{animation-play-state:paused;}
 @media(max-width:640px){.journey-carousel-group{gap:14px;padding-right:14px}.journey-carousel-marquee .journey-carousel-item{flex-basis:84vw}}
+
+/* Disha AI — focused blue interface theme */
+.disha-launcher{background:#123f78;border-color:#ffffff40;color:#fff;box-shadow:0 14px 40px #123f7840}
+.disha-launcher-icon,.disha-avatar{background:#dbeafe;color:#123f78}
+.disha-launcher small{color:#dbeafe}
+.disha-panel{border-color:#cbdcf2;background:#f7faff;color:#17324f;box-shadow:0 24px 80px #123f7833}
+.disha-header{background:linear-gradient(120deg,#123f78,#1d5fa8);color:#fff}
+.disha-heading strong span{color:#bfdbfe}
+.disha-heading small{color:#dbeafe}
+.disha-header button{background:#ffffff20;color:#fff}
+.disha-drag-hint{color:#dbeafe}
+.disha-welcome-strip{border-bottom-color:#dce8f7;color:#607995;background:#f3f7fd}
+.disha-message>span{background:#dbeafe;color:#174b83}
+.disha-message p{background:#eaf2fc;color:#304d6b}
+.disha-message.traveller>span,.disha-message.traveller p{background:#1d5fa8;color:#fff}
+.disha-quick-prompts button{border-color:#cbdcf2;color:#245887;background:#fff}
+.disha-quick-prompts button:hover{background:#edf5ff;border-color:#8db7e8}
+.disha-planner-toggle{border-color:#cbdcf2;color:#174b83;background:#fff}
+.disha-planner select,.disha-planner input,.disha-proposal-title input,.disha-day-editor input,.disha-day-editor textarea,.disha-day-stop-label select{border-color:#cbdcf2;color:#17324f}
+.disha-plan-button{background:#1d5fa8;color:#fff}
+.disha-match-card{border-color:#d7e5f5}
+.disha-match-card b{color:#174f8a}
+.disha-match-card button{color:#1d5fa8}
+.disha-composer{border-top-color:#dce8f7;background:#fff}
+.disha-composer input{border-color:#cbdcf2;color:#17324f}
+.disha-composer input:focus{border-color:#4388d0}
+.disha-composer button,.disha-review-trigger{background:#1d5fa8;color:#fff}
+.disha-footer-actions,.disha-disclaimer{background:#edf4fd}
+.disha-footer-actions button,.disha-footer-actions span{color:#174b83}
+.disha-itinerary,.disha-route-sequence,.disha-destination-intel,.disha-activity-discovery{border-color:#d7e5f5;background:#f3f7fd}
+.disha-itinerary-heading-actions button:first-child,.disha-proposal-actions button,.disha-review-actions button{border-color:#cbdcf2;color:#174b83}
+.disha-route-stop-number,.disha-add-stop button{background:#1d5fa8}
+.disha-review-top>span,.disha-budget-heading>span,.disha-destination-intel-head>span,.disha-activity-head>span{background:#e2efff;color:#1c5790}
+.disha-budget-breakdown,.disha-budget-optimiser,.disha-feasibility,.disha-season-guide{border-color:#d7e5f5;background:#f3f7fd}
+.disha-budget-heading strong,.disha-review-route>strong,.disha-review-schedule>strong{color:#174b83}
+.disha-budget-track span,.disha-readiness-track span{background:linear-gradient(90deg,#1d5fa8,#60a5fa)}
+.disha-readiness-progress strong{color:#1d5fa8}
+.disha-readiness-list input{accent-color:#1d5fa8}
+.disha-readiness-list label.is-complete{background:#eff6ff;border-color:#cbdcf2}
+.disha-destination-intel-copy>button,.disha-activity-item>button{border-color:#cbdcf2;background:#eff6ff;color:#174b83}
+.disha-compare-table thead th{background:#edf4fd;color:#174b83}
+.disha-review-actions a{background:#eaf5ee;color:#18764b}
+.disha-panel button:focus-visible,.disha-panel a:focus-visible,.disha-panel input:focus-visible,.disha-panel select:focus-visible,.disha-panel textarea:focus-visible,.disha-launcher:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
