@@ -3225,7 +3225,7 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 /* Seamless right-to-left destination and package ticker. */
 .destination-ticker{overflow:hidden;padding:27px 0 30px;background:#f3efe7;border-block:1px solid #e8e0d2}
 .destination-ticker-heading{width:min(1240px,calc(100% - 64px));margin:0 auto 16px;display:flex;align-items:baseline;justify-content:space-between;gap:16px}
-.destination-ticker-heading span{font-size:9px;letter-spacing:.17em;font-weight:800;color:#98764a}
+.destination-ticker-heading span{font-size:9px;letter-spacing:.17em;font-weight:800;color:#65451d}
 .destination-ticker-heading strong{font-family:Georgia,serif;font-size:clamp(17px,2vw,23px);font-weight:500;color:#18334c}
 .destination-ticker-window{overflow:hidden}
 .destination-ticker-track{display:flex;width:max-content;animation:destinationTickerMove 46s linear infinite}
@@ -3233,7 +3233,7 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .destination-ticker-group{display:flex;flex:none;align-items:center;gap:13px;padding-right:13px}
 .destination-ticker-item{display:flex;align-items:center;gap:13px;min-width:270px;padding:12px 17px;border:1px solid #e1d8c8;border-radius:12px;background:#fffdf9;text-align:left;color:#18334c;transition:transform .2s,border-color .2s}
 .destination-ticker-item:hover{transform:translateY(-2px);border-color:#b99868}
-.ticker-country{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#9a7747;white-space:nowrap}
+.ticker-country{font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#65451d;white-space:nowrap}
 .destination-ticker-item strong{font-family:Georgia,serif;font-size:14px;font-weight:500;white-space:nowrap}
 .ticker-arrow{margin-left:auto;color:#9a7747}
 @keyframes destinationTickerMove{from{transform:translateX(0)}to{transform:translateX(-50%)}}
