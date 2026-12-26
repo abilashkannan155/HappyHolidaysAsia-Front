@@ -16,8 +16,6 @@ const staticPaths: Record<string,string> = {
   "/group-trips": "strangers-request",
   "/bike-tours": "bike-request",
   "/offers": "offers",
-  "/journal": "journal",
-  "/gallery": "gallery",
   "/account": "customer-login",
   "/partner/sign-in": "partner-login",
   "/partners": "partner",
