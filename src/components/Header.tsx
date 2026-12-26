@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from "react";
 import { List, X, CaretDown, UserCircle } from "@phosphor-icons/react";
-import { getTranslations } from "../i18n";
+import { getTranslations, supportedLocales } from "../i18n";
 
-type Props = { locale: string; onNavigate: (view: string) => void };
+type Props = { locale: string; onNavigate: (view: string) => void; onLocaleChange: (locale: string) => void };
 
-export default function Header({ locale, onNavigate }: Props) {
+export default function Header({ locale, onNavigate, onLocaleChange }: Props) {
   const [open, setOpen] = useState(false);
   const [experienceOpen, setExperienceOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
@@ -62,7 +62,7 @@ export default function Header({ locale, onNavigate }: Props) {
             </div>
           </div>
         </nav>
-        <div className="header-actions">
+        <div className="header-actions">\n          <label className="language-picker"><span className="sr-only">{t.language}</span><select aria-label={t.language} value={locale} onChange={event => onLocaleChange(event.target.value)}>{supportedLocales.map(language => <option key={language.code} value={language.code}>{language.nativeName}</option>)}</select></label>
           <button className="account-btn" onClick={() => navigate("portal")} aria-label={t.customerPortal}><UserCircle size={20} /></button>
           <button className="btn btn-dark header-cta" onClick={() => navigate("custom")}>{t.talkToSpecialist}</button>
           <button className="menu-toggle" onClick={() => setOpen(value => !value)} aria-expanded={open} aria-label={open ? t.closeMenu : t.openMenu}>{open ? <X size={24} /> : <List size={24} />}</button>
