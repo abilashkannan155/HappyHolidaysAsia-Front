@@ -3165,3 +3165,20 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .experience-discovery-card .experience-discovery-shade {
   background:linear-gradient(0deg,rgba(5,18,32,.98) 0%,rgba(5,18,32,.82) 58%,rgba(5,18,32,.24) 100%) !important;
 }
+
+
+/* Experience directory card contrast: labels sit above imagery; use a solid readable pill. */
+.experience-discovery-card .experience-discovery-copy > small {
+  display:inline-flex;
+  align-items:center;
+  min-height:24px;
+  padding:5px 9px;
+  border-radius:4px;
+  background:#102943;
+  color:#ffffff !important;
+  text-shadow:none !important;
+  font-size:10px;
+  line-height:1.3;
+  letter-spacing:.12em;
+  font-weight:800;
+}
