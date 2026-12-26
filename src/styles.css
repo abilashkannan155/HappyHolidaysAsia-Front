@@ -3182,3 +3182,22 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
   letter-spacing:.12em;
   font-weight:800;
 }
+
+
+/* Experience directory category tags use an explicit high-contrast badge element. */
+.experience-discovery-card .experience-discovery-tag {
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  min-height:24px;
+  padding:5px 9px;
+  border-radius:4px;
+  background-color:#102943 !important;
+  color:#ffffff !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+  font-size:10px;
+  line-height:1.3;
+  letter-spacing:.12em;
+  font-weight:800;
+}
