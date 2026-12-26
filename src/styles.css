@@ -3201,3 +3201,11 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
   letter-spacing:.12em;
   font-weight:800;
 }
+
+
+/* WCAG AA: commercial experience-directory descriptions must remain readable. */
+.commercial-category-section .category-list button > small {
+  color:#354b61 !important;
+  opacity:1 !important;
+  font-weight:500;
+}
