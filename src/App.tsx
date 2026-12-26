@@ -9,7 +9,7 @@ import { pathForTour, pathForView, resolveRoute } from "./routing";
 import { canonicalPath, getPageMetadata } from "./seo";
 import type { TripBrief } from "./types/tripBrief";
 import { submitPublicBookingEnquiry } from "./services/contentService";
-import { getTranslations } from "./i18n";
+import { getLocaleDirection, getTranslations, isSupportedLocale } from "./i18n";
 
 const HomePage = lazy(() => import("./pages/HomePage"));
 const ToursPage = lazy(() => import("./pages/ToursPage"));
@@ -39,7 +39,7 @@ export default function App() {
   const initialRoute = resolveRoute(window.location.pathname, window.location.search);
   const initialTour = initialRoute.tourSlug ? tours.find(tour => tour.slug === initialRoute.tourSlug) ?? null : null;
   const previousViewRef = useRef(initialRoute.view === "tours" ? "tours" : initialRoute.view);
-  const locale = "en";
+  const [locale, setLocale] = useState(() => {\n    try { const saved = window.localStorage.getItem("happy-holidays-asia:locale"); return isSupportedLocale(saved) ? saved : "en"; } catch { return "en"; }\n  });
   const [homeSearch, setHomeSearch] = useState<{ destination: string; traveller: string; when: string }>(() => ({ destination: initialRoute.view.startsWith("tours:") ? initialRoute.view.slice("tours:".length) : "", traveller: "Couples & friends", when: "Any time" }));
   const [view, setView] = useState(initialRoute.view);
   const [selectedTour, setSelectedTour] = useState<Tour | null>(initialTour);
@@ -96,7 +96,7 @@ export default function App() {
   }, []);
 
 
-  const rtl = false;
+  const rtl = getLocaleDirection(locale) === "rtl";\n  useEffect(() => { try { window.localStorage.setItem("happy-holidays-asia:locale", locale); } catch { /* Keep language selection for this session if storage is unavailable. */ } }, [locale]);
   const pageMetadata = getPageMetadata(view, selectedTour?.title);
   useEffect(() => {
     document.title = pageMetadata.title;
@@ -228,7 +228,7 @@ export default function App() {
 
   return (
     <div className="app-shell" dir={rtl ? "rtl" : "ltr"}>
-      {view !== "admin" && <><div className="topline"><span>Thoughtful journeys, wherever you call home.</span><span>India · UAE · The world <b>↗</b></span></div><Header locale={locale} onNavigate={navigate} /></>}
+      {view !== "admin" && <><div className="topline"><span>Thoughtful journeys, wherever you call home.</span><span>India · UAE · The world <b>↗</b></span></div><Header locale={locale} onNavigate={navigate} onLocaleChange={setLocale} /></>}
       <Suspense fallback={<div className="page-loading" role="status">Preparing your journey…</div>}>{page}</Suspense>
       {view !== "admin" && <Footer locale={locale} onNavigate={navigate} />}
       {view !== "admin" && floatingOffer && !offerDismissed && (
