@@ -2978,3 +2978,234 @@ body:has(.public-homepage) .topline b { color:#a9d5fb; }
   body:has(.public-homepage) .site-header.home-header .main-nav>button:hover,
   body:has(.public-homepage) .site-header.home-header .nav-dropdown>button:hover { color:#a9d5fb; }
 }
+
+
+/* Premium public brand system: midnight navy, warm ivory and restrained champagne gold. */
+:root {
+  --public-navy:#102943;
+  --public-navy-deep:#0b2035;
+  --public-blue:#245f98;
+  --public-blue-soft:#eaf2fa;
+  --public-ivory:#f7f5ef;
+  --public-paper:#fffefa;
+  --public-gold:#e6bd78;
+  --public-gold-deep:#b88742;
+  --public-ink:#203247;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) {
+  --ink:var(--public-ink);
+  --muted:#687789;
+  --line:#e7e2d8;
+  --coral:var(--public-gold);
+  --coral-dark:var(--public-gold-deep);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .site-header .header-cta,
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-coral,
+body:has(.site-header):not(:has(.admin-shell-v2)) .global-discovery button:last-child {
+  background:var(--public-gold);
+  border-color:var(--public-gold);
+  color:#172a3c;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .site-header .header-cta:hover,
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-coral:hover {
+  background:#f0ce91;
+  border-color:#f0ce91;
+  color:#172a3c;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-dark,
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-primary {
+  background:var(--public-navy);
+  border-color:var(--public-navy);
+  color:#fff;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-dark:hover,
+body:has(.site-header):not(:has(.admin-shell-v2)) .btn-primary:hover {
+  background:#1b4265;
+  border-color:#1b4265;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) :is(.page-intro h1,.experience-hero h1,.journal-grid h2,.traveller-story-copy h2) {
+  color:var(--public-navy);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) :is(.experience-points article,.experience-aside,.journal-grid article,.traveller-story-card) {
+  border-color:#e7e2d8;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-points article { border-top-color:var(--public-gold); }
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-points b,
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-aside svg,
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-details :is(a,button),
+body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-read,
+body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-full button,
+body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-back {
+  color:var(--public-blue);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-aside { background:var(--public-ivory); }
+body:has(.site-header):not(:has(.admin-shell-v2)) .travel-history-page {
+  background:var(--public-ivory);
+  color:var(--public-ink);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .history-hero {
+  background:#102943;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .history-hero-image {
+  background-image:linear-gradient(90deg,#102943e8 0%,#102943a8 48%,#10294324 100%),url("https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=2200&q=88");
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .history-route-band {
+  background:linear-gradient(120deg,#102943,#183c5d);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .history-route-art {
+  background:radial-gradient(ellipse at center,#315f86 0%,#183c5d 48%,transparent 75%);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .route-node {
+  background:#153653;
+  border-color:var(--public-gold);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) :is(.history-rail button.active>span,.history-lenses button.active) {
+  background:var(--public-navy);
+  border-color:var(--public-navy);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) :is(.history-rail button.active strong,.history-story-actions button,.history-present-links button) {
+  color:var(--public-blue);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .matchmaker-hero {
+  background:linear-gradient(105deg,#102943f2,#102943a8),url("https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1800&q=85") center/cover;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .matchmaker-hero .eyebrow { color:#f0d39f; }
+body:has(.site-header):not(:has(.admin-shell-v2)) .matchmaker-hero :is(button,.btn) {
+  background:var(--public-gold);
+  border-color:var(--public-gold);
+  color:#172a3c;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .matchmaker-layout :is(input,select,textarea):focus {
+  border-color:var(--public-blue);
+  box-shadow:0 0 0 3px #245f9820;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-filters button.active {
+  background:var(--public-navy);
+  border-color:var(--public-navy);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .traveller-story-success {
+  border-color:#d9e3ed;
+  background:#f2f6fa;
+  color:var(--public-navy);
+}
+/* Let the illustrated route map and photography breathe instead of tinting the hero almost black. */
+.public-homepage .global-hero-shade {
+  background:
+    linear-gradient(90deg,color-mix(in srgb,var(--hero-overlay) 84%,transparent) 0%,color-mix(in srgb,var(--hero-overlay) 64%,transparent) 42%,color-mix(in srgb,var(--hero-overlay) 8%,transparent) 80%),
+    linear-gradient(0deg,color-mix(in srgb,var(--hero-overlay) 82%,transparent) 0%,transparent 55%,color-mix(in srgb,var(--hero-overlay) 22%,transparent) 100%);
+}
+@media(max-width:760px) {
+  .public-homepage .global-hero-shade {
+    background:linear-gradient(90deg,color-mix(in srgb,var(--hero-overlay) 88%,transparent),color-mix(in srgb,var(--hero-overlay) 52%,transparent)),
+      linear-gradient(0deg,color-mix(in srgb,var(--hero-overlay) 84%,transparent),transparent 72%);
+  }
+}
+
+
+/* WCAG AA contrast follow-up for the shared public theme. */
+body:has(.site-header):not(:has(.admin-shell-v2)) .asia-atlas-heading h2,
+body:has(.site-header):not(:has(.admin-shell-v2)) .asia-atlas-heading p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .asia-atlas-legend,
+body:has(.site-header):not(:has(.admin-shell-v2)) .asia-atlas-aside .eyebrow,
+body:has(.site-header):not(:has(.admin-shell-v2)) .asia-atlas-place-list small,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-results-meta,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-region-explorer p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-search,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-search input::placeholder,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-regions button,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-country-select,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-sort {
+  color:#4b5d70;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-hero p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-details p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-points p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-aside span {
+  color:#4d5d6d;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-points b {
+  color:#245f98;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .fine-print {
+  color:#586879;
+}
+
+
+/* Final focused AA text-contrast fixes for destination and experience editorial pages. */
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-guide-lead>p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-guide-notes p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-intelligence-heading>p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-season-panel>div>p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-season-cards article>span,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-season-cards article p,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-essential-grid article>span,
+body:has(.site-header):not(:has(.admin-shell-v2)) .destination-essential-grid article p {
+  color:#46596c;
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-copy small {
+  color:#ffe0a6;
+  text-shadow:0 1px 3px rgba(0,0,0,.72);
+}
+body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
+  background:linear-gradient(0deg,rgba(8,24,39,.94) 0%,rgba(8,24,39,.72) 48%,rgba(8,24,39,.12) 100%);
+}
+
+
+/* WCAG AA: exact selectors reported by the destination and experience audits. */
+#destination-overview > p,
+.destination-intelligence-disclaimer,
+.destination-photo-story .section-heading > p,
+.destination-experience-grid > article > span {
+  color:#354b61 !important;
+}
+.experience-discovery-card .experience-discovery-copy small {
+  color:#ffffff !important;
+  text-shadow:0 1px 4px rgba(0,0,0,.95);
+}
+.experience-discovery-card .experience-discovery-shade {
+  background:linear-gradient(0deg,rgba(5,18,32,.98) 0%,rgba(5,18,32,.82) 58%,rgba(5,18,32,.24) 100%) !important;
+}
+
+
+/* Experience directory card contrast: labels sit above imagery; use a solid readable pill. */
+.experience-discovery-card .experience-discovery-copy > small {
+  display:inline-flex;
+  align-items:center;
+  min-height:24px;
+  padding:5px 9px;
+  border-radius:4px;
+  background:#102943;
+  color:#ffffff !important;
+  text-shadow:none !important;
+  font-size:10px;
+  line-height:1.3;
+  letter-spacing:.12em;
+  font-weight:800;
+}
+
+
+/* Experience directory category tags use an explicit high-contrast badge element. */
+.experience-discovery-card .experience-discovery-tag {
+  display:inline-flex;
+  align-items:center;
+  width:max-content;
+  min-height:24px;
+  padding:5px 9px;
+  border-radius:4px;
+  background-color:#102943 !important;
+  color:#ffffff !important;
+  opacity:1 !important;
+  text-shadow:none !important;
+  font-size:10px;
+  line-height:1.3;
+  letter-spacing:.12em;
+  font-weight:800;
+}
+
+
+/* WCAG AA: commercial experience-directory descriptions must remain readable. */
+.commercial-category-section .category-list button > small {
+  color:#354b61 !important;
+  opacity:1 !important;
+  font-weight:500;
+}
