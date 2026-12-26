@@ -7,14 +7,12 @@ type Props = { locale: string; onNavigate: (view: string) => void };
 export default function Header({ locale, onNavigate }: Props) {
   const [open, setOpen] = useState(false);
   const [experienceOpen, setExperienceOpen] = useState(false);
-  const [storiesOpen, setStoriesOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const experienceRef = useRef<HTMLDivElement>(null);
-  const storiesRef = useRef<HTMLDivElement>(null);
   const aboutRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { const onScroll = () => { setScrolled(window.scrollY > 80); setExperienceOpen(false); setStoriesOpen(false); setAboutOpen(false); }; onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
-  useEffect(() => { const onPointerDown = (event: PointerEvent) => { if (experienceRef.current && !experienceRef.current.contains(event.target as Node)) setExperienceOpen(false); if (storiesRef.current && !storiesRef.current.contains(event.target as Node)) setStoriesOpen(false); if (aboutRef.current && !aboutRef.current.contains(event.target as Node)) setAboutOpen(false); }; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") { setExperienceOpen(false); setStoriesOpen(false); setAboutOpen(false); setOpen(false); } }; document.addEventListener("pointerdown", onPointerDown); document.addEventListener("keydown", onKeyDown); return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); }; }, []);
+  useEffect(() => { const onScroll = () => { setScrolled(window.scrollY > 80); setExperienceOpen(false); setAboutOpen(false); }; onScroll(); window.addEventListener("scroll", onScroll, { passive: true }); return () => window.removeEventListener("scroll", onScroll); }, []);
+  useEffect(() => { const onPointerDown = (event: PointerEvent) => { if (experienceRef.current && !experienceRef.current.contains(event.target as Node)) setExperienceOpen(false); if (aboutRef.current && !aboutRef.current.contains(event.target as Node)) setAboutOpen(false); }; const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") { setExperienceOpen(false); setStoriesOpen(false); setAboutOpen(false); setOpen(false); } }; document.addEventListener("pointerdown", onPointerDown); document.addEventListener("keydown", onKeyDown); return () => { document.removeEventListener("pointerdown", onPointerDown); document.removeEventListener("keydown", onKeyDown); }; }, []);
   const t = getTranslations(locale);
   const navigate = (view: string) => { onNavigate(view); setOpen(false); setExperienceOpen(false); setStoriesOpen(false); setAboutOpen(false); };
 
@@ -52,13 +50,6 @@ export default function Header({ locale, onNavigate }: Props) {
                 <button onClick={() => navigate("offers")}>{t.currentOffers}<span>↗</span></button>
                 <button onClick={() => navigate("custom")}>{t.talkToSpecialist}<span>↗</span></button>
               </section>
-            </div>
-          </div>
-          <div ref={storiesRef} className={storiesOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"}>
-            <button aria-haspopup="true" aria-expanded={storiesOpen} onClick={() => { setStoriesOpen(value => !value); setExperienceOpen(false); setAboutOpen(false); }}>{t.stories} <CaretDown size={14}/></button>
-            <div className="dropdown-panel story-menu">
-              <button onClick={() => navigate("journal")}>{t.travelJournal} <span>↗</span></button>
-              <button onClick={() => navigate("gallery")}>{t.destinationGallery} <span>↗</span></button>
             </div>
           </div>
           <div ref={aboutRef} className={aboutOpen ? "nav-dropdown is-menu-open" : "nav-dropdown"}>
