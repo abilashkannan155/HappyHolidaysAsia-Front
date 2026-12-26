@@ -24,6 +24,10 @@ type HeroSettings = {
   heroOverlayColor: string;
   heroAccentColor: string;
   heroButtonColor: string;
+  tickerTitle: string;
+  tickerSubtitle: string;
+  tickerSpeed: number;
+  tickerEnabled: boolean;
 };
 
 export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanWithDisha }: { locale: string; onNavigate: (view: string) => void; onTour: (tour: Tour) => void; onSearch: (filters: { destination: string; traveller: string; when: string }) => void; onPlanWithDisha: (filters: { destination: string; traveller: string; when: string }) => void }) {
@@ -34,7 +38,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
   const [travelWhen, setTravelWhen] = useState("Any time");
   const [destinationQuery, setDestinationQuery] = useState("");
   const [heroSettings, setHeroSettings] = useState<HeroSettings>(() => {
-    const defaults = { heroTitle:"See the world,", heroAccent:"one story at a time.", heroKicker:"CURATED JOURNEYS WORLDWIDE", heroSeason:"FEATURED JOURNEY · 2027", heroDescription:"Expertly crafted holidays across the world, with every detail thoughtfully taken care of.", heroCta:"See the journey", heroStampTop:"THE WORLD IS YOURS", heroStampNumber:"1758", heroStampBottom:"TRAVEL · DISCOVER · CONNECT", heroImageUrl:"", heroOverlayColor:"#142f4d", heroAccentColor:"#a9d5fb", heroButtonColor:"#245f98" };
+    const defaults = { heroTitle:"See the world,", heroAccent:"one story at a time.", heroKicker:"CURATED JOURNEYS WORLDWIDE", heroSeason:"FEATURED JOURNEY · 2027", heroDescription:"Expertly crafted holidays across the world, with every detail thoughtfully taken care of.", heroCta:"See the journey", heroStampTop:"THE WORLD IS YOURS", heroStampNumber:"1758", heroStampBottom:"TRAVEL · DISCOVER · CONNECT", heroImageUrl:"", heroOverlayColor:"#142f4d", heroAccentColor:"#a9d5fb", heroButtonColor:"#245f98", tickerTitle:"THE WORLD, IN MOTION", tickerSubtitle:"Explore packages across countries", tickerSpeed:90, tickerEnabled:true };
     try { return { ...defaults, ...JSON.parse(window.localStorage.getItem("happy-holidays-asia:admin-homepage:v1") || "{}") }; } catch { return defaults; }
   });
   useEffect(() => {
@@ -112,7 +116,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
       <section className="destination-ticker" aria-label="Featured holiday packages and countries">
         <div className="destination-ticker-heading"><span>THE WORLD, IN MOTION</span><strong>Explore packages across countries</strong></div>
         <div className="destination-ticker-window">
-          <div className="destination-ticker-track">
+          <div className="destination-ticker-track" style={{ animationDuration: Math.max(35, Math.min(240, Number(heroSettings.tickerSpeed) || 90)) + "s" }}>
             {[0, 1].map(copy => <div className="destination-ticker-group" key={copy} aria-hidden={copy === 1}>
               {homeContent.destinations.map((destination, index) => {
                 const packageTour = tours.find(tour => tour.country.toLowerCase() === destination.country.toLowerCase());
