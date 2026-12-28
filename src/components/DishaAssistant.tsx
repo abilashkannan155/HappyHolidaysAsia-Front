@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Airplane, ArrowRight, ChatCircleDots, Compass, MapPin, PaperPlaneTilt, X, WhatsappLogo, CalendarBlank, Users, Wallet, Sparkle, Minus, ArrowsOutCardinal } from "@phosphor-icons/react";
 import { destinations, tours, type Tour } from "../data";
 import { formatTripBrief, type TripBrief } from "../types/tripBrief";
+import { buildDishaTripBrief } from "../lib/dishaTripBrief";
 import { parseDishaMessage } from "../lib/dishaIntentParser";
 import { assessTripFeasibility } from "../lib/dishaTripFeasibility";
 import { getReadinessProgress, getReadinessTasks } from "../lib/dishaReadiness";
@@ -220,7 +221,7 @@ export default function DishaAssistant({ locale, onTour, onNavigate, onEnquire, 
     setMatches(filteredTours);
   };
   const { budgetEstimate, budgetOptimisation } = useMemo(() => getDishaBudgetPlan({ budgetPerPerson, budgetScenario, travellers, children, budget, travelStyle, tripLength }), [budgetPerPerson, budgetScenario, travellers, children, budget, travelStyle, tripLength]);
-  const currentTripBrief: TripBrief = {destination,travellerType:travellerGroup,travelStyle,adults:Number(travellers)||1,children:Number(children)||0,duration:tripLength,interests:interest,budget,travelPeriod:travelMonth||"Flexible",travelStartDate:startDate||undefined,travelEndDate:endDate||undefined,dateFlexibility:dateFlexibility,route:routeStops.map(stop=>({destination:stop.name,days:stop.days})),itinerary:draftDays.map((day,index)=>({day:Number(day.day.match(/\d+/)?.[0]||index+1),destination:routeStops.find(item=>item.id===day.stopId)?.name||"Unassigned",title:day.title,detail:day.detail})),comparedJourneys:initialContext?.comparison?initialContext.comparison.split("; "):[],selectedJourney:initialContext?.tourTitle};
+  const currentTripBrief: TripBrief = buildDishaTripBrief({destination,travellerGroup,travelStyle,travellers,children,tripLength,interest,budget,travelMonth,startDate,endDate,dateFlexibility,routeStops,draftDays,comparison:initialContext?.comparison,tourTitle:initialContext?.tourTitle});
 
   const exportProposal = () => {
     const escapeHtml = (value: string) => { const entities: Record<string,string> = {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","\'":"&#39;"}; return value.replace(/[&<>"\']/g, character => entities[character] || character); };
