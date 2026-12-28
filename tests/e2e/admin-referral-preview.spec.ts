@@ -31,6 +31,7 @@ test("referral partner records are browser-local previews and do not imply real 
   await expect(page.getByText(/saved in this browser preview/i)).toBeVisible();
 
   await page.reload();
+  await expect(page.getByRole("heading", { level: 1, name: "Good morning, team." })).toBeVisible();
   await navigation.getByRole("button", { name: "Referral partners" }).click();
   await expect(page.getByRole("cell", { name: /Community Travel Referrer/ })).toBeVisible();
   await expect(page.getByText("Not connected")).toBeVisible();
