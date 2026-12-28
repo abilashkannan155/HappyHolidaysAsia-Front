@@ -108,7 +108,7 @@ test("Disha builds a complete trip summary with route and assigned daily activit
   const panel = page.locator(".disha-panel");
   await panel.getByRole("button", { name: "Open trip planner" }).click();
   await expect(panel.locator(".disha-planner")).toBeVisible();
-  await panel.getByRole("button", { name: /Find journeys/i }).click();
+  await panel.getByRole("button", { name: "Find my journeys" }).click();
   await expect(panel.locator(".disha-matches")).toBeVisible();
   const summary = panel.locator(".disha-message.traveller").last();
   await expect(summary).toContainText("Plan my trip:");
