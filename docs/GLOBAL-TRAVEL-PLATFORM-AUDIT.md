@@ -72,7 +72,7 @@ The public site and admin workspace are English-only; no language selector or tr
 
 The expanded Playwright suite includes:
 
-- Direct-navigation smoke coverage for 34 public and admin routes.
+- Direct-navigation smoke coverage for 31 active public and admin route entries, plus journey-detail deep-link coverage.
 - Responsive overflow checks for 18 representative routes at 320, 390, 768, 1024 and 1440 pixels.
 - axe-core WCAG 2.1 A/AA scans on 11 key public routes, rejecting critical and serious violations.
 - English-only document language and LTR checks.
