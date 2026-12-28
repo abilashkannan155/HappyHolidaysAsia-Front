@@ -1,4 +1,6 @@
 import { expect, test } from "@playwright/test";
+import { resolveRoute, pathForView, pathForTour } from "../../src/routing";
+
 
 const routes = [
   "/", "/journeys", "/journeys?destination=Kerala", "/destinations",
@@ -20,3 +22,56 @@ for (const path of routes) {
     expect(text.trim().length, path + " should render meaningful page content").toBeGreaterThan(40);
   });
 }
+
+
+test("static route mappings resolve and generate their canonical paths", () => {
+  const cases: [string, string, string][] = [
+    ["/", "home", "/"],
+    ["/admin", "admin", "/admin"],
+    ["/journeys", "tours", "/journeys"],
+    ["/destinations", "destinations", "/destinations"],
+    ["/trip-planner", "trip-planner", "/trip-planner"],
+    ["/holiday-matchmaker", "matchmaker", "/holiday-matchmaker"],
+    ["/experiences", "categories", "/experiences"],
+    ["/plan-a-trip", "custom", "/plan-a-trip"],
+    ["/fit", "fit-request", "/fit"],
+    ["/college-trips", "college-request", "/college-trips"],
+    ["/school-tours", "school-request", "/school-tours"],
+    ["/pilgrimage", "pilgrimage-request", "/pilgrimage"],
+    ["/group-trips", "strangers-request", "/group-trips"],
+    ["/bike-tours", "bike-request", "/bike-tours"],
+    ["/offers", "offers", "/offers"],
+    ["/account", "customer-login", "/account"],
+    ["/partner/sign-in", "partner-login", "/partner/sign-in"],
+    ["/partners", "partner", "/partners"],
+    ["/portal", "portal", "/portal"],
+    ["/about", "about", "/about"],
+    ["/contact", "contact", "/contact"],
+    ["/corporate-travel", "corporate", "/corporate-travel"],
+    ["/educational-travel", "education", "/educational-travel"],
+    ["/privacy", "privacy", "/privacy"],
+    ["/terms", "terms", "/terms"],
+  ];
+
+  for (const [path, view, canonicalPath] of cases) {
+    expect(resolveRoute(path).view, path).toBe(view);
+    expect(pathForView(view), view).toBe(canonicalPath);
+  }
+});
+
+test("dynamic route segments round-trip reserved and Unicode characters", () => {
+  const destination = "Hoi An / Hội An & more";
+  const category = "Culture & heritage / food";
+  const slug = "kerala-family escape";
+
+  expect(resolveRoute(pathForView("destination:" + destination)).view).toBe("destination:" + destination);
+  expect(resolveRoute(pathForView("category:" + category)).view).toBe("category:" + category);
+  expect(resolveRoute(pathForTour(slug)).tourSlug).toBe(slug);
+});
+
+test("journey search and malformed encoded route segments remain safe", () => {
+  expect(resolveRoute("/journeys", "?destination=Kerala%20%26%20Goa").view).toBe("tours:Kerala & Goa");
+  expect(resolveRoute("/journey/%E0%A4%A").tourSlug).toBe("%E0%A4%A");
+  expect(resolveRoute("/destination/%E0%A4%A").view).toBe("destination:%E0%A4%A");
+  expect(resolveRoute("/unknown-route").view).toBe("home");
+});
