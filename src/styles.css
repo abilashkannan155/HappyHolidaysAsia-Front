@@ -3365,3 +3365,17 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .detail-route-selected em,
 .detail-route-disclaimer{color:#4b5563}
 .admin-content-v2 table td small{color:#334155}
+
+
+/* WCAG AA: muted transport and accommodation copy on journey detail */
+.detail-transport-heading .eyebrow,
+.detail-transport-heading>div>p,
+.detail-transport-pending>div>p,
+.detail-transport-note,
+.detail-accommodation-heading .eyebrow,
+.detail-accommodation-heading>div>p,
+.detail-accommodation-pending>div>p,
+.detail-accommodation-note{color:#4b5563}
+.admin-content-v2 .admin-table td small,
+.admin-content-v2 table tbody td small,
+.admin-content-v2 td small{color:#334155!important}
