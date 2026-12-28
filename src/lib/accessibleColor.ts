@@ -8,6 +8,8 @@ export type AccessibleColorPair = {
 type RGB = { r: number; g: number; b: number };
 
 function parseHexColor(value: string): RGB | null {
+  const rgb = value.trim().match(/^rgba?\\(\\s*(\\d+)\\s*,\\s*(\\d+)\\s*,\\s*(\\d+)(?:\\s*,\\s*[\\d.]+)?\\s*\\)$/i);
+  if (rgb) return { r: Number(rgb[1]), g: Number(rgb[2]), b: Number(rgb[3]) };
   const normalized = value.trim().replace(/^#/, "");
   const hex = normalized.length === 3
     ? normalized.split("").map(char => char + char).join("")
