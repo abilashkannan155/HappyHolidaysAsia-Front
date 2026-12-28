@@ -73,5 +73,5 @@ function AdminWorkspace({onExit,onLogout}:{onExit:()=>void;onLogout:()=>void}){
  </div>;
 }
 export default function AdminPage({onExit}:{onExit:()=>void}){
- return <AdminLogin onExit={onExit}/>;
+ return <AdminLogin onExit={onExit} renderWorkspace={onLogout=><AdminWorkspace onExit={onExit} onLogout={onLogout}/>}/>;
 }
