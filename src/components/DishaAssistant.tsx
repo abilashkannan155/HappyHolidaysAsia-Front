@@ -4,6 +4,7 @@ import { destinations, tours, type Tour } from "../data";
 import { formatTripBrief, type TripBrief } from "../types/tripBrief";
 import { parseDishaMessage } from "../lib/dishaIntentParser";
 import { assessTripFeasibility } from "../lib/dishaTripFeasibility";
+import { getReadinessProgress, getReadinessTasks } from "../lib/dishaReadiness";
 import { getTranslations } from "../i18n";
 
 type Props = { locale: string; onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null, brief?: TripBrief) => void; initialContext?: Record<string,string> | null };
@@ -132,24 +133,8 @@ export default function DishaAssistant({ locale, onTour, onNavigate, onEnquire, 
     const styleItems=travelStyle==="Bike tours"?["Certified helmet and riding protection suited to the route.","Rain layer, gloves, eye protection and a compact repair/first-aid kit."]:travelStyle==="Adventure"?["Activity-appropriate footwear and layered clothing.","Sun protection, refillable water bottle and any operator-required safety equipment."]:travelStyle==="Pilgrimage"?["Modest, site-appropriate clothing and comfortable walking footwear.","Check temple/shrine dress rules, footwear storage, queue arrangements and festival calendars."]:travellerGroup==="Family"?["Spare clothing, child-appropriate sun/rain protection and familiar essentials.","Check family room arrangements, child policies, meal options and the nearest medical facilities."]:["Comfortable walking footwear and versatile layers.","A compact day bag, sun protection and a light rain layer where relevant."];
     return {dateLabel,essentials,styleItems,month:travelMonth||"Set a travel period to personalise this checklist"};
   },[startDate,endDate,travelMonth,travelStyle,travellerGroup]);
-  const readinessTasks = useMemo(() => {
-    const tasks=[
-      {id:"documents",title:"Check travel documents and entry rules",detail:"Verify passport validity, visas, permits and entry conditions for every destination and traveller.",group:"Before booking"},
-      {id:"reservations",title:"Reconfirm stays and transport",detail:"Check names, dates, pickup points, baggage rules, cancellation terms and contact details with each provider.",group:"Before departure"},
-      {id:"insurance",title:"Review travel insurance",detail:"Confirm medical, cancellation and activity coverage, including exclusions and emergency assistance.",group:"Before departure"},
-      {id:"money",title:"Prepare payments and emergency funds",detail:"Carry a suitable mix of payment methods, check fees and keep a secure backup for essential expenses.",group:"Before departure"},
-      {id:"connectivity",title:"Set up connectivity and offline access",detail:"Arrange roaming or an eSIM, download offline maps, and keep important confirmations available offline.",group:"Before departure"},
-      {id:"health",title:"Prepare health essentials",detail:"Pack regular medication in original packaging, check destination health advice and keep prescriptions accessible.",group:"Before departure"},
-      {id:"weather",title:"Recheck weather and local operating updates",detail:"Check official forecasts, local advisories, closures and opening days shortly before each travel leg.",group:"Close to travel"}
-    ];
-    if(travellerGroup==="Family")tasks.push({id:"family",title:"Confirm family-specific arrangements",detail:"Check child travel documents, room occupancy, meal needs, child policies and any required child seats.",group:"Family"});
-    if(travellerGroup==="Solo")tasks.push({id:"solo",title:"Share your route and emergency contacts",detail:"Leave a trusted contact your itinerary, accommodation details and a simple check-in plan.",group:"Solo travel"});
-    if(travelStyle==="Bike tours")tasks.push({id:"riding",title:"Verify riding documents and protective gear",detail:"Confirm licence and permit requirements, operator safety standards, helmet fit and insurance for riding.",group:"Activity-specific"});
-    if(travelStyle==="Adventure")tasks.push({id:"adventure",title:"Confirm activity requirements",detail:"Check operator credentials, required equipment, fitness or age limits and weather cancellation policies.",group:"Activity-specific"});
-    if(travelStyle==="Pilgrimage")tasks.push({id:"pilgrimage",title:"Check site-specific visitor rules",detail:"Confirm dress codes, footwear rules, registration, queue systems and special event restrictions.",group:"Activity-specific"});
-    return tasks;
-  },[travellerGroup,travelStyle]);
-  const readinessProgress = readinessTasks.length?Math.round(readinessTasks.filter(task=>readinessDone.includes(task.id)).length/readinessTasks.length*100):0;
+  const readinessTasks = getReadinessTasks({ travellerGroup, travelStyle });
+  const readinessProgress = getReadinessProgress(readinessTasks, readinessDone);
   const comparisonTours = useMemo(() => comparisonIds.map(id=>tours.find(tour=>tour.id===id)).filter((tour):tour is Tour=>Boolean(tour)),[comparisonIds]);
   const toggleComparison = (tour:Tour) => setComparisonIds(previous=>previous.includes(tour.id)?previous.filter(id=>id!==tour.id):previous.length<3?[...previous,tour.id]:previous);
   const send=(text:string)=>{
