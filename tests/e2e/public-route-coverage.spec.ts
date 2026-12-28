@@ -5,7 +5,7 @@ const routes = [
   "/destination/Kerala", "/destination/Bali", "/destination/Japan", "/destination/Nepal",
   "/experience/Cultural%20journeys", "/experiences", "/trip-planner", "/holiday-matchmaker",
   "/plan-a-trip", "/fit", "/college-trips", "/school-tours", "/pilgrimage",
-  "/group-trips", "/bike-tours", "/offers", "/journal", "/gallery",
+  "/group-trips", "/bike-tours", "/offers",
   "/account", "/partner/sign-in", "/partners", "/portal", "/about", "/contact",
   "/corporate-travel", "/educational-travel", "/privacy", "/terms", "/admin",
 ];
