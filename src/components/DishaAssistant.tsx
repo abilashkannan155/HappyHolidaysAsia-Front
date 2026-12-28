@@ -7,6 +7,7 @@ import { assessTripFeasibility } from "../lib/dishaTripFeasibility";
 import { getReadinessProgress, getReadinessTasks } from "../lib/dishaReadiness";
 import { getDestinationRecommendations } from "../lib/dishaDestinationRecommendations";
 import { getActivitySuggestions } from "../lib/dishaActivitySuggestions";
+import { getSeasonalTravelGuide } from "../lib/dishaSeasonalTravelGuide";
 import { getTranslations } from "../i18n";
 
 type Props = { locale: string; onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null, brief?: TripBrief) => void; initialContext?: Record<string,string> | null };
@@ -91,12 +92,10 @@ export default function DishaAssistant({ locale, onTour, onNavigate, onEnquire, 
     [destination, interest, travellerGroup, routeStops],
   );
   const tripFeasibility = useMemo(() => assessTripFeasibility({ routeStops, draftDays, tripLength, startDate, endDate }), [routeStops, draftDays, tripLength, startDate, endDate]);
-  const seasonalTravelGuide = useMemo(() => {
-    const dateLabel=startDate&&endDate?new Date(startDate+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+" – "+new Date(endDate+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):travelMonth||"Dates not selected";
-    const essentials=["Check the destination’s official weather outlook close to departure; pack for the forecast, not the month alone.","Confirm seasonal access, local holidays, attraction opening days and transport schedules with official providers.","Keep travel insurance, identification, prescriptions and emergency contacts accessible; check entry requirements for every traveller."];
-    const styleItems=travelStyle==="Bike tours"?["Certified helmet and riding protection suited to the route.","Rain layer, gloves, eye protection and a compact repair/first-aid kit."]:travelStyle==="Adventure"?["Activity-appropriate footwear and layered clothing.","Sun protection, refillable water bottle and any operator-required safety equipment."]:travelStyle==="Pilgrimage"?["Modest, site-appropriate clothing and comfortable walking footwear.","Check temple/shrine dress rules, footwear storage, queue arrangements and festival calendars."]:travellerGroup==="Family"?["Spare clothing, child-appropriate sun/rain protection and familiar essentials.","Check family room arrangements, child policies, meal options and the nearest medical facilities."]:["Comfortable walking footwear and versatile layers.","A compact day bag, sun protection and a light rain layer where relevant."];
-    return {dateLabel,essentials,styleItems,month:travelMonth||"Set a travel period to personalise this checklist"};
-  },[startDate,endDate,travelMonth,travelStyle,travellerGroup]);
+  const seasonalTravelGuide = useMemo(
+    () => getSeasonalTravelGuide({ startDate, endDate, travelMonth, travelStyle, travellerGroup }),
+    [startDate, endDate, travelMonth, travelStyle, travellerGroup],
+  );
   const readinessTasks = getReadinessTasks({ travellerGroup, travelStyle });
   const readinessProgress = getReadinessProgress(readinessTasks, readinessDone);
   const comparisonTours = useMemo(() => comparisonIds.map(id=>tours.find(tour=>tour.id===id)).filter((tour):tour is Tour=>Boolean(tour)),[comparisonIds]);
