@@ -17,7 +17,7 @@ test("route sequencing assigns draft days in destination order without mutating 
 
   expect(result.map(day => day.id)).toEqual(["d1", "d2", "d3", "d4"]);
   expect(result.map(day => day.day)).toEqual(["Day 1", "Day 1", "Day 2", "Day 3"]);
-  expect(result.map(day => day.stopId)).toEqual(["kerala", "kerala", "goa", "goa"]);
+  expect(result.map(day => day.stopId)).toEqual(["kerala", "kerala", "kerala", "goa"]);
   expect(result[0]).toMatchObject({ title: "Arrival", detail: "Arrive and settle in." });
   expect(draft.every(day => day.stopId === undefined)).toBe(true);
   expect(stops.map(stop => stop.days)).toEqual([2, 1]);
