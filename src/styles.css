@@ -3456,3 +3456,13 @@ body .admin-page .admin-content-v2 td small{color:#334155!important}
 .tour-booking-steps > .tour-section-heading > .eyebrow,
 .tour-booking-steps article:nth-child(1) > p,
 .tour-booking-steps article:nth-child(2) > p{color:#374151!important}
+
+
+/* WCAG AA contrast: calculator card, review summary, booking steps */
+.tour-calculator-card > small,
+.tour-calculator-card > p,
+.tour-review-preview > div:first-child > .eyebrow,
+.tour-review-preview > div:first-child > p,
+.tour-review-placeholder > span,
+.tour-booking-steps > .tour-section-heading > .eyebrow,
+.tour-booking-steps article > p{color:#374151!important}
