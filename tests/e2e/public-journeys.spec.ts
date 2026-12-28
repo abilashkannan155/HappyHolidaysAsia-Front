@@ -213,3 +213,16 @@ test("PWA service worker registers and serves the cached app shell offline", asy
   await page.goto("/offline.html", { waitUntil: "domcontentloaded" });
   await expect(page.getByRole("heading", { level: 1, name: "A little pause before the next journey." })).toBeVisible();
 });
+
+
+test("public SEO metadata stays descriptive and canonical while admin preview is noindex", async ({ page }) => {
+  await page.goto("/destination/Kerala");
+  await expect(page).toHaveTitle(/Kerala Travel Guide \| Happy Holidays Asia/);
+  await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /Discover Kerala/);
+  await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Kerala Travel Guide/);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/destination\/Kerala$/);
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
+
+  await page.goto("/admin");
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+});
