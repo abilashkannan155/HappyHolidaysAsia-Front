@@ -30,7 +30,7 @@ const destinationDetails = [
   { name: "United States", country: "United States", region: "North America", image: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=900&q=85", description: "Iconic cities and open-road escapes" },
   { name: "Canada", country: "Canada", region: "North America", image: "https://images.unsplash.com/photo-1503614472-8c93d56cdad7?auto=format&fit=crop&w=900&q=85", description: "Lakes, forests and mountain towns" },
   { name: "Brazil", country: "Brazil", region: "South America", image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=900&q=85", description: "Rainforest, rhythm and coastal life" },
-  { name: "Australia", country: "Australia", region: "Oceania", image: "https://images.unsplash.com/photo-1506973035872-a4?auto=format&fit=crop&w=900&q=85", description: "Harbour cities and vast landscapes" },
+  { name: "Australia", country: "Australia", region: "Oceania", image: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=85", description: "Harbour cities and vast landscapes" },
   { name: "New Zealand", country: "New Zealand", region: "Oceania", image: "https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=900&q=85", description: "Dramatic scenery and outdoor journeys" },
 ];
 
