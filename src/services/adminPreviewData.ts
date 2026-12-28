@@ -2,7 +2,7 @@ import { categories, destinations, tours } from "../data";
 
 export type AdminRow={id:string;name:string;status:string;detail:string;updated:string;owner?:string;next?:string;amount?:number};
 
-const initial:Record<string,AdminRow[]>={
+export const initialAdminData:Record<string,AdminRow[]>={
 packages:tours.map(t=>({id:t.id,name:t.title,status:"Published",detail:t.location,updated:"Demo content"})),
 destinations:destinations.map((d,i)=>({id:"DST-"+i,name:d.name,status:"Published",detail:d.country,updated:"Demo content"})),
 categories:categories.map((c,i)=>({id:"CAT-"+i,name:c.name,status:"Published",detail:c.description,updated:"Demo content"})),
@@ -24,7 +24,7 @@ const contentStorageKey="happy-holidays-asia:admin-content:v1";
 const contentTabs=["packages","destinations","categories","offers"] as const;
 
 export function readAdminContentPreview():Record<string,AdminRow[]>{
- const result={...initial};
+ const result={...initialAdminData};
  try{
   const raw=window.localStorage.getItem(contentStorageKey);
   if(!raw)return result;
