@@ -11,6 +11,7 @@ import { getActivitySuggestions } from "../lib/dishaActivitySuggestions";
 import { getSeasonalTravelGuide } from "../lib/dishaSeasonalTravelGuide";
 import { getDishaBudgetPlan } from "../lib/dishaBudgetPlan";
 import { getDishaFilteredTours } from "../lib/dishaFilteredTours";
+import { buildDishaPlanSummary } from "../lib/dishaPlanSummary";
 import { fitDishaRouteToDates, sequenceDishaDraftByRoute } from "../lib/dishaRouteScheduling";
 import { parseDishaStoredDraft } from "../lib/dishaDraftStorage";
 import { getTranslations } from "../i18n";
