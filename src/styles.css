@@ -3419,3 +3419,14 @@ body .admin-page .admin-content-v2 td small{color:#334155!important}
 .booking-price del,
 .departure-box > span > small,
 .booking-note{color:#374151!important}
+
+
+/* Exact WCAG failures reported by axe for journey detail bottom CTA and pricing */
+.detail-bottom-cta > div > .eyebrow,
+.detail-bottom-cta > div > p,
+.tour-price-copy > .eyebrow,
+.tour-price-copy > p,
+.tour-starting-price > small,
+.tour-starting-price > span,
+.tour-price-footnote > span,
+.tour-departure-explorer > .tour-section-heading > .eyebrow{color:#374151!important}
