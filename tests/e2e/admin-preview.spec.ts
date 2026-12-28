@@ -137,3 +137,49 @@ test("admin sidebar uses local demo navigation without requesting an API", async
 });
 
 
+
+
+test("every active admin workspace section opens without leaving the demo shell", async ({ page }) => {
+  const sections = [
+    "Overview",
+    "Packages & itineraries",
+    "Destinations",
+    "Categories",
+    "Media library",
+    "Homepage builder",
+    "Menus & sidebar",
+    "Offers & campaigns",
+    "CRM & enquiries",
+    "Bookings",
+    "Quotations",
+    "Referral partners",
+    "Departures & manifests",
+    "Suppliers & hotels",
+    "Supplier pricing",
+    "Finance & payouts",
+    "Reports & exports",
+    "Team & permissions",
+    "Website settings",
+    "Audit activity",
+  ];
+  const navigation = page.getByRole("navigation", { name: "Admin workspace navigation" });
+  for (const label of sections) {
+    const item = navigation.getByRole("button", { name: label, exact: true });
+    await expect(item, label + " should be present in the active admin navigation").toBeVisible();
+    await item.click();
+    await expect(item, label + " should become the active section").toHaveClass(/active/);
+    await expect(page.locator(".admin-content-v2 main, .admin-content-v2 h1").first()).toBeVisible();
+  }
+});
+
+test("admin mobile navigation opens and closes at a narrow viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const toggle = page.getByRole("button", { name: "Toggle menu" });
+  await expect(toggle).toBeVisible();
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await page.getByRole("navigation", { name: "Admin workspace navigation" })
+    .getByRole("button", { name: "Homepage builder" }).click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(page.getByRole("heading", { level: 1, name: /Homepage/i })).toBeVisible();
+});
