@@ -3351,3 +3351,17 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .admin-content-v2 table td small,
 .admin-content-v2 footer,
 .admin-content-v2 footer span{color:#334155}
+
+
+/* Final contrast corrections from interactive axe checks */
+.disha-field-help,
+.disha-planner-note,
+.disha-disclaimer{color:#334155}
+.detail-route-explorer-heading .eyebrow,
+.detail-route-explorer-heading>div>p,
+.detail-route-map-caption small,
+.detail-route-stop-name small,
+.detail-route-selected small,
+.detail-route-selected em,
+.detail-route-disclaimer{color:#4b5563}
+.admin-content-v2 table td small{color:#334155}
