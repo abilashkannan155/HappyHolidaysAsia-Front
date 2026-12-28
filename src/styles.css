@@ -3393,3 +3393,17 @@ body .detail-page .detail-accommodation-note{color:#374151!important}
 body .admin-page .admin-content-v2 .admin-table td small,
 body .admin-page .admin-content-v2 table tbody td small,
 body .admin-page .admin-content-v2 td small{color:#334155!important}
+
+
+/* Axe identifies itinerary detail muted text; explicitly target the rendered detail layout */
+.detail-transport-heading .eyebrow,
+.detail-transport-heading div p,
+.detail-transport-pending div p,
+.detail-transport-note,
+.detail-accommodation-heading .eyebrow,
+.detail-accommodation-heading div p,
+.detail-accommodation-pending div p,
+.detail-accommodation-note{color:#374151!important}
+
+/* Admin recent enquiry IDs are tiny secondary labels; scope directly to the actual table */
+.admin-content-v2 .admin-table-wrap .admin-table tbody tr td:first-child small{color:#334155!important}
