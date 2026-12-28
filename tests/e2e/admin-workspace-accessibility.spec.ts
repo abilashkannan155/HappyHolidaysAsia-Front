@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { getContrastRatio } from "../../src/lib/accessibleColor";
 
 const adminSections = [
   "Packages & itineraries",
@@ -52,4 +53,26 @@ test("all admin workspace sections have no critical or serious WCAG 2.1 A/AA vio
   }
 
   expect(failures, JSON.stringify(failures, null, 2)).toEqual([]);
+});
+
+
+test("homepage hero preview keeps its CTA text at WCAG AA contrast for the default mid-tone blue", async ({ page }) => {
+  await page.goto("/admin");
+  await page.getByLabel("Password").fill("HappyDemo@2027");
+  await page.getByRole("button", { name: /enter admin workspace/i }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Good morning, team." })).toBeVisible();
+  await page.getByRole("navigation", { name: "Admin workspace navigation" })
+    .getByRole("button", { name: "Homepage builder" }).click();
+
+  const cta = page.locator(".admin-hero-preview > b");
+  await expect(cta).toBeVisible();
+  const colors = await cta.evaluate(element => ({
+    background: getComputedStyle(element).backgroundColor,
+    foreground: getComputedStyle(element).color,
+  }));
+
+  expect(
+    getContrastRatio(colors.background, colors.foreground),
+    "hero preview CTA should maintain a 4.5:1 contrast ratio",
+  ).toBeGreaterThanOrEqual(4.5);
 });
