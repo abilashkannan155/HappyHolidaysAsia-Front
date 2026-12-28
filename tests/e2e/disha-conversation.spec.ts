@@ -100,3 +100,25 @@ test("Disha does not expose a placeholder WhatsApp destination when no number is
   await expect(panel.locator('a[href*="wa.me"]')).toHaveCount(0);
   await expect(panel.getByRole("button", { name: "Contact the travel team" })).toBeVisible();
 });
+
+
+test("Disha builds a complete trip summary with route and assigned daily activities", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Ask Disha AI/i }).click();
+  const panel = page.locator(".disha-panel");
+  await expect(panel).toBeVisible();
+  await panel.getByRole("textbox", { name: "Message Disha" }).fill(
+    "Plan Kerala for 4 adults and show me the complete trip proposal"
+  );
+  await panel.getByRole("button", { name: "Send message" }).click();
+  await expect(panel.getByRole("button", { name: "Review complete trip proposal" })).toBeVisible();
+  await panel.getByRole("button", { name: "Review complete trip proposal" }).click();
+  await expect(panel.locator(".disha-planner")).toBeVisible();
+  await panel.getByRole("button", { name: "Find my journeys" }).click();
+  await expect(panel.locator(".disha-matches")).toBeVisible();
+  const summary = panel.locator(".disha-message.traveller").last();
+  await expect(summary).toContainText("Plan my trip:");
+  await expect(summary).toContainText("Traveller type:");
+  await expect(summary).toContainText("Route:");
+  await expect(summary).toContainText("Daily activities:");
+});

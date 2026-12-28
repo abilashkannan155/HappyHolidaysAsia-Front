@@ -11,6 +11,7 @@ import { getActivitySuggestions } from "../lib/dishaActivitySuggestions";
 import { getSeasonalTravelGuide } from "../lib/dishaSeasonalTravelGuide";
 import { getDishaBudgetPlan } from "../lib/dishaBudgetPlan";
 import { getDishaFilteredTours } from "../lib/dishaFilteredTours";
+import { buildDishaPlanSummary } from "../lib/dishaPlanSummary";
 import { fitDishaRouteToDates, sequenceDishaDraftByRoute } from "../lib/dishaRouteScheduling";
 import { parseDishaStoredDraft } from "../lib/dishaDraftStorage";
 import { getTranslations } from "../i18n";
@@ -217,7 +218,7 @@ export default function DishaAssistant({ locale, onTour, onNavigate, onEnquire, 
   const clearTripDraft=()=>{try{window.localStorage.removeItem("happy-holidays-asia:disha-draft:v1");setSavedDraft(null);setDraftStorageMessage("Saved draft removed from this device.");}catch{setDraftStorageMessage("Could not remove the saved draft.");}};
   const printProposal=()=>window.print();
   const buildPlan=()=>{
-    const summary="Plan my trip: "+(destination||"Open to suggestions")+" · Traveller type: "+travellerGroup+" · "+travelStyle+" · "+travellers+" adult(s), "+children+" child(ren) · "+tripLength+" · "+interest+" · "+budget+(travelMonth?" · "+travelMonth:"")+" · Route: "+(routeStops.map(stop=>stop.name+" ("+stop.days+" days)").join(" → ")||"To be decided")+" · Daily activities: "+draftDays.map((day,index)=>{const stop=routeStops.find(item=>item.id===day.stopId);return day.day+" at "+(stop?.name||"unassigned")+": "+day.title;}).join("; ");
+    const summary=buildDishaPlanSummary({destination,travellerGroup,travelStyle,travellers,children,tripLength,interest,budget,travelMonth,routeStops,draftDays});
     setMessages(prev=>[...prev,{role:"traveller",text:summary},{role:"disha",text:filteredTours.length?"I found "+filteredTours.length+" sample journey match(es). These are catalogue examples, not live availability. Open a journey or send an enquiry and our team can confirm the details.":"I don’t see an exact match in the current demo catalogue. I can still help you request a tailor-made itinerary."}]);
     setMatches(filteredTours);
   };
