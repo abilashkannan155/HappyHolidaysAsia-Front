@@ -19,7 +19,8 @@ export function sequenceDishaDraftByRoute(routeStops: DishaRouteStop[], draftDay
 }
 
 type FitResult =
-  | { status: "invalid-date" | "too-short" }
+  | { status: "invalid-date" }
+  | { status: "too-short" }
   | { status: "fitted"; totalDays: number; routeStops: DishaRouteStop[]; draftDays: DishaDraftDay[] };
 
 export function fitDishaRouteToDates(routeStops: DishaRouteStop[], draftDays: DishaDraftDay[], startDate: string, endDate: string): FitResult {
