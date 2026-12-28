@@ -68,8 +68,18 @@ test("admin demo workspace fits mobile and tablet widths without horizontal page
     await page.setViewportSize(viewport);
     await expectNoHorizontalOverflow(page, "admin dashboard at " + viewport.width + "px");
     const navigation = page.getByRole("navigation", { name: "Admin workspace navigation" });
-    await expect(navigation).toBeVisible();
-    await navigation.getByRole("button", { name: "Referral partners" }).click();
+    if (viewport.width <= 760) {
+      const menu = page.getByRole("button", { name: "Toggle menu" });
+      await expect(menu).toBeVisible();
+      await menu.click();
+      await expect(menu).toHaveAttribute("aria-expanded", "true");
+      await expect(navigation).toBeVisible();
+      await navigation.getByRole("button", { name: "Referral partners" }).click();
+      await expect(menu).toHaveAttribute("aria-expanded", "false");
+    } else {
+      await expect(navigation).toBeVisible();
+      await navigation.getByRole("button", { name: "Referral partners" }).click();
+    }
     await expect(page.getByRole("heading", { level: 1, name: "Referral partners" })).toBeVisible();
     await expectNoHorizontalOverflow(page, "admin referral workspace at " + viewport.width + "px");
   }
