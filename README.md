@@ -5,7 +5,7 @@ Premium, responsive travel discovery and enquiry experience for Happy Holidays A
 ## UI scope
 - Fixed holiday packages, custom trips, FIT, college IV, school tours, pilgrimage, strangers trips, bike tours.
 - Homepage, category and package discovery, package details, enquiry flow, custom trip request, contact and destination content.
-- Country/language/currency selector foundation with RTL-ready Arabic direction.
+- English-only public and admin experience; localization and RTL switching are intentionally out of scope.
 - Referral partner program surfaces and limited-time/real departure offer countdown surfaces.
 - Company service pathways for corporate travel, student mobility and partner services.
 - CMS/API-ready content model. Homepage imagery is represented as media records in the local demo data layer; replace the demo adapter with the production API when available.
@@ -37,3 +37,12 @@ The frontend uses the browser History API to provide shareable URLs for its exis
 ## Progressive web app and offline behavior
 
 The production build registers a lightweight same-origin service worker. It caches the application shell and same-origin built assets for repeat visits, and provides a branded offline fallback for navigation when the network is unavailable. API requests and third-party media are intentionally not cached. The web app manifest enables installation where supported. A production deployment must serve the site over HTTPS (localhost is also supported by browsers for development).
+
+
+## Supplier pricing preview
+
+The admin Operations → Supplier pricing screen is a frontend-only demonstration. Add, edit, search, filter and archive actions use browser localStorage on the current device. Prices and selling-rate calculations are indicative only; they are not confirmed supplier quotations and are not shared with other admins. The demo does not call a backend, database or supplier API.
+
+## Customer experience suite
+
+The homepage includes destination discovery, region filtering, a travel readiness checklist, contextual WhatsApp enquiry, an indicative budget view and a local-only price-alert preference. The review area intentionally does not fabricate customer testimonials. Price alerts are not sent, and catalogue pricing is not a booking quote.
