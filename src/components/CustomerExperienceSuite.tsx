@@ -1,6 +1,6 @@
-import { useMemo, useState } from "react";
-import { ArrowRight, ArrowUpRight, CheckCircle, MapPin, Star, WhatsappLogo, BellRinging, Compass, SuitcaseRolling } from "@phosphor-icons/react";
-import { destinations, tours } from "../data";
+import { useMemo, useState, type FormEvent } from "react";
+import { ArrowRight, ArrowUpRight, CheckCircle, MapPin, WhatsappLogo, BellRinging, Compass, SuitcaseRolling } from "@phosphor-icons/react";
+import { tours } from "../data";
 import { getWhatsAppUrl } from "../services/contactService";
 import "./CustomerExperienceSuite.css";
 
@@ -16,7 +16,7 @@ const checklistItems = [
 ];
 
 const guestStories = [
-  { name: "A slower side of Kerala", place: "Kerala · Family escape", image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85", note: "A sample story layout for an approved guest experience. Replace this copy and image with a real customer story before publishing.", rating: 5 },
+  { name: "A slower side of Kerala", place: "Kerala · Family escape", image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85", note: "A sample story layout for an approved guest experience. Replace this copy and image with a real customer story before publishing." },
   { name: "Our first island reset", place: "Bali · Couple journey", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85", note: "A sample story layout showing how a traveller’s highlights, photographs and feedback can be presented.", rating: 5 },
   { name: "A little more Japan", place: "Japan · Cultural holiday", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85", note: "Use customer-approved photos and an authentic review here. Do not publish demo text as a real testimonial.", rating: 5 },
 ];
@@ -74,7 +74,7 @@ export default function CustomerExperienceSuite({ onNavigate }: { onNavigate: (v
     });
   };
 
-  const savePriceAlert = (event: React.FormEvent<HTMLFormElement>) => {
+  const savePriceAlert = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     const record = { email: alertEmail.trim(), destination: alertDestination, createdAt: new Date().toISOString(), status: "demo-local-only" };
     try {
@@ -94,7 +94,7 @@ export default function CustomerExperienceSuite({ onNavigate }: { onNavigate: (v
         <div className="cx-story-grid">
           {guestStories.map((story, index) => <article className="cx-story" key={story.name}>
             <div className="cx-story-image"><img src={story.image} alt={story.place + " destination preview"} loading="lazy"/><span>STORY PREVIEW 0{index + 1}</span></div>
-            <div className="cx-story-copy"><div className="cx-story-meta"><span>{story.place}</span><span className="cx-stars" aria-label="Sample rating"><Star weight="fill"/> {story.rating}.0</span></div><h3>{story.name}</h3><p>{story.note}</p><small>Demo content · Replace with a consented customer story</small></div>
+            <div className="cx-story-copy"><div className="cx-story-meta"><span>{story.place}</span><span className="cx-story-preview-label">GUEST STORY PREVIEW</span></div><h3>{story.name}</h3><p>{story.note}</p><small>Demo content · Replace with a consented customer story</small></div>
           </article>)}
         </div>
       </section>
@@ -117,7 +117,7 @@ export default function CustomerExperienceSuite({ onNavigate }: { onNavigate: (v
       <section className="cx-section cx-map-section" aria-labelledby="cx-map-title">
         <div className="cx-heading-row"><div><span className="cx-eyebrow">THE WORLD, OPEN TO YOU</span><h2 id="cx-map-title">Where will your <em>next story begin?</em></h2><p>Explore destinations by region, then open a guide or ask our team to shape a route.</p></div><Compass size={36} weight="light"/></div>
         <div className="cx-map-toolbar"><span><MapPin size={17}/> DESTINATION DISCOVERY</span><select aria-label="Filter destinations by region" value={region} onChange={event => setRegion(event.target.value)}><option>All regions</option><option>South Asia</option><option>Southeast Asia</option><option>East Asia</option></select></div>
-        <div className="cx-destination-map" role="list" aria-label="Explore destination regions">
+        <div className="cx-map-visual"><iframe title="Explore Asia on the map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=60%2C-10%2C150%2C55&layer=mapnik" /><span>Explore destinations across Asia</span></div>\n        <div className="cx-destination-map" role="list" aria-label="Choose a destination from the map collection">
           {filteredDestinations.map((destination, index) => <button className={"cx-map-destination cx-map-destination-" + index} key={destination.name} onClick={() => onNavigate("destination:" + destination.name)} role="listitem">
             <img src={destination.image} alt="" loading="lazy"/><span className="cx-map-pin"><MapPin weight="fill"/></span><span className="cx-map-label"><strong>{destination.name}</strong><small>{destination.country} · from {destination.budget}</small></span><ArrowUpRight className="cx-map-arrow"/>
           </button>)}
