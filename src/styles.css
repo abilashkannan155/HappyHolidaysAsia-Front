@@ -3430,3 +3430,8 @@ body .admin-page .admin-content-v2 td small{color:#334155!important}
 .tour-starting-price > span,
 .tour-price-footnote > span,
 .tour-departure-explorer > .tour-section-heading > .eyebrow{color:#374151!important}
+
+
+/* Exact remaining WCAG failures from run #640: departure section and weekday labels */
+.tour-section-heading > p,
+.tour-calendar-weekdays > span{color:#374151!important}
