@@ -3445,3 +3445,14 @@ body .admin-page .admin-content-v2 td small{color:#334155!important}
 .tour-date-note > p,
 .tour-date-selection-footnote,
 .tour-calculator-copy > .eyebrow{color:#374151!important}
+
+
+/* WCAG AA corrections for calculator, review preview and booking steps */
+.tour-calculator-card > small,
+.tour-calculator-card > p,
+.tour-review-preview > div:nth-child(1) > .eyebrow,
+.tour-review-preview > div:nth-child(1) > p,
+.tour-review-placeholder > span,
+.tour-booking-steps > .tour-section-heading > .eyebrow,
+.tour-booking-steps article:nth-child(1) > p,
+.tour-booking-steps article:nth-child(2) > p{color:#374151!important}
