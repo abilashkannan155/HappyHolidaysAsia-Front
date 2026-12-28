@@ -37,8 +37,8 @@
 .cx-price-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; align-items: stretch; }
 .cx-price-card { position: relative; display: flex; flex-direction: column; min-height: 275px; padding: 25px 20px 20px; border: 1px solid var(--cx-line); background: #fff; }
 .cx-price-card.is-featured { border-color: #b58a52; background: #f8f5ee; }
-.cx-recommended { position: absolute; top: -11px; right: 12px; padding: 5px 8px; background: #b58a52; color: #fff; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
-.cx-tier { color: #6c7b86; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.cx-recommended { position: absolute; top: -11px; right: 12px; padding: 5px 8px; background: #62431f; color: #fff; font-size: 8px; font-weight: 800; letter-spacing: .12em; }
+.cx-tier { color: #536575; font-size: 10px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
 .cx-price { display: block; margin-top: 19px; font-size: clamp(20px, 2.1vw, 29px); font-weight: 600; letter-spacing: -.05em; white-space: nowrap; }
 .cx-price-card > small { margin-top: 4px; color: var(--cx-muted); font-size: 10px; }
 .cx-price-card p { flex: 1; margin: 20px 0; color: var(--cx-muted); font-size: 11px; line-height: 1.6; }
@@ -85,14 +85,14 @@
 .cx-checklist-items label.is-done { color: #839087; text-decoration: line-through; }
 .cx-checklist-items label.is-done .cx-checkmark { border-color: #5d806d; color: #5d806d; }
 .cx-checklist-items input:focus-visible + .cx-checkmark { outline: 3px solid rgba(181,138,82,.3); outline-offset: 3px; }
-.cx-whatsapp-button { display: inline-flex; align-items: center; gap: 9px; min-height: 43px; margin-top: 24px; padding: 0 15px; border: 0; background: #168b59; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
+.cx-whatsapp-button { display: inline-flex; align-items: center; gap: 9px; min-height: 43px; margin-top: 24px; padding: 0 15px; border: 0; background: #087443; color: #fff; font-size: 11px; font-weight: 700; cursor: pointer; }
 .cx-smart-enquiry { display: grid; grid-template-columns: 1fr minmax(300px, .8fr); gap: 50px; align-items: center; padding-top: 65px; padding-bottom: 90px; border-top: 1px solid var(--cx-line); }
 .cx-smart-card { padding: 25px; border: 1px solid var(--cx-line); background: #fbfaf7; }
 .cx-smart-card > div { display: grid; gap: 8px; margin-bottom: 20px; }
 .cx-smart-card > div > span { color: var(--cx-gold); font-size: 9px; font-weight: 800; letter-spacing: .15em; }
 .cx-smart-card > div > strong { font-size: 18px; }
 .cx-smart-card > div > small, .cx-smart-card > small { color: var(--cx-muted); font-size: 10px; }
-.cx-smart-card > button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; margin-bottom: 12px; border: 0; background: #168b59; color: white; font-size: 12px; font-weight: 700; cursor: pointer; }
+.cx-smart-card > button { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; margin-bottom: 12px; border: 0; background: #087443; color: white; font-size: 12px; font-weight: 700; cursor: pointer; }
 .cx-smart-card > small { display: block; text-align: center; }
 @media (max-width: 900px) {
   .cx-budget, .cx-offers, .cx-checklist, .cx-smart-enquiry { grid-template-columns: 1fr; gap: 35px; }
