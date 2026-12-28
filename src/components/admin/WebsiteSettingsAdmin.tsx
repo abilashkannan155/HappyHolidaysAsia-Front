@@ -1,6 +1,16 @@
+export type WebsiteSettings = {
+  brand: string;
+  email: string;
+  whatsapp: string;
+  defaultCurrency: string;
+  defaultLanguage: string;
+  timezone: string;
+  seo: string;
+};
+
 type WebsiteSettingsAdminProps = {
-  settings: Record<string, string>;
-  setSettings: React.Dispatch<React.SetStateAction<Record<string, string>>>;
+  settings: WebsiteSettings;
+  setSettings: React.Dispatch<React.SetStateAction<WebsiteSettings>>;
   setNotice: (message: string) => void;
 };
 
