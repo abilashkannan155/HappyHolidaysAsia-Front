@@ -3335,3 +3335,19 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .admin-content-v2 .admin-demo-notice,
 .admin-content-v2 .admin-demo-notice button,
 .admin-content-v2 .admin-demo-notice>span{color:#405b45}
+
+
+/* Follow-up WCAG AA contrast fixes for the Disha planner and admin navigation */
+.disha-welcome-strip,
+.disha-planner label>span,
+.disha-match-card small,
+.disha-no-match,
+.disha-footer-actions{color:#334155}
+.disha-match-heading button,
+.disha-match-card button{color:#71351f}
+.admin-nav-search,
+.admin-nav-search>span,
+.admin-nav-search input::placeholder{color:#f1f5f9}
+.admin-content-v2 table td small,
+.admin-content-v2 footer,
+.admin-content-v2 footer span{color:#334155}
