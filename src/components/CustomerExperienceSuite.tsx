@@ -1,0 +1,152 @@
+import { useMemo, useState } from "react";
+import { ArrowRight, ArrowUpRight, CheckCircle, MapPin, Star, WhatsappLogo, BellRinging, Compass, SuitcaseRolling } from "@phosphor-icons/react";
+import { destinations, tours } from "../data";
+import { getWhatsAppUrl } from "../services/contactService";
+import "./CustomerExperienceSuite.css";
+
+const checklistItems = [
+  "Passport validity checked",
+  "Visa and entry requirements reviewed",
+  "Flights and hotel confirmations saved",
+  "Travel insurance arranged",
+  "Airport transfers confirmed",
+  "Local currency and payment options prepared",
+  "Emergency contacts saved",
+  "Weather and packing list reviewed",
+];
+
+const guestStories = [
+  { name: "A slower side of Kerala", place: "Kerala · Family escape", image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85", note: "A sample story layout for an approved guest experience. Replace this copy and image with a real customer story before publishing.", rating: 5 },
+  { name: "Our first island reset", place: "Bali · Couple journey", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85", note: "A sample story layout showing how a traveller’s highlights, photographs and feedback can be presented.", rating: 5 },
+  { name: "A little more Japan", place: "Japan · Cultural holiday", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85", note: "Use customer-approved photos and an authentic review here. Do not publish demo text as a real testimonial.", rating: 5 },
+];
+
+const destinationDetails = [
+  { name: "Kerala", country: "India", region: "South Asia", budget: "₹18,000–₹35,000", image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=85", description: "Backwaters, tea hills and slow days" },
+  { name: "Bali", country: "Indonesia", region: "Southeast Asia", budget: "₹42,000–₹70,000", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85", description: "Island rituals and ocean air" },
+  { name: "Japan", country: "Japan", region: "East Asia", budget: "₹1,10,000–₹1,65,000", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85", description: "Design, food and tradition" },
+  { name: "Nepal", country: "Nepal", region: "South Asia", budget: "₹28,000–₹48,000", image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85", description: "Mountain culture and open skies" },
+  { name: "Vietnam", country: "Vietnam", region: "Southeast Asia", budget: "₹48,000–₹78,000", image: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=85", description: "Old towns, food and coastline" },
+  { name: "Sri Lanka", country: "Sri Lanka", region: "South Asia", budget: "₹32,000–₹55,000", image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85", description: "Tea country and coastal escapes" },
+];
+
+const money = (value: number) => "₹" + value.toLocaleString("en-IN");
+
+export default function CustomerExperienceSuite({ onNavigate }: { onNavigate: (view: string) => void }) {
+  const [selectedTourId, setSelectedTourId] = useState(tours[0]?.id ?? "");
+  const selectedTour = tours.find(tour => tour.id === selectedTourId) ?? tours[0];
+  const [travellers, setTravellers] = useState(2);
+  const [region, setRegion] = useState("All regions");
+  const [alertEmail, setAlertEmail] = useState("");
+  const [alertDestination, setAlertDestination] = useState("Any destination");
+  const [alertSaved, setAlertSaved] = useState(false);
+  const [checklist, setChecklist] = useState<boolean[]>(() => {
+    try {
+      const stored = JSON.parse(localStorage.getItem("hha:travel-checklist:v1") || "[]");
+      return checklistItems.map((_, index) => Boolean(stored[index]));
+    } catch { return checklistItems.map(() => false); }
+  });
+  const filteredDestinations = useMemo(() => destinationDetails.filter(item => region === "All regions" || item.region === region), [region]);
+  const completedCount = checklist.filter(Boolean).length;
+  const totalPrice = selectedTour ? selectedTour.price * travellers : 0;
+  const comparison = selectedTour ? [
+    { label: "Essential", detail: "Core inclusions in the listed package", price: totalPrice, featured: false },
+    { label: "Comfort", detail: "Planning allowance for selected upgrades", price: Math.round(totalPrice * 1.22), featured: true },
+    { label: "Signature", detail: "Planning allowance for premium choices", price: Math.round(totalPrice * 1.5), featured: false },
+  ] : [];
+
+  const openWhatsApp = () => {
+    const message = [
+      "Hello Happy Holidays Asia, I would like a personalised holiday quotation.",
+      "Package: " + (selectedTour?.title ?? "Not selected"),
+      "Destination: " + (selectedTour?.location || selectedTour?.country || "Please suggest"),
+      "Travellers: " + travellers,
+      "Please share available dates, inclusions and the final price.",
+    ].join("\n");
+    window.open(getWhatsAppUrl(message), "_blank", "noopener,noreferrer");
+  };
+
+  const toggleChecklist = (index: number) => {
+    setChecklist(current => {
+      const next = current.map((value, itemIndex) => itemIndex === index ? !value : value);
+      try { localStorage.setItem("hha:travel-checklist:v1", JSON.stringify(next)); } catch { /* Storage may be unavailable. */ }
+      return next;
+    });
+  };
+
+  const savePriceAlert = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const record = { email: alertEmail.trim(), destination: alertDestination, createdAt: new Date().toISOString(), status: "demo-local-only" };
+    try {
+      const existing = JSON.parse(localStorage.getItem("hha:price-alerts:v1") || "[]");
+      localStorage.setItem("hha:price-alerts:v1", JSON.stringify([...existing, record]));
+      setAlertSaved(true);
+    } catch { setAlertSaved(false); }
+  };
+
+  return (
+    <div className="customer-experience-suite">
+      <section className="cx-section cx-stories" aria-labelledby="cx-stories-title">
+        <div className="cx-heading-row">
+          <div><span className="cx-eyebrow">TRAVELLER MOMENTS</span><h2 id="cx-stories-title">The best part is <em>what stays with you.</em></h2><p>Real journeys deserve a place to be remembered. Guest stories will appear here once approved for publication.</p></div>
+          <button className="cx-text-link" onClick={() => onNavigate("contact")}>Share your experience <ArrowUpRight size={17}/></button>
+        </div>
+        <div className="cx-story-grid">
+          {guestStories.map((story, index) => <article className="cx-story" key={story.name}>
+            <div className="cx-story-image"><img src={story.image} alt={story.place + " destination preview"} loading="lazy"/><span>STORY PREVIEW 0{index + 1}</span></div>
+            <div className="cx-story-copy"><div className="cx-story-meta"><span>{story.place}</span><span className="cx-stars" aria-label="Sample rating"><Star weight="fill"/> {story.rating}.0</span></div><h3>{story.name}</h3><p>{story.note}</p><small>Demo content · Replace with a consented customer story</small></div>
+          </article>)}
+        </div>
+      </section>
+
+      <section className="cx-section cx-budget" aria-labelledby="cx-budget-title">
+        <div className="cx-budget-intro"><span className="cx-eyebrow">PLAN WITH CLARITY</span><h2 id="cx-budget-title">Compare the comfort.<br/><em>Choose your kind of trip.</em></h2><p>Explore a planning estimate for different travel styles before requesting your personalised quotation.</p>
+          <label className="cx-field">Choose a journey<select value={selectedTourId} onChange={event => setSelectedTourId(event.target.value)}>{tours.map(tour => <option key={tour.id} value={tour.id}>{tour.title}</option>)}</select></label>
+          <label className="cx-field">Travellers <div className="cx-stepper"><button type="button" onClick={() => setTravellers(value => Math.max(1, value - 1))} aria-label="Remove one traveller">−</button><strong>{travellers}</strong><button type="button" onClick={() => setTravellers(value => Math.min(20, value + 1))} aria-label="Add one traveller">+</button></div></label>
+          <p className="cx-disclaimer">Indicative planning figures only. Comfort and Signature amounts are illustrative upgrade allowances, not supplier quotations. Final pricing is confirmed after dates, availability and inclusions are checked.</p>
+        </div>
+        <div className="cx-price-options">
+          {comparison.map(option => <article className={"cx-price-card" + (option.featured ? " is-featured" : "")} key={option.label}>
+            {option.featured && <span className="cx-recommended">A BALANCED CHOICE</span>}
+            <span className="cx-tier">{option.label}</span><strong className="cx-price">{money(option.price)}</strong><small>estimated total · {travellers} traveller{travellers > 1 ? "s" : ""}</small><p>{option.detail}</p>
+            <button onClick={openWhatsApp}>Ask for this option <ArrowRight size={16}/></button>
+          </article>)}
+        </div>
+      </section>
+
+      <section className="cx-section cx-map-section" aria-labelledby="cx-map-title">
+        <div className="cx-heading-row"><div><span className="cx-eyebrow">THE WORLD, OPEN TO YOU</span><h2 id="cx-map-title">Where will your <em>next story begin?</em></h2><p>Explore destinations by region, then open a guide or ask our team to shape a route.</p></div><Compass size={36} weight="light"/></div>
+        <div className="cx-map-toolbar"><span><MapPin size={17}/> DESTINATION DISCOVERY</span><select aria-label="Filter destinations by region" value={region} onChange={event => setRegion(event.target.value)}><option>All regions</option><option>South Asia</option><option>Southeast Asia</option><option>East Asia</option></select></div>
+        <div className="cx-destination-map" role="list" aria-label="Explore destination regions">
+          {filteredDestinations.map((destination, index) => <button className={"cx-map-destination cx-map-destination-" + index} key={destination.name} onClick={() => onNavigate("destination:" + destination.name)} role="listitem">
+            <img src={destination.image} alt="" loading="lazy"/><span className="cx-map-pin"><MapPin weight="fill"/></span><span className="cx-map-label"><strong>{destination.name}</strong><small>{destination.country} · from {destination.budget}</small></span><ArrowUpRight className="cx-map-arrow"/>
+          </button>)}
+        </div>
+        <p className="cx-map-note">Destination budget ranges are broad demo estimates per person, not live prices. Select a destination to explore available journeys.</p>
+      </section>
+
+      <section className="cx-section cx-offers" aria-labelledby="cx-offers-title">
+        <div className="cx-offer-copy"><span className="cx-eyebrow">A GOOD REASON TO GO</span><h2 id="cx-offers-title">A little closer to <em>your next escape.</em></h2><p>Discover selected departures and receive an update when an offer is worth a closer look.</p>
+          <div className="cx-offer-highlight"><span>FEATURED DEPARTURE</span><strong>{tours.find(tour => tour.oldPrice || tour.offerEndsAt)?.title ?? "A thoughtfully planned escape"}</strong><small>Offer details and availability are confirmed by our travel team.</small></div>
+        </div>
+        <form className="cx-alert-form" onSubmit={savePriceAlert}>
+          <BellRinging size={30} weight="light"/><h3>Get a price & offer alert</h3><p>Choose what interests you. We’ll save your preference in this demo so it can be connected to real notifications later.</p>
+          <label className="cx-field">Destination<select value={alertDestination} onChange={event => setAlertDestination(event.target.value)}><option>Any destination</option>{destinationDetails.map(item => <option key={item.name}>{item.name}</option>)}</select></label>
+          <label className="cx-field">Email address<input type="email" required value={alertEmail} onChange={event => setAlertEmail(event.target.value)} placeholder="you@example.com"/></label>
+          <button className="cx-alert-submit" type="submit">{alertSaved ? "Preference saved" : "Save my alert"} <ArrowRight size={17}/></button>
+          <small role="status">{alertSaved ? "Saved on this device only. Email notifications are not active until a service is connected." : "Demo only · No email will be sent yet."}</small>
+        </form>
+      </section>
+
+      <section className="cx-section cx-checklist" aria-labelledby="cx-checklist-title">
+        <div className="cx-checklist-intro"><SuitcaseRolling size={34} weight="light"/><span className="cx-eyebrow">BEFORE YOU TAKE OFF</span><h2 id="cx-checklist-title">Feel ready.<br/><em>Enjoy every moment.</em></h2><p>A simple travel-readiness checklist to help keep the important details in one place.</p><div className="cx-progress"><span><strong>{completedCount} of {checklistItems.length}</strong> completed</span><div><i style={{ width: (completedCount / checklistItems.length * 100) + "%" }}/></div></div><button className="cx-whatsapp-button" onClick={openWhatsApp}><WhatsappLogo size={19}/> Ask our team about my trip</button></div>
+        <div className="cx-checklist-items">{checklistItems.map((item, index) => <label className={checklist[index] ? "is-done" : ""} key={item}><input type="checkbox" checked={checklist[index]} onChange={() => toggleChecklist(index)}/><span className="cx-checkmark"><CheckCircle weight="fill"/></span><span>{item}</span></label>)}</div>
+      </section>
+
+      <section className="cx-section cx-smart-enquiry">
+        <div><span className="cx-eyebrow">A REAL PERSON, WHEN YOU NEED ONE</span><h2>Let’s make the details <em>feel effortless.</em></h2><p>Share your preferred journey and traveller count. WhatsApp opens with the details already prepared, so our team can help faster.</p></div>
+        <div className="cx-smart-card"><div><span>YOUR ENQUIRY SUMMARY</span><strong>{selectedTour?.title ?? "Your next journey"}</strong><small>{selectedTour?.location || selectedTour?.country} · {travellers} traveller{travellers > 1 ? "s" : ""}</small></div><button onClick={openWhatsApp}><WhatsappLogo size={20}/> Continue on WhatsApp <ArrowUpRight size={17}/></button><small>WhatsApp opens in a new tab. Review the message before sending.</small></div>
+      </section>
+    </div>
+  );
+}
