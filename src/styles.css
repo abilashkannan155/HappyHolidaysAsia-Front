@@ -3478,3 +3478,10 @@ body .admin-page .admin-content-v2 td small{color:#334155!important}
 /* Keep the progress step label readable if its wrapper is nested differently */
 .conversion-progress span:nth-child(3),
 .conversion-progress span:nth-child(3) b{color:#374151!important}
+
+
+/* Enquiry modal: replace low-contrast muted labels with accessible body text */
+.enquiry-modal > .eyebrow,
+.enquiry-modal .enquiry-tour-summary > div > span,
+.enquiry-modal .enquiry-trip-brief > div:first-child > .eyebrow,
+.enquiry-modal .enquiry-trip-brief .enquiry-privacy-note{color:#374151!important}
