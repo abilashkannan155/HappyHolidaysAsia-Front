@@ -3318,3 +3318,20 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .enquiry-modal .modal-sub,
 .enquiry-form .consent,
 .enquiry-form label{color:#475569}
+
+
+/* WCAG AA contrast fixes confirmed by axe on public detail and admin demo */
+.detail-source-note,
+.detail-price-disclaimer,
+.itinerary-day-card>section>small,
+.itinerary-day-meta span,
+.detail-exclusions>small{color:#59675d}
+.admin-nav-search{color:#e2e8f0}
+.admin-nav-search>span{color:#e2e8f0}
+.admin-nav-search input::placeholder{color:#d3dbe4}
+.admin-content-v2 table td small,
+.admin-content-v2 footer,
+.admin-content-v2 footer span{color:#475569}
+.admin-content-v2 .admin-demo-notice,
+.admin-content-v2 .admin-demo-notice button,
+.admin-content-v2 .admin-demo-notice>span{color:#405b45}
