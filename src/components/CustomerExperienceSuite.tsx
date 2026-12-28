@@ -15,19 +15,23 @@ const checklistItems = [
   "Weather and packing list reviewed",
 ];
 
-const guestStories = [
-  { name: "A slower side of Kerala", place: "Kerala · Family escape", image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=1000&q=85", note: "A sample story layout for an approved guest experience. Replace this copy and image with a real customer story before publishing." },
-  { name: "Our first island reset", place: "Bali · Couple journey", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=1000&q=85", note: "A sample story layout showing how a traveller’s highlights, photographs and feedback can be presented.", rating: 5 },
-  { name: "A little more Japan", place: "Japan · Cultural holiday", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1000&q=85", note: "Use customer-approved photos and an authentic review here. Do not publish demo text as a real testimonial.", rating: 5 },
-];
-
 const destinationDetails = [
-  { name: "Kerala", country: "India", region: "South Asia", budget: "₹18,000–₹35,000", image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=85", description: "Backwaters, tea hills and slow days" },
-  { name: "Bali", country: "Indonesia", region: "Southeast Asia", budget: "₹42,000–₹70,000", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85", description: "Island rituals and ocean air" },
-  { name: "Japan", country: "Japan", region: "East Asia", budget: "₹1,10,000–₹1,65,000", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85", description: "Design, food and tradition" },
-  { name: "Nepal", country: "Nepal", region: "South Asia", budget: "₹28,000–₹48,000", image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85", description: "Mountain culture and open skies" },
-  { name: "Vietnam", country: "Vietnam", region: "Southeast Asia", budget: "₹48,000–₹78,000", image: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=85", description: "Old towns, food and coastline" },
-  { name: "Sri Lanka", country: "Sri Lanka", region: "South Asia", budget: "₹32,000–₹55,000", image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85", description: "Tea country and coastal escapes" },
+  { name: "Kerala", country: "India", region: "South Asia", image: "https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=900&q=85", description: "Backwaters, tea hills and slow days" },
+  { name: "Bali", country: "Indonesia", region: "Southeast Asia", image: "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=85", description: "Island rituals and ocean air" },
+  { name: "Japan", country: "Japan", region: "East Asia", image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=900&q=85", description: "Design, food and tradition" },
+  { name: "Nepal", country: "Nepal", region: "South Asia", image: "https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=900&q=85", description: "Mountain culture and open skies" },
+  { name: "Vietnam", country: "Vietnam", region: "Southeast Asia", image: "https://images.unsplash.com/photo-1528127269322-539801943592?auto=format&fit=crop&w=900&q=85", description: "Old towns, food and coastline" },
+  { name: "Sri Lanka", country: "Sri Lanka", region: "South Asia", image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85", description: "Tea country and coastal escapes" },
+  { name: "Italy", country: "Italy", region: "Europe", image: "https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=900&q=85", description: "Coastal villages and timeless cities" },
+  { name: "France", country: "France", region: "Europe", image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=900&q=85", description: "Art, food and celebrated landscapes" },
+  { name: "Switzerland", country: "Switzerland", region: "Europe", image: "https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=900&q=85", description: "Alpine rail journeys and mountain air" },
+  { name: "South Africa", country: "South Africa", region: "Africa", image: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?auto=format&fit=crop&w=900&q=85", description: "Wildlife, coastlines and city culture" },
+  { name: "Morocco", country: "Morocco", region: "Africa", image: "https://images.unsplash.com/photo-1489749798305-4e6e5a8c7c2f?auto=format&fit=crop&w=900&q=85", description: "Medinas, desert landscapes and craft" },
+  { name: "United States", country: "United States", region: "North America", image: "https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=900&q=85", description: "Iconic cities and open-road escapes" },
+  { name: "Canada", country: "Canada", region: "North America", image: "https://images.unsplash.com/photo-1503614472-8c93d56cdad7?auto=format&fit=crop&w=900&q=85", description: "Lakes, forests and mountain towns" },
+  { name: "Brazil", country: "Brazil", region: "South America", image: "https://images.unsplash.com/photo-1483729558449-99ef09a8c325?auto=format&fit=crop&w=900&q=85", description: "Rainforest, rhythm and coastal life" },
+  { name: "Australia", country: "Australia", region: "Oceania", image: "https://images.unsplash.com/photo-1506973035872-a4 shadowed?auto=format&fit=crop&w=900&q=85", description: "Harbour cities and vast landscapes" },
+  { name: "New Zealand", country: "New Zealand", region: "Oceania", image: "https://images.unsplash.com/photo-1469521669194-babb45599def?auto=format&fit=crop&w=900&q=85", description: "Dramatic scenery and outdoor journeys" },
 ];
 
 const money = (value: number) => "₹" + value.toLocaleString("en-IN");
@@ -88,15 +92,10 @@ export default function CustomerExperienceSuite({ onNavigate }: { onNavigate: (v
     <div className="customer-experience-suite">
       <section className="cx-section cx-stories" aria-labelledby="cx-stories-title">
         <div className="cx-heading-row">
-          <div><span className="cx-eyebrow">TRAVELLER MOMENTS</span><h2 id="cx-stories-title">The best part is <em>what stays with you.</em></h2><p>Real journeys deserve a place to be remembered. Guest stories will appear here once approved for publication.</p></div>
+          <div><span className="cx-eyebrow">TRAVELLER MOMENTS</span><h2 id="cx-stories-title">The best part is <em>what stays with you.</em></h2><p>Stories from verified Happy Holidays Asia travellers, published only with their permission.</p></div>
           <button className="cx-text-link" onClick={() => onNavigate("contact")}>Share your experience <ArrowUpRight size={17}/></button>
         </div>
-        <div className="cx-story-grid">
-          {guestStories.map((story, index) => <article className="cx-story" key={story.name}>
-            <div className="cx-story-image"><img src={story.image} alt={story.place + " destination preview"} loading="lazy"/><span>STORY PREVIEW 0{index + 1}</span></div>
-            <div className="cx-story-copy"><div className="cx-story-meta"><span>{story.place}</span><span className="cx-story-preview-label">GUEST STORY PREVIEW</span></div><h3>{story.name}</h3><p>{story.note}</p><small>Demo content · Replace with a consented customer story</small></div>
-          </article>)}
-        </div>
+        <div className="cx-stories-empty"><span className="cx-story-preview-label">CUSTOMER STORIES</span><h3>Your journey could inspire the next one.</h3><p>We are preparing this space for verified guest reviews and customer-approved photographs. No sample testimonials or unverified ratings are displayed.</p><button className="cx-text-link" onClick={() => onNavigate("contact")}>Share your experience <ArrowUpRight size={17}/></button></div>
       </section>
 
       <section className="cx-section cx-budget" aria-labelledby="cx-budget-title">
@@ -116,13 +115,13 @@ export default function CustomerExperienceSuite({ onNavigate }: { onNavigate: (v
 
       <section className="cx-section cx-map-section" aria-labelledby="cx-map-title">
         <div className="cx-heading-row"><div><span className="cx-eyebrow">THE WORLD, OPEN TO YOU</span><h2 id="cx-map-title">Where will your <em>next story begin?</em></h2><p>Explore destinations by region, then open a guide or ask our team to shape a route.</p></div><Compass size={36} weight="light"/></div>
-        <div className="cx-map-toolbar"><span><MapPin size={17}/> DESTINATION DISCOVERY</span><select aria-label="Filter destinations by region" value={region} onChange={event => setRegion(event.target.value)}><option>All regions</option><option>South Asia</option><option>Southeast Asia</option><option>East Asia</option></select></div>
-        <div className="cx-map-visual"><iframe title="Explore Asia on the map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=60%2C-10%2C150%2C55&layer=mapnik" /><span>Explore destinations across Asia</span></div>\n        <div className="cx-destination-map" role="list" aria-label="Choose a destination from the map collection">
+        <div className="cx-map-toolbar"><span><MapPin size={17}/> DESTINATION DISCOVERY</span><select aria-label="Filter destinations by region" value={region} onChange={event => setRegion(event.target.value)}><option>All regions</option><option>South Asia</option><option>Southeast Asia</option><option>East Asia</option><option>Europe</option><option>Africa</option><option>North America</option><option>South America</option><option>Oceania</option></select></div>
+        <div className="cx-map-visual"><iframe title="Explore the world map" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-180%2C-60%2C180%2C85&layer=mapnik" /><span>Explore destinations around the world</span></div>\n        <div className="cx-destination-map" role="list" aria-label="Choose an international destination">
           {filteredDestinations.map((destination, index) => <button className={"cx-map-destination cx-map-destination-" + index} key={destination.name} onClick={() => onNavigate("destination:" + destination.name)} role="listitem">
             <img src={destination.image} alt="" loading="lazy"/><span className="cx-map-pin"><MapPin weight="fill"/></span><span className="cx-map-label"><strong>{destination.name}</strong><small>{destination.country} · from {destination.budget}</small></span><ArrowUpRight className="cx-map-arrow"/>
           </button>)}
         </div>
-        <p className="cx-map-note">Destination budget ranges are broad demo estimates per person, not live prices. Select a destination to explore available journeys.</p>
+        <p className="cx-map-note">Select a destination to explore available journeys. Live package rates will be shown only after supplier pricing is connected.</p>
       </section>
 
       <section className="cx-section cx-offers" aria-labelledby="cx-offers-title">
