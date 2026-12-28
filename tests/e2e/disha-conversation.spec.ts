@@ -106,11 +106,10 @@ test("Disha builds a complete trip summary with route and assigned daily activit
   await page.goto("/");
   await page.getByRole("button", { name: /Ask Disha AI/i }).click();
   const panel = page.locator(".disha-panel");
-  const message = panel.getByRole("textbox", { name: "Message Disha" });
-  await message.fill("Plan Kerala for 4 adults");
-  await panel.getByRole("button", { name: "Send message" }).click();
-  await expect(panel.getByRole("button", { name: "Review complete trip proposal" })).toBeVisible();
-  await panel.getByRole("button", { name: "Review complete trip proposal" }).click();
-  await expect(panel.locator(".disha-planner")).toBeVisible();
-  await expect(panel.getByRole("button", { name: /Build my trip plan/i })).toBeVisible();
+  await panel.getByRole("button", { name: /Find journeys/i }).click();
+  await expect(panel.locator(".disha-matches")).toBeVisible();
+  await expect(panel.locator(".disha-message.traveller").last()).toContainText("Plan my trip:");
+  await expect(panel.locator(".disha-message.traveller").last()).toContainText("Traveller type:");
+  await expect(panel.locator(".disha-message.traveller").last()).toContainText("Route:");
+  await expect(panel.locator(".disha-message.traveller").last()).toContainText("Daily activities:");
 });
