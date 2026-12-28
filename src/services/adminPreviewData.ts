@@ -21,7 +21,7 @@ audit:[{id:"AUD-001",name:"Content workspace created",status:"Recorded",detail:"
 export const adminStatusOptions=["Draft","Published","Scheduled","Active","New","In progress","Review","Pending","Confirmed","Cancelled","Completed","Paid","Recorded","Needs review","Approved","Rejected"];
 export const formatAdminMoney=(n:number)=>new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:0}).format(n);
 export const contentStorageKey="happy-holidays-asia:admin-content:v1";
-export const contentTabs=["packages","destinations","categories","offers"] as const;
+export const contentTabs=["packages","destinations","categories","offers","enquiries","partners","bookings","quotations","departures","suppliers","finance","reports","audit"] as const;
 
 export function readAdminContentPreview():Record<string,AdminRow[]>{
  const result={...initialAdminData};
