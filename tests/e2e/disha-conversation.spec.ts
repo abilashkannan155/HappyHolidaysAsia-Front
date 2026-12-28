@@ -106,7 +106,13 @@ test("Disha builds a complete trip summary with route and assigned daily activit
   await page.goto("/");
   await page.getByRole("button", { name: /Ask Disha AI/i }).click();
   const panel = page.locator(".disha-panel");
-  await panel.getByRole("button", { name: "Open trip planner" }).click();
+  await expect(panel).toBeVisible();
+  await panel.getByRole("textbox", { name: "Message Disha" }).fill(
+    "Plan Kerala for 4 adults and show me the complete trip proposal"
+  );
+  await panel.getByRole("button", { name: "Send message" }).click();
+  await expect(panel.getByRole("button", { name: "Review complete trip proposal" })).toBeVisible();
+  await panel.getByRole("button", { name: "Review complete trip proposal" }).click();
   await expect(panel.locator(".disha-planner")).toBeVisible();
   await panel.getByRole("button", { name: "Find my journeys" }).click();
   await expect(panel.locator(".disha-matches")).toBeVisible();
