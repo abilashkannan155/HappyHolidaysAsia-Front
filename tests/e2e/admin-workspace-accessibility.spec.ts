@@ -56,6 +56,10 @@ test("all admin workspace sections have no critical or serious WCAG 2.1 A/AA vio
 });
 
 
+test("contrast utility correctly parses browser RGB colours", async () => {
+  expect(getContrastRatio("rgb(0, 0, 0)", "rgb(255, 255, 255)")).toBe(21);
+});
+
 test("homepage hero preview keeps its CTA text at WCAG AA contrast for the default mid-tone blue", async ({ page }) => {
   await page.goto("/admin");
   await page.getByLabel("Password").fill("HappyDemo@2027");
