@@ -201,6 +201,17 @@ test("PWA service worker registers and serves the cached app shell offline", asy
     return Boolean(await cache.match("/") && await cache.match("/offline.html"));
   })).toBe(true);
 
+  // The first page registers the worker after load; reload once so this page is controlled.
+  await page.reload();
+  await expect.poll(async () => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await expect.poll(async () => page.evaluate(async () => {
+    const cache = await caches.open("happy-holidays-asia-shell-v1");
+    const assetRequests = performance.getEntriesByType("resource")
+      .map(entry => new URL(entry.name).pathname)
+      .filter(path => path.startsWith("/assets/"));
+    return assetRequests.length > 0 && (await Promise.all(assetRequests.map(path => cache.match(path)))).every(Boolean);
+  })).toBe(true);
+
   await context.setOffline(true);
   await page.goto("/journeys", { waitUntil: "domcontentloaded" });
   await expect(page.locator("main h1").first()).toBeVisible();
