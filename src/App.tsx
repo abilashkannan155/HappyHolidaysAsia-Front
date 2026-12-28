@@ -119,6 +119,7 @@ export default function App() {
     setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
     setMeta('meta[name="twitter:title"]', "name", "twitter:title", pageMetadata.title);
     setMeta('meta[name="twitter:description"]', "name", "twitter:description", pageMetadata.description);
+    setMeta('meta[name="robots"]', "name", "robots", view === "admin" ? "noindex, nofollow" : "index, follow");
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
