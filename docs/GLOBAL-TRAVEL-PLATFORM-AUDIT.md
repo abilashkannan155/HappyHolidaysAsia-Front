@@ -1,6 +1,6 @@
 # Happy Holidays Asia — Final Frontend UI Audit
 
-**Audit date:** 25 December 2026  
+**Audit date:** 28 December 2026  
 **Repository:** `abilashkannan155/HappyHolidaysAsia-Front`  
 **Scope:** React frontend, browser interactions, responsive layout and accessibility acceptance.  
 **Language requirement:** English only.
@@ -29,14 +29,14 @@ Implemented capabilities:
 
 ## 2. Public website and editorial journeys
 
-The route set includes:
+The active route set includes:
 
 - Homepage, journey catalogue, journey detail and destination-filtered discovery.
 - Destination directory and destination guides.
 - Experience directory and experience category pages.
 - Trip planner and holiday matchmaker.
 - Custom trip, FIT, college, school, pilgrimage, group and bike-tour requests.
-- Offers, travel journal, Story of Travel and gallery.
+- Offers and enquiry-led travel discovery. Retired Story of Travel, journal and gallery routes are excluded.
 - Customer account, partner sign-in, referral partner page and portal.
 - About, contact, corporate travel and educational travel.
 - Privacy and terms pages.
@@ -57,14 +57,14 @@ Route-aware page titles, descriptions, canonical URLs and social metadata are pr
 
 The admin workspace contains:
 
-- Overview, packages and itineraries, destinations, categories, traveller stories and media library.
+- Overview, packages and itineraries, destinations, categories and media library.
 - Homepage builder, menu/sidebar builder and offers/campaigns.
 - CRM/enquiries, bookings, quotations, referral partners, departures and suppliers.
 - Finance/payouts, reports/exports, team/permissions, website settings and audit activity.
 
 Versioned browser storage retains content catalogue drafts, homepage composition, navigation and website settings across reloads. Stored content rows are validated and malformed values fall back to bundled demo data. CRM enquiries, bookings, finance and partner records are intentionally excluded from browser persistence.
 
-The public site and admin setting are English-only; no language selector or translation workspace remains.
+The public site and admin workspace are English-only; no language selector or translation workspace remains. The retired Story of Travel, traveller stories, journal and gallery experiences must not be reintroduced.
 
 **Boundary:** This is not a secure multi-user CMS. Media previews use browser object URLs and are not uploaded to persistent storage. Publish actions do not update the live website. Role permissions are descriptive UI only and are not server-enforced. These functions require authenticated, role-scoped APIs and object storage.
 
