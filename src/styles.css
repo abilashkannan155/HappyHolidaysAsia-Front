@@ -3292,3 +3292,29 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .disha-compare-table thead th{background:#edf4fd;color:#174b83}
 .disha-review-actions a{background:#eaf5ee;color:#18764b}
 .disha-panel button:focus-visible,.disha-panel a:focus-visible,.disha-panel input:focus-visible,.disha-panel select:focus-visible,.disha-panel textarea:focus-visible,.disha-launcher:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+
+
+/* WCAG contrast refinements for interactive demo surfaces */
+.admin-topbar-v2{color:#475569}
+.admin-topbar-v2>div:first-of-type span{color:#64748b}
+.admin-content-v2 .admin-eyebrow,
+.admin-content-v2 .admin-heading p,
+.admin-content-v2 .admin-kpi span,
+.admin-content-v2 .admin-kpi small,
+.admin-content-v2 .admin-panel-head p{color:#475569}
+.admin-content-v2 .admin-demo-notice,
+.admin-content-v2 .admin-demo-notice button,
+.admin-content-v2 .admin-demo-notice>span{color:#405b45}
+.admin-content-v2 .admin-shortcut span{color:#42624a}
+.admin-nav-search{color:#d3dbe4}
+.admin-nav-search input::placeholder{color:#d3dbe4}
+.disha-welcome-strip,
+.disha-planner label>span,
+.disha-match-card small,
+.disha-no-match{color:#475569}
+.disha-match-heading button,
+.disha-match-card button{color:#85452f}
+.disha-footer-actions{color:#475569}
+.enquiry-modal .modal-sub,
+.enquiry-form .consent,
+.enquiry-form label{color:#475569}
