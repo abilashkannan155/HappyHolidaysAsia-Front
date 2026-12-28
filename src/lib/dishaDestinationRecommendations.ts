@@ -4,6 +4,7 @@ type Destination = {
   name: string;
   country: string;
   note: string;
+  image: string;
 };
 
 type RecommendationPreferences = {
