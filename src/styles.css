@@ -3379,3 +3379,17 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .admin-content-v2 .admin-table td small,
 .admin-content-v2 table tbody td small,
 .admin-content-v2 td small{color:#334155!important}
+
+
+/* High-specificity WCAG AA overrides for muted journey and admin copy */
+body .detail-page .detail-transport-heading .eyebrow,
+body .detail-page .detail-transport-heading>div>p,
+body .detail-page .detail-transport-pending>div>p,
+body .detail-page .detail-transport-note,
+body .detail-page .detail-accommodation-heading .eyebrow,
+body .detail-page .detail-accommodation-heading>div>p,
+body .detail-page .detail-accommodation-pending>div>p,
+body .detail-page .detail-accommodation-note{color:#374151!important}
+body .admin-page .admin-content-v2 .admin-table td small,
+body .admin-page .admin-content-v2 table tbody td small,
+body .admin-page .admin-content-v2 td small{color:#334155!important}
