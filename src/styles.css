@@ -3292,3 +3292,196 @@ body:has(.site-header):not(:has(.admin-shell-v2)) .experience-discovery-shade {
 .disha-compare-table thead th{background:#edf4fd;color:#174b83}
 .disha-review-actions a{background:#eaf5ee;color:#18764b}
 .disha-panel button:focus-visible,.disha-panel a:focus-visible,.disha-panel input:focus-visible,.disha-panel select:focus-visible,.disha-panel textarea:focus-visible,.disha-launcher:focus-visible{outline:3px solid #60a5fa;outline-offset:2px}
+
+
+/* WCAG contrast refinements for interactive demo surfaces */
+.admin-topbar-v2{color:#475569}
+.admin-topbar-v2>div:first-of-type span{color:#64748b}
+.admin-content-v2 .admin-eyebrow,
+.admin-content-v2 .admin-heading p,
+.admin-content-v2 .admin-kpi span,
+.admin-content-v2 .admin-kpi small,
+.admin-content-v2 .admin-panel-head p{color:#475569}
+.admin-content-v2 .admin-demo-notice,
+.admin-content-v2 .admin-demo-notice button,
+.admin-content-v2 .admin-demo-notice>span{color:#405b45}
+.admin-content-v2 .admin-shortcut span{color:#42624a}
+.admin-nav-search{color:#d3dbe4}
+.admin-nav-search input::placeholder{color:#d3dbe4}
+.disha-welcome-strip,
+.disha-planner label>span,
+.disha-match-card small,
+.disha-no-match{color:#475569}
+.disha-match-heading button,
+.disha-match-card button{color:#85452f}
+.disha-footer-actions{color:#475569}
+.enquiry-modal .modal-sub,
+.enquiry-form .consent,
+.enquiry-form label{color:#475569}
+
+
+/* WCAG AA contrast fixes confirmed by axe on public detail and admin demo */
+.detail-source-note,
+.detail-price-disclaimer,
+.itinerary-day-card>section>small,
+.itinerary-day-meta span,
+.detail-exclusions>small{color:#59675d}
+.admin-nav-search{color:#e2e8f0}
+.admin-nav-search>span{color:#e2e8f0}
+.admin-nav-search input::placeholder{color:#d3dbe4}
+.admin-content-v2 table td small,
+.admin-content-v2 footer,
+.admin-content-v2 footer span{color:#475569}
+.admin-content-v2 .admin-demo-notice,
+.admin-content-v2 .admin-demo-notice button,
+.admin-content-v2 .admin-demo-notice>span{color:#405b45}
+
+
+/* Follow-up WCAG AA contrast fixes for the Disha planner and admin navigation */
+.disha-welcome-strip,
+.disha-planner label>span,
+.disha-match-card small,
+.disha-no-match,
+.disha-footer-actions{color:#334155}
+.disha-match-heading button,
+.disha-match-card button{color:#71351f}
+.admin-nav-search,
+.admin-nav-search>span,
+.admin-nav-search input::placeholder{color:#f1f5f9}
+.admin-content-v2 table td small,
+.admin-content-v2 footer,
+.admin-content-v2 footer span{color:#334155}
+
+
+/* Final contrast corrections from interactive axe checks */
+.disha-field-help,
+.disha-planner-note,
+.disha-disclaimer{color:#334155}
+.detail-route-explorer-heading .eyebrow,
+.detail-route-explorer-heading>div>p,
+.detail-route-map-caption small,
+.detail-route-stop-name small,
+.detail-route-selected small,
+.detail-route-selected em,
+.detail-route-disclaimer{color:#4b5563}
+.admin-content-v2 table td small{color:#334155}
+
+
+/* WCAG AA: muted transport and accommodation copy on journey detail */
+.detail-transport-heading .eyebrow,
+.detail-transport-heading>div>p,
+.detail-transport-pending>div>p,
+.detail-transport-note,
+.detail-accommodation-heading .eyebrow,
+.detail-accommodation-heading>div>p,
+.detail-accommodation-pending>div>p,
+.detail-accommodation-note{color:#4b5563}
+.admin-content-v2 .admin-table td small,
+.admin-content-v2 table tbody td small,
+.admin-content-v2 td small{color:#334155!important}
+
+
+/* High-specificity WCAG AA overrides for muted journey and admin copy */
+body .detail-page .detail-transport-heading .eyebrow,
+body .detail-page .detail-transport-heading>div>p,
+body .detail-page .detail-transport-pending>div>p,
+body .detail-page .detail-transport-note,
+body .detail-page .detail-accommodation-heading .eyebrow,
+body .detail-page .detail-accommodation-heading>div>p,
+body .detail-page .detail-accommodation-pending>div>p,
+body .detail-page .detail-accommodation-note{color:#374151!important}
+body .admin-page .admin-content-v2 .admin-table td small,
+body .admin-page .admin-content-v2 table tbody td small,
+body .admin-page .admin-content-v2 td small{color:#334155!important}
+
+
+/* Axe identifies itinerary detail muted text; explicitly target the rendered detail layout */
+.detail-transport-heading .eyebrow,
+.detail-transport-heading div p,
+.detail-transport-pending div p,
+.detail-transport-note,
+.detail-accommodation-heading .eyebrow,
+.detail-accommodation-heading div p,
+.detail-accommodation-pending div p,
+.detail-accommodation-note{color:#374151!important}
+
+/* Admin recent enquiry IDs are tiny secondary labels; scope directly to the actual table */
+.admin-content-v2 .admin-table-wrap .admin-table tbody tr td:first-child small{color:#334155!important}
+
+
+/* Exact selectors reported by axe in the journey enquiry accessibility test */
+.detail-section-intro,
+#journey-policies > p,
+#journey-faqs > .eyebrow,
+.booking-price > small,
+.booking-price > span,
+.booking-price > del,
+.booking-price del,
+.departure-box > span > small,
+.booking-note{color:#374151!important}
+
+
+/* Exact WCAG failures reported by axe for journey detail bottom CTA and pricing */
+.detail-bottom-cta > div > .eyebrow,
+.detail-bottom-cta > div > p,
+.tour-price-copy > .eyebrow,
+.tour-price-copy > p,
+.tour-starting-price > small,
+.tour-starting-price > span,
+.tour-price-footnote > span,
+.tour-departure-explorer > .tour-section-heading > .eyebrow{color:#374151!important}
+
+
+/* Exact remaining WCAG failures from run #640: departure section and weekday labels */
+.tour-section-heading > p,
+.tour-calendar-weekdays > span{color:#374151!important}
+
+
+/* WCAG AA fixes for exact date-picker text nodes reported by axe */
+.tour-calendar-legend > span,
+.tour-calendar-disclaimer,
+.tour-date-summary > .eyebrow,
+.tour-selected-date > span > small,
+.tour-date-note > p,
+.tour-date-selection-footnote,
+.tour-calculator-copy > .eyebrow{color:#374151!important}
+
+
+/* WCAG AA corrections for calculator, review preview and booking steps */
+.tour-calculator-card > small,
+.tour-calculator-card > p,
+.tour-review-preview > div:nth-child(1) > .eyebrow,
+.tour-review-preview > div:nth-child(1) > p,
+.tour-review-placeholder > span,
+.tour-booking-steps > .tour-section-heading > .eyebrow,
+.tour-booking-steps article:nth-child(1) > p,
+.tour-booking-steps article:nth-child(2) > p{color:#374151!important}
+
+
+/* WCAG AA contrast: calculator card, review summary, booking steps */
+.tour-calculator-card > small,
+.tour-calculator-card > p,
+.tour-review-preview > div:first-child > .eyebrow,
+.tour-review-preview > div:first-child > p,
+.tour-review-placeholder > span,
+.tour-booking-steps > .tour-section-heading > .eyebrow,
+.tour-booking-steps article > p{color:#374151!important}
+
+
+/* WCAG AA corrections from run #649: service promise and enquiry progress */
+.tour-service-promise > .tour-section-heading > .eyebrow,
+.tour-service-promise article > div > p,
+.tour-demo-disclaimer,
+.conversion-progress > span:nth-child(3),
+.conversion-progress > span:nth-child(3) > b{color:#374151!important}
+
+/* Keep the progress step label readable if its wrapper is nested differently */
+.conversion-progress span:nth-child(3),
+.conversion-progress span:nth-child(3) b{color:#374151!important}
+
+
+/* Enquiry modal: replace low-contrast muted labels with accessible body text */
+.enquiry-modal > .eyebrow,
+.enquiry-modal .enquiry-tour-summary > div > span,
+.enquiry-modal .enquiry-trip-brief > div:first-child > .eyebrow,
+.enquiry-modal .enquiry-trip-brief .enquiry-privacy-note{color:#374151!important}
