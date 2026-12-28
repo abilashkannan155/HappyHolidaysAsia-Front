@@ -3485,3 +3485,14 @@ body .admin-page .admin-content-v2 td small{color:#334155!important}
 .enquiry-modal .enquiry-tour-summary > div > span,
 .enquiry-modal .enquiry-trip-brief > div:first-child > .eyebrow,
 .enquiry-modal .enquiry-trip-brief .enquiry-privacy-note{color:#374151!important}
+
+
+/* Admin workspace WCAG AA contrast: shared muted labels and empty-state copy. */
+.admin-shell-v2 .admin-hint,
+.admin-shell-v2 .admin-toolbar > span,
+.admin-shell-v2 .admin-empty > span,
+.admin-shell-v2 .admin-upload-empty > span,
+.admin-shell-v2 .admin-builder-row small,
+.admin-shell-v2 .admin-drag {
+  color: #334155 !important;
+}
