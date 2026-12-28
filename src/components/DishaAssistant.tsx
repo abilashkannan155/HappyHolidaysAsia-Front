@@ -5,6 +5,7 @@ import { formatTripBrief, type TripBrief } from "../types/tripBrief";
 import { parseDishaMessage } from "../lib/dishaIntentParser";
 import { assessTripFeasibility } from "../lib/dishaTripFeasibility";
 import { getReadinessProgress, getReadinessTasks } from "../lib/dishaReadiness";
+import { getDestinationRecommendations } from "../lib/dishaDestinationRecommendations";
 import { getTranslations } from "../i18n";
 
 type Props = { locale: string; onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null, brief?: TripBrief) => void; initialContext?: Record<string,string> | null };
@@ -80,27 +81,10 @@ export default function DishaAssistant({ locale, onTour, onNavigate, onEnquire, 
     const interestMatch=interest==="A little of everything"||(interest==="Nature & outdoors"&&/nature|mountain|forest|backwater|outdoor|valley/i.test([t.title,t.summary,t.highlights.join(" ")].join(" ")))||(interest==="Culture & food"&&/culture|food|heritage|temple|local|city/i.test([t.title,t.summary,t.highlights.join(" ")].join(" ")))||(interest==="Relaxation"&&/slow|relax|beach|island|spa|lake/i.test([t.title,t.summary,t.highlights.join(" ")].join(" ")));
     return placeMatch&&styleMatch&&budgetMatch&&durationMatch&&interestMatch;
   }).slice(0,3),[destination,travelStyle,budget,tripLength,interest]);
-  const destinationRecommendations = useMemo(() => {
-    const interestTerms: Record<string,string[]> = {
-      "Nature & outdoors":["nature","mountain","forest","backwater","valley","outdoor","island","lake"],
-      "Culture & food":["culture","food","heritage","temple","history","local","city","tradition"],
-      "Relaxation":["slow","relax","beach","island","spa","lake","retreat"],
-      "Adventure":["adventure","trek","hiking","bike","mountain","outdoor","road"],
-      "A little of everything":[]
-    };
-    const terms=interestTerms[interest]||[];
-    return destinations.map(place=>{
-      const catalogueTours=tours.filter(t=>t.country.toLowerCase()===place.country.toLowerCase());
-      const text=[place.name,place.country,place.note,...catalogueTours.flatMap(t=>[t.title,t.summary,t.category,...t.highlights])].join(" ").toLowerCase();
-      const matched=terms.filter(term=>text.includes(term));
-      const budgetFits=catalogueTours.filter(t=>budget==="Flexible"||(budget==="Under ₹15,000"&&t.price<15000)||(budget==="₹15,000–₹35,000"&&t.price>=15000&&t.price<=35000)||(budget==="₹35,000–₹75,000"&&t.price>35000&&t.price<=75000)||(budget==="₹75,000+"&&t.price>75000));
-      const styleFits=catalogueTours.filter(t=>travelStyle==="Any style"||t.category.toLowerCase().includes(travelStyle.toLowerCase())||(travelStyle==="Adventure"&&/bike|adventure|nature/i.test(t.title+" "+t.summary)));
-      const durationFits=catalogueTours.filter(t=>{const days=Number((t.duration.match(/\d+/)||[])[0]||0);return tripLength==="Any duration"||(tripLength==="1–3 days"&&days>=1&&days<=3)||(tripLength==="4–6 days"&&days>=4&&days<=6)||(tripLength==="7+ days"&&days>=7);});
-      const score=matched.length*3+(budgetFits.length?2:0)+(styleFits.length?2:0)+(durationFits.length?1:0)+(catalogueTours.length?1:0);
-      const reason=matched.length? "Matches your "+interest.toLowerCase()+" interests":budgetFits.length? "Has sample journeys in your budget range":"Explore this destination's sample experiences";
-      return {...place,catalogueTours,score,reason};
-    }).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name)).slice(0,3);
-  },[interest,budget,travelStyle,tripLength]);
+  const destinationRecommendations = useMemo(
+    () => getDestinationRecommendations(destinations, tours, { interest, budget, travelStyle, tripLength }),
+    [interest, budget, travelStyle, tripLength],
+  );
   const activitySuggestions = useMemo(() => {
     const requested=destination.split(",").map(value=>value.trim().toLowerCase()).filter(Boolean);
     const sourceTours=tours.filter(tour=>!requested.length||requested.some(place=>tour.country.toLowerCase()===place||tour.location.toLowerCase().includes(place)||tour.title.toLowerCase().includes(place)));
