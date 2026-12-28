@@ -64,8 +64,12 @@ test("production service worker caches the app shell for offline navigation", as
   });
 
   await context.setOffline(true);
-  await page.goto("/journeys", { waitUntil: "domcontentloaded" });
+  const offlineResponse = await page.goto("/journeys", { waitUntil: "domcontentloaded" });
+  expect(offlineResponse, "navigation should resolve from the cached application shell").not.toBeNull();
+  expect(offlineResponse?.ok(), "cached application shell should return a successful response").toBe(true);
+  await expect(page.locator("#root")).toBeAttached();
   await expect(page.locator("#root")).not.toBeEmpty();
-  await expect(page.locator("main").first()).toBeVisible();
+  await expect(page.locator('script[type="module"][src="/src/main.tsx"]')).toHaveCount(0);
+  await expect(page.locator('script[type="module"][src^="/assets/"]')).toHaveCount(1);
   await context.setOffline(false);
 });
