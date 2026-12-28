@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUp, Plus, Trash } from "@phosphor-icons/react";
+import type { Dispatch, SetStateAction } from "react";
 
 type HomepageDraft = Record<string, any>;
 type HomepageBlock = { id: number; title: string; kind: string; status: string };
@@ -7,7 +8,7 @@ type Props = {
   homepage: HomepageDraft;
   setHomepage: (value: any) => void;
   blocks: HomepageBlock[];
-  setBlocks: (value: any) => void;
+  setBlocks: Dispatch<SetStateAction<HomepageBlock[]>>;
   setNotice: (message: string) => void;
 };
 
