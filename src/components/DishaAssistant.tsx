@@ -10,6 +10,7 @@ import { getActivitySuggestions } from "../lib/dishaActivitySuggestions";
 import { getSeasonalTravelGuide } from "../lib/dishaSeasonalTravelGuide";
 import { getDishaBudgetPlan } from "../lib/dishaBudgetPlan";
 import { getDishaFilteredTours } from "../lib/dishaFilteredTours";
+import { fitDishaRouteToDates, sequenceDishaDraftByRoute } from "../lib/dishaRouteScheduling";
 import { getTranslations } from "../i18n";
 
 type Props = { locale: string; onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null, brief?: TripBrief) => void; initialContext?: Record<string,string> | null };
@@ -192,39 +193,19 @@ export default function DishaAssistant({ locale, onTour, onNavigate, onEnquire, 
   const moveDraftDay=(index:number,direction:-1|1)=>setDraftDays(previous=>{const target=index+direction;if(target<0||target>=previous.length)return previous;const next=[...previous];[next[index],next[target]]=[next[target],next[index]];return next.map((day,i)=>({...day,day:"Day "+(i+1)}));});
   const sequenceDraftByRoute=()=>{
     if(!routeStops.length||!draftDays.length)return;
+    const sequenced=sequenceDishaDraftByRoute(routeStops,draftDays);
     const totalDays=routeStops.reduce((sum,stop)=>sum+Math.max(1,stop.days),0);
-    const stopForDay=(dayNumber:number)=>{
-      let cumulative=0;
-      for(const stop of routeStops){cumulative+=Math.max(1,stop.days);if(dayNumber<=cumulative)return stop;}
-      return routeStops[routeStops.length-1];
-    };
-    const sequenced=draftDays.map((day,index)=>{
-      const dayNumber=Math.min(totalDays,Math.floor(index*totalDays/Math.max(1,draftDays.length))+1);
-      const stop=stopForDay(dayNumber);
-      return {...day,day:"Day "+dayNumber,stopId:stop.id};
-    }).sort((left,right)=>Number(left.day.match(/\d+/)?.[0]||0)-Number(right.day.match(/\d+/)?.[0]||0));
     setDraftDays(sequenced);
     setMessages(previous=>[...previous,{role:"disha",text:"I’ve arranged your selected experiences across "+totalDays+" planned days, following your destination order and each stop’s duration. You can still move or edit any day."}]);
   };
   const fitRouteToDates=()=>{
     if(!startDate||!endDate||!routeStops.length)return;
-    const start=Date.parse(startDate+"T00:00:00Z"),end=Date.parse(endDate+"T00:00:00Z");
-    const totalDays=Math.round((end-start)/86400000)+1;
-    if(!Number.isFinite(totalDays)||totalDays<1){setDraftStorageMessage("Choose a valid return date after your departure date.");return;}
-    if(totalDays<routeStops.length){setDraftStorageMessage("Your date window has fewer days than destination stops. Extend the dates or remove a stop before fitting the route.");return;}
-    const weights=routeStops.map(stop=>Math.max(1,Number(stop.days)||1));
-    const weightTotal=weights.reduce((sum,value)=>sum+value,0);
-    const exact=weights.map(weight=>totalDays*weight/weightTotal);
-    const allocations=exact.map(value=>Math.floor(value));
-    let remaining=totalDays-allocations.reduce((sum,value)=>sum+value,0);
-    exact.map((value,index)=>({index,remainder:value-Math.floor(value)})).sort((a,b)=>b.remainder-a.remainder).slice(0,remaining).forEach(item=>allocations[item.index]++);
-    const nextStops=routeStops.map((stop,index)=>({...stop,days:allocations[index]}));
-    setRouteStops(nextStops);
-    if(draftDays.length){
-      const stopForDay=(dayNumber:number)=>{let cumulative=0;for(const stop of nextStops){cumulative+=stop.days;if(dayNumber<=cumulative)return stop;}return nextStops[nextStops.length-1];};
-      setDraftDays(previous=>previous.map((day,index)=>{const dayNumber=Math.min(totalDays,Math.floor(index*totalDays/Math.max(1,previous.length))+1);return {...day,day:"Day "+dayNumber,stopId:stopForDay(dayNumber).id};}).sort((a,b)=>Number(a.day.match(/\\d+/)?.[0]||0)-Number(b.day.match(/\\d+/)?.[0]||0)));
-    }
-    setDraftStorageMessage("Route days fitted to your selected "+totalDays+"-day date window. Review travel and rest days before confirming.");
+    const result=fitDishaRouteToDates(routeStops,draftDays,startDate,endDate);
+    if(result.status==="invalid-date"){setDraftStorageMessage("Choose a valid return date after your departure date.");return;}
+    if(result.status==="too-short"){setDraftStorageMessage("Your date window has fewer days than destination stops. Extend the dates or remove a stop before fitting the route.");return;}
+    setRouteStops(result.routeStops);
+    if(draftDays.length)setDraftDays(result.draftDays);
+    setDraftStorageMessage("Route days fitted to your selected "+result.totalDays+"-day date window. Review travel and rest days before confirming.");
   };
   const addDraftDay=()=>setDraftDays(previous=>[...previous,{id:"custom-"+Date.now(),day:"Day "+(previous.length+1),title:"New experience",detail:"Add your activity, transfer or free-time idea.",stopId:routeStops[0]?.id}]);
   const updateDraftDay=(id:string,field:"title"|"detail"|"stopId",value:string)=>setDraftDays(previous=>previous.map(day=>day.id===id?{...day,[field]:value||undefined}:day));
