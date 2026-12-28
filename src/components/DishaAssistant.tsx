@@ -6,6 +6,7 @@ import { parseDishaMessage } from "../lib/dishaIntentParser";
 import { assessTripFeasibility } from "../lib/dishaTripFeasibility";
 import { getReadinessProgress, getReadinessTasks } from "../lib/dishaReadiness";
 import { getDestinationRecommendations } from "../lib/dishaDestinationRecommendations";
+import { getActivitySuggestions } from "../lib/dishaActivitySuggestions";
 import { getTranslations } from "../i18n";
 
 type Props = { locale: string; onTour: (tour: Tour) => void; onNavigate: (view: string) => void; onEnquire: (tour?: Tour | null, brief?: TripBrief) => void; initialContext?: Record<string,string> | null };
@@ -85,31 +86,10 @@ export default function DishaAssistant({ locale, onTour, onNavigate, onEnquire, 
     () => getDestinationRecommendations(destinations, tours, { interest, budget, travelStyle, tripLength }),
     [interest, budget, travelStyle, tripLength],
   );
-  const activitySuggestions = useMemo(() => {
-    const requested=destination.split(",").map(value=>value.trim().toLowerCase()).filter(Boolean);
-    const sourceTours=tours.filter(tour=>!requested.length||requested.some(place=>tour.country.toLowerCase()===place||tour.location.toLowerCase().includes(place)||tour.title.toLowerCase().includes(place)));
-    const terms:Record<string,string[]>={"Nature & outdoors":["nature","mountain","forest","backwater","valley","outdoor","lake","tea","trail"],"Culture & food":["culture","food","heritage","temple","history","local","market","village","walk"],"Relaxation":["slow","relax","beach","island","spa","lake","quiet","leisure"],"Adventure":["adventure","trek","hiking","bike","mountain","outdoor","ride"],"A little of everything":[]};
-    const interestTerms=terms[interest]||[];
-    const candidates=sourceTours.flatMap(tour=>[
-      ...tour.highlights.map((title,index)=>({id:tour.id+"-highlight-"+index,title,detail:tour.summary,source:tour.title,destination:tour.location,tourId:tour.id})),
-      ...tour.itinerary.map((day,index)=>({id:tour.id+"-day-"+index,title:day.title,detail:day.detail,source:tour.title,destination:tour.location,tourId:tour.id}))
-    ]);
-    const seen=new Set<string>();
-    const travellerTerms:Record<string,string[]>={"Family":["family","child","children","wildlife","beach","gentle","easy","cultural"],"Solo":["walk","market","food","culture","local","trek","museum"],"Couple":["sunset","beach","scenic","romantic","dining","cruise","relax"],"Friends":["adventure","night","food","trek","bike","water","outdoor"]};
-    const groupTerms=travellerTerms[travellerGroup]||[];
-    return candidates.map(item=>{
-      const searchable=(item.title+" "+item.detail).toLowerCase();
-      const interestScore=interestTerms.filter(term=>searchable.includes(term)).length;
-      const travellerScore=groupTerms.filter(term=>searchable.includes(term)).length;
-      const matchedStop=routeStops.find(stop=>item.destination.toLowerCase().includes(stop.name.toLowerCase())||stop.name.toLowerCase().includes(item.destination.toLowerCase()));
-      const routeScore=matchedStop?3:0;
-      const score=interestScore*2+travellerScore+routeScore;
-      const reason=matchedStop?"Matches your "+matchedStop.name+" route stop":travellerScore?"Includes themes that may suit "+travellerGroup.toLowerCase()+" travellers":interestScore?"Matches your "+interest.toLowerCase()+" interest":"A sample idea to explore";
-      return {...item,score,matchedStopId:matchedStop?.id,matchReason:reason};
-    }).filter(item=>{
-      const key=item.title.toLowerCase();if(seen.has(key))return false;seen.add(key);return true;
-    }).sort((left,right)=>right.score-left.score).slice(0,6);
-  },[destination,interest,travellerGroup,routeStops]);
+  const activitySuggestions = useMemo(
+    () => getActivitySuggestions(tours, { destination, interest, travellerGroup, routeStops }),
+    [destination, interest, travellerGroup, routeStops],
+  );
   const tripFeasibility = useMemo(() => assessTripFeasibility({ routeStops, draftDays, tripLength, startDate, endDate }), [routeStops, draftDays, tripLength, startDate, endDate]);
   const seasonalTravelGuide = useMemo(() => {
     const dateLabel=startDate&&endDate?new Date(startDate+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+" – "+new Date(endDate+"T12:00:00").toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"}):travelMonth||"Dates not selected";
