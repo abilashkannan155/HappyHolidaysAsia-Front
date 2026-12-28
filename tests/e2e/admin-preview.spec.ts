@@ -122,28 +122,18 @@ test("admin demo access gate exposes credentials and supports sign out", async (
   await expect(page.getByRole("heading", { name: "Good morning, team." })).toBeVisible();
 });
 
-test("admin sidebar uses the API response when a role-filtered navigation payload is available", async ({ page }) => {
-  await page.route("**/api/admin/navigation", route => route.fulfill({
-    status: 200,
-    contentType: "application/json",
-    body: JSON.stringify({ data: { groups: [
-      { id: "workspace", label: "MY WORKSPACE", sortOrder: 1, items: [
-        { id: "overview", label: "Overview", enabled: true, sortOrder: 1 },
-        { id: "packages", label: "Journey library", enabled: true, sortOrder: 2 }
-      ]}
-    ]}})
-  }));
+test("admin sidebar uses local demo navigation without requesting an API", async ({ page }) => {
+  let navigationRequests = 0;
+  await page.route("**/api/admin/navigation", route => {
+    navigationRequests += 1;
+    return route.abort();
+  });
   await page.reload();
-  await expect(page.getByRole("navigation", { name: "Admin workspace navigation" }).getByRole("button", { name: "Journey library" })).toBeVisible();
-  await expect(page.getByRole("navigation", { name: "Admin workspace navigation" }).getByRole("button", { name: "Destinations" })).toHaveCount(0);
-  await expect(page.getByText("API connected")).toBeVisible();
-});
-
-test("admin sidebar falls back to demo navigation when the API is unavailable", async ({ page }) => {
-  await page.route("**/api/admin/navigation", route => route.abort());
-  await page.reload();
-  await expect(page.getByRole("navigation", { name: "Admin workspace navigation" }).getByRole("button", { name: "Packages & itineraries" })).toBeVisible();
-  await expect(page.getByText(/Demo navigation active/i)).toBeVisible();
+  const navigation = page.getByRole("navigation", { name: "Admin workspace navigation" });
+  await expect(navigation.getByRole("button", { name: "Packages & itineraries" })).toBeVisible();
+  await expect(navigation.getByRole("button", { name: "Supplier pricing" })).toBeVisible();
+  await expect(navigation.getByRole("button", { name: "Traveller stories" })).toHaveCount(0);
+  expect(navigationRequests).toBe(0);
 });
 
 
