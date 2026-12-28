@@ -3407,3 +3407,15 @@ body .admin-page .admin-content-v2 td small{color:#334155!important}
 
 /* Admin recent enquiry IDs are tiny secondary labels; scope directly to the actual table */
 .admin-content-v2 .admin-table-wrap .admin-table tbody tr td:first-child small{color:#334155!important}
+
+
+/* Exact selectors reported by axe in the journey enquiry accessibility test */
+.detail-section-intro,
+#journey-policies > p,
+#journey-faqs > .eyebrow,
+.booking-price > small,
+.booking-price > span,
+.booking-price > del,
+.booking-price del,
+.departure-box > span > small,
+.booking-note{color:#374151!important}
