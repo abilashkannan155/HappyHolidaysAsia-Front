@@ -4,7 +4,7 @@ import { categories, destinations, tours } from "../data";
 import SupplierPricingAdmin from "../components/admin/SupplierPricingAdmin";
 import { DEFAULT_ADMIN_NAVIGATION, getAdminNavigation, type AdminNavGroup, type AdminSectionId } from "../services/adminNavigationService";
 
-import { readAdminContentPreview as readContentPreview, readAdminPreviewValue as readPreviewValue, adminStatusOptions as statusOptions, formatAdminMoney as money, type AdminRow as Row } from "../services/adminPreviewData";
+import { readAdminContentPreview as readContentPreview, readAdminPreviewValue as readPreviewValue, adminStatusOptions as statusOptions, formatAdminMoney as money, initialAdminData as initial, type AdminRow as Row } from "../services/adminPreviewData";
 type Tab=AdminSectionId;
 function AdminWorkspace({onExit,onLogout}:{onExit:()=>void;onLogout:()=>void}){
  const [tab,setTab]=useState<Tab>("overview");const [data,setData]=useState<Record<string,Row[]>>(readContentPreview);const [search,setSearch]=useState("");const [filter,setFilter]=useState("All");
