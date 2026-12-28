@@ -3466,3 +3466,15 @@ body .admin-page .admin-content-v2 td small{color:#334155!important}
 .tour-review-placeholder > span,
 .tour-booking-steps > .tour-section-heading > .eyebrow,
 .tour-booking-steps article > p{color:#374151!important}
+
+
+/* WCAG AA corrections from run #649: service promise and enquiry progress */
+.tour-service-promise > .tour-section-heading > .eyebrow,
+.tour-service-promise article > div > p,
+.tour-demo-disclaimer,
+.conversion-progress > span:nth-child(3),
+.conversion-progress > span:nth-child(3) > b{color:#374151!important}
+
+/* Keep the progress step label readable if its wrapper is nested differently */
+.conversion-progress span:nth-child(3),
+.conversion-progress span:nth-child(3) b{color:#374151!important}
