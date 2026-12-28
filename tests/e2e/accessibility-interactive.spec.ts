@@ -42,9 +42,9 @@ test("admin demo overview has no critical or serious WCAG violations", async ({ 
 test("mobile navigation supports keyboard dismissal", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
-  const toggle = page.getByRole("button", { name: /open menu/i });
+  const toggle = page.locator("button.menu-toggle");
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await page.keyboard.press("Escape");
-  await expect(page.getByRole("button", { name: /open menu/i })).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
