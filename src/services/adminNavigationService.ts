@@ -1,4 +1,4 @@
-export type AdminSectionId = "overview"|"packages"|"destinations"|"categories"|"stories"|"media"|"homepage"|"navigation"|"offers"|"enquiries"|"partners"|"bookings"|"quotations"|"departures"|"suppliers"|"finance"|"reports"|"audit"|"roles"|"settings"|"supplier-pricing";
+export type AdminSectionId = "overview"|"packages"|"destinations"|"categories"|"media"|"homepage"|"navigation"|"offers"|"enquiries"|"partners"|"bookings"|"quotations"|"departures"|"suppliers"|"finance"|"reports"|"audit"|"roles"|"settings"|"supplier-pricing";
 export type AdminNavItem={id:AdminSectionId;label:string;enabled?:boolean;sortOrder?:number};
 export type AdminNavGroup={id:string;label:string;sortOrder?:number;items:AdminNavItem[]};
 export type AdminNavigationResult={groups:AdminNavGroup[];source:"demo"};
