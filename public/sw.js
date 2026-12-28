@@ -22,7 +22,7 @@ self.addEventListener("fetch", event => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).then(response => {
+      fetch(request).then(async response => {
         if (response.ok) await caches.open(CACHE_NAME).then(cache => cache.put("/", response.clone()));
         return response;
       }).catch(async () => (await caches.match(request)) || (await caches.match("/")) || (await caches.match("/offline.html")))
@@ -33,7 +33,7 @@ self.addEventListener("fetch", event => {
   if (url.pathname.startsWith("/assets/")) {
     event.respondWith(
       caches.match(request).then(cached => {
-        const fresh = fetch(request).then(response => {
+        const fresh = fetch(request).then(async response => {
           if (response.ok) await caches.open(CACHE_NAME).then(cache => cache.put(request, response.clone()));
           return response;
         });

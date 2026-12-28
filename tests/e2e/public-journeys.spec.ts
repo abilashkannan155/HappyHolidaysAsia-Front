@@ -185,3 +185,31 @@ test("retired journal and gallery URLs no longer expose story pages", async ({ p
     await expect(page.locator("main h1").first()).toBeVisible();
   }
 });
+
+
+test("PWA service worker registers and serves the cached app shell offline", async ({ page, context }) => {
+  await page.goto("/");
+  await expect.poll(async () => page.evaluate(async () => {
+    const registration = await navigator.serviceWorker.getRegistration("/");
+    return Boolean(registration?.active);
+  })).toBe(true);
+
+  await expect.poll(async () => page.evaluate(async () => {
+    const keys = await caches.keys();
+    if (!keys.includes("happy-holidays-asia-shell-v1")) return false;
+    const cache = await caches.open("happy-holidays-asia-shell-v1");
+    return Boolean(await cache.match("/") && await cache.match("/offline.html"));
+  })).toBe(true);
+
+  // The first page registers the worker after load; reload once so this page is controlled.
+  await page.reload();
+  await expect.poll(async () => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await expect.poll(async () => page.evaluate(async () => {
+    const cache = await caches.open("happy-holidays-asia-shell-v1");
+    return Boolean(await cache.match("/") && await cache.match("/offline.html"));
+  })).toBe(true);
+
+  await context.setOffline(true);
+  await page.goto("/offline.html", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { level: 1, name: "A little pause before the next journey." })).toBeVisible();
+});

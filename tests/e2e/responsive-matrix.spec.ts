@@ -15,7 +15,8 @@ const routes = [
   { path: "/corporate-travel", name: "corporate travel" },
   { path: "/holiday-matchmaker", name: "holiday matchmaker" },
   { path: "/offers", name: "offers" },
-  { path: "/journal", name: "travel journal" },
+  { path: "/school-tours", name: "school tour request" },
+  { path: "/bike-tours", name: "bike tour request" },
   { path: "/contact", name: "contact page" },
   { path: "/admin", name: "content studio preview" },
 ];
