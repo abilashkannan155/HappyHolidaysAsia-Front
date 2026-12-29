@@ -9,10 +9,11 @@ test("homepage world map filters destinations and searches by country", async ({
   await expect(map).toBeVisible();
   await expect(map.locator(".leaflet-marker-icon")).toHaveCount(4);
 
-  await page.getByRole("button", { name: "Europe" }).click();
+  const regionFilters = page.getByRole("group", { name: "Filter destinations by region" });
+  await regionFilters.getByRole("button", { name: "Europe", exact: true }).click();
   await expect(page.getByText("No mapped destinations found")).toBeVisible();
 
-  await page.getByRole("button", { name: "Asia", exact: true }).click();
+  await regionFilters.getByRole("button", { name: "Asia", exact: true }).click();
   await expect(map.locator(".leaflet-marker-icon")).toHaveCount(4);
 
   const search = page.getByRole("searchbox", { name: "Search map destinations" });
