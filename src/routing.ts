@@ -45,7 +45,7 @@ export function resolveRoute(pathname: string, search = ""): ResolvedRoute {
     const destination = new URLSearchParams(search).get("destination");
     return { view: destination ? "tours:" + destination : "tours" };
   }
-  return { view: staticPaths[path] ?? "home" };
+  return { view: staticPaths[path] ?? "not-found" };
 }
 
 export function pathForView(view: string): string {
