@@ -4,6 +4,7 @@ import { demoMedia, tours } from "../data";
 import { getTranslations } from "../i18n";
 import JourneyCarousel from "../components/JourneyCarousel";
 import CustomerExperienceSuite from "../components/CustomerExperienceSuite";
+import WorldDestinationExplorer from "../components/WorldDestinationExplorer";
 
 import Countdown from "../components/Countdown";
 import type { Tour } from "../data";
@@ -129,6 +130,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
           </div>
         </div>
       </section>}
+      <WorldDestinationExplorer destinations={homeContent.destinations} onNavigate={onNavigate}/>
       <section className="lux-proof"><div className="page-wrap lux-proof-inner"><span>THE HAPPY HOLIDAYS ASIA DIFFERENCE</span><p>Considered journeys. Personal guidance. <b>Memories that stay.</b></p><button onClick={() => onNavigate("about")}>Our approach <ArrowUpRight/></button></div></section>
       <section className="section page-wrap category-section">
         <div className="section-heading"><div><span className="eyebrow">MADE FOR THE WAY YOU TRAVEL</span><h2>{t.categories}</h2><p>From a few days away to a journey you have imagined for years.</p></div><button className="text-link" onClick={() => onNavigate("categories")}>{t.viewAll}<ArrowUpRight /></button></div>
