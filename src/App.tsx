@@ -124,7 +124,7 @@ export default function App() {
     setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
     setMeta('meta[name="twitter:title"]', "name", "twitter:title", pageMetadata.title);
     setMeta('meta[name="twitter:description"]', "name", "twitter:description", pageMetadata.description);
-    setMeta('meta[name="robots"]', "name", "robots", view === "admin" ? "noindex, nofollow" : "index, follow");
+    setMeta('meta[name="robots"]', "name", "robots", view === "admin" || view === "not-found" ? "noindex, nofollow" : "index, follow");
     let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
     if (!canonical) {
       canonical = document.createElement("link");
@@ -227,6 +227,7 @@ export default function App() {
     if (view === "corporate") return <ServicePage locale={locale} kind="corporate" onEnquire={() => openEnquiry(null)} />;
     if (view === "education") return <ServicePage locale={locale} kind="education" onEnquire={() => openEnquiry(null)} />;
     if (view === "privacy" || view === "terms") return <LegalPage kind={view} />;
+    if (view === "not-found") return <main className="not-found-page"><span className="not-found-kicker">404 · PAGE NOT FOUND</span><h1>This journey doesn't exist.</h1><p>The address may be outdated, or the page may have moved. Let's get you back to exploring.</p><div className="not-found-actions"><button type="button" onClick={() => navigate("home")}>Back to homepage</button><button type="button" className="secondary" onClick={() => navigate("tours")}>Explore journeys</button></div></main>;
     if (category) return <CategoryLandingPage category={category} onTour={openTour} onEnquire={() => navigate(({ "FIT":"fit-request","College IV":"college-request","School tours":"school-request","Pilgrimage":"pilgrimage-request","Strangers trips":"strangers-request","Bike tours":"bike-request","Custom trips":"custom" } as Record<string,string>)[category] ?? "custom")} />;
     if (destination) return <DestinationTours locale={locale} name={destination} onTour={openTour} onNavigate={navigate} onPlanWithDisha={(name) => { setDishaContext({ destination: name, when: "Flexible", source: "Destination guide" }); navigate("home"); }} />
     return <HomePage locale={locale} onNavigate={navigate} onTour={openTour} onSearch={(filters) => { setHomeSearch(filters); navigate(filters.destination.trim() ? "tours:" + filters.destination.trim() : "tours"); }} onPlanWithDisha={(filters) => { setDishaContext({ destination: filters.destination, travellers: filters.traveller, when: filters.when, source: "Homepage search" }); navigate("home"); }} />;
