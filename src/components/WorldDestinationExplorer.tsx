@@ -62,7 +62,7 @@ export default function WorldDestinationExplorer({ destinations, onNavigate }: P
       <div className="world-map-canvas" aria-label="Interactive world map with destination markers">
         <MapContainer center={[19, 25]} zoom={2} minZoom={2} maxZoom={8} scrollWheelZoom={false} worldCopyJump className="travel-leaflet-map">
           <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-          {visibleDestinations.map(destination => <Marker key={destination.name} position={destination.coordinates} icon={markerIcon(active?.name === destination.name)} eventHandlers={{ click: () => setActiveName(destination.name) }}>
+          {visibleDestinations.map(destination => <Marker key={destination.name} position={destination.coordinates} title={destination.name + ", " + destination.country} alt={destination.name + ", " + destination.country} icon={markerIcon(active?.name === destination.name)} eventHandlers={{ click: () => setActiveName(destination.name) }}>
             <Popup><div className="world-map-popup"><strong>{destination.name}</strong><span>{destination.country} · {destination.count} journeys</span><button type="button" onClick={() => onNavigate("destination:" + destination.name)}>Explore destination <ArrowUpRight size={14}/></button></div></Popup>
           </Marker>)}
         </MapContainer>
