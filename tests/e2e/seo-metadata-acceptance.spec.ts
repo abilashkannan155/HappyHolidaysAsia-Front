@@ -31,3 +31,18 @@ test("admin preview is excluded from search indexing", async ({ page }) => {
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/admin$/);
 });
+
+
+test("robots.txt permits public discovery and excludes demo-only account routes", async ({ page }) => {
+  await page.goto("/");
+  const response = await page.request.get("/robots.txt");
+  expect(response.ok()).toBe(true);
+  const directives = await response.text();
+  expect(directives).toContain("User-agent: *");
+  expect(directives).toContain("Allow: /");
+  expect(directives).toContain("Disallow: /admin");
+  expect(directives).toContain("Disallow: /account");
+  expect(directives).toContain("Disallow: /partner/sign-in");
+  expect(directives).toContain("Disallow: /portal");
+  expect(directives).not.toContain("Disallow: /partners");
+});
