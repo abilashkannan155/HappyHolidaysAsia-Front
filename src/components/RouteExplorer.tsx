@@ -32,6 +32,14 @@ function FitRoute({ points }: { points: RoutePoint[] }) {
   return null;
 }
 
+function FocusRouteStop({ point }: { point: RoutePoint | undefined }) {
+  const map = useMap();
+  useEffect(() => {
+    if (point) map.setView(point.coordinates, Math.max(map.getZoom(), 7), { animate: true });
+  }, [map, point]);
+  return null;
+}
+
 export default function RouteExplorer({ locations, country, locale = "en" }: Props) {
   const t = getTranslations(locale);
   const stops = useMemo(() => locations.map(name => name.trim()).filter(Boolean), [locations]);
@@ -47,6 +55,7 @@ export default function RouteExplorer({ locations, country, locale = "en" }: Pro
         <MapContainer center={points[0].coordinates} zoom={6} minZoom={3} maxZoom={13} scrollWheelZoom={false} className="travel-leaflet-map route-leaflet-map">
           <TileLayer attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"/>
           <FitRoute points={points}/>
+          <FocusRouteStop point={activePoint}/>
           {points.length > 1 && <Polyline positions={points.map(point => point.coordinates)} pathOptions={{ color: "#1764a7", weight: 4, opacity: 0.82, dashArray: "8 9" }}/>}
           {points.map((point, index) => <Marker key={point.name} position={point.coordinates} icon={routeMarkerIcon(index, active === index)} eventHandlers={{ click: () => setActive(index) }}>
             <Popup><div className="route-map-popup"><strong>{point.name}</strong><span>Stop {index + 1} of {points.length}</span></div></Popup>
