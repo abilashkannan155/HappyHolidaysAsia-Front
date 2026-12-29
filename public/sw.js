@@ -1,4 +1,4 @@
-const CACHE_NAME = "happy-holidays-asia-shell-v1";
+const CACHE_NAME = "happy-holidays-asia-shell-v2";
 const APP_SHELL = ["/", "/offline.html", "/site.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", event => {

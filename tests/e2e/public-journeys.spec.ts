@@ -196,8 +196,8 @@ test("PWA service worker registers and serves the cached app shell offline", asy
 
   await expect.poll(async () => page.evaluate(async () => {
     const keys = await caches.keys();
-    if (!keys.includes("happy-holidays-asia-shell-v1")) return false;
-    const cache = await caches.open("happy-holidays-asia-shell-v1");
+    if (!keys.includes("happy-holidays-asia-shell-v2")) return false;
+    const cache = await caches.open("happy-holidays-asia-shell-v2");
     return Boolean(await cache.match("/") && await cache.match("/offline.html"));
   })).toBe(true);
 
@@ -205,7 +205,7 @@ test("PWA service worker registers and serves the cached app shell offline", asy
   await page.reload();
   await expect.poll(async () => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
   await expect.poll(async () => page.evaluate(async () => {
-    const cache = await caches.open("happy-holidays-asia-shell-v1");
+    const cache = await caches.open("happy-holidays-asia-shell-v2");
     return Boolean(await cache.match("/") && await cache.match("/offline.html"));
   })).toBe(true);
 
