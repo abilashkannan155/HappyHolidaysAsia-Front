@@ -18,6 +18,10 @@ for (const route of publicPages) {
     await expect(page.locator('meta[name="description"]')).toHaveAttribute("content", /\S.{40,}/);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", route.title);
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", /\S.{40,}/);
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute("content", /^https:\/\/.+w=1200/);
+    await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute("content", /travellers/i);
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute("content", /^https:\/\/.+w=1200/);
+    await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute("content", /travellers/i);
     await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "index, follow");
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(route.canonical.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
