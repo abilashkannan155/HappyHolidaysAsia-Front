@@ -115,6 +115,11 @@ export default function App() {
     setMeta('meta[property="og:title"]', "property", "og:title", pageMetadata.title);
     setMeta('meta[property="og:description"]', "property", "og:description", pageMetadata.description);
     setMeta('meta[property="og:type"]', "property", "og:type", pageMetadata.type);
+    const socialImage = "https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1200&h=630&q=85";
+    setMeta('meta[property="og:image"]', "property", "og:image", socialImage);
+    setMeta('meta[property="og:image:alt"]', "property", "og:image:alt", "Travellers overlooking a dramatic mountain valley");
+    setMeta('meta[name="twitter:image"]', "name", "twitter:image", socialImage);
+    setMeta('meta[name="twitter:image:alt"]', "name", "twitter:image:alt", "Travellers overlooking a dramatic mountain valley");
     setMeta('meta[property="og:url"]', "property", "og:url", window.location.href);
     setMeta('meta[name="twitter:card"]', "name", "twitter:card", "summary_large_image");
     setMeta('meta[name="twitter:title"]', "name", "twitter:title", pageMetadata.title);
