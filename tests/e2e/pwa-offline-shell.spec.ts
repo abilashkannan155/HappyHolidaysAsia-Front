@@ -11,6 +11,8 @@ test("PWA manifest exposes an installable standalone travel app", async ({ page 
       start_url: string;
       scope: string;
       display: string;
+      theme_color: string;
+      background_color: string;
       icons: Array<{ src: string; sizes: string; type: string }>;
     }>;
   });
@@ -20,6 +22,8 @@ test("PWA manifest exposes an installable standalone travel app", async ({ page 
   expect(manifest.start_url).toBe("/");
   expect(manifest.scope).toBe("/");
   expect(manifest.display).toBe("standalone");
+  expect(manifest.theme_color).toBe("#153b5b");
+  expect(manifest.background_color).toBe("#f8fafc");
   expect(manifest.icons.some(icon => icon.src === "/icon.svg" && icon.type === "image/svg+xml")).toBe(true);
 });
 
@@ -45,7 +49,7 @@ test("production service worker caches the app shell for offline navigation", as
 
   const shell = await page.evaluate(async () => {
     const keys = await caches.keys();
-    const cacheName = keys.find(key => key === "happy-holidays-asia-shell-v1");
+    const cacheName = keys.find(key => key === "happy-holidays-asia-shell-v2");
     if (!cacheName) return { cacheName: null, root: false, manifest: false, offline: false };
     const cache = await caches.open(cacheName);
     return {
