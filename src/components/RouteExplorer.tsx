@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { MapContainer, Marker, Polyline, Popup, TileLayer, useMap } from "react-leaflet";
 import L from "leaflet";
 import { ArrowRight, Compass, MapPin } from "@phosphor-icons/react";
@@ -34,7 +34,12 @@ function FitRoute({ points }: { points: RoutePoint[] }) {
 
 function FocusRouteStop({ point }: { point: RoutePoint | undefined }) {
   const map = useMap();
+  const hasMounted = useRef(false);
   useEffect(() => {
+    if (!hasMounted.current) {
+      hasMounted.current = true;
+      return;
+    }
     if (point) map.setView(point.coordinates, Math.max(map.getZoom(), 7), { animate: true });
   }, [map, point]);
   return null;
