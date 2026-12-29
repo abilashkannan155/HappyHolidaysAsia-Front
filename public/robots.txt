@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+
+# Demo and account surfaces are not public search landing pages.
+# These directives are crawler guidance, not access control.
+Disallow: /admin
+Disallow: /account
+Disallow: /partner/sign-in
+Disallow: /portal
