@@ -61,7 +61,7 @@ test("production service worker caches the app shell for offline navigation", as
   });
 
   expect(shell).toEqual({
-    cacheName: "happy-holidays-asia-shell-v1",
+    cacheName: "happy-holidays-asia-shell-v2",
     root: true,
     manifest: true,
     offline: true,
