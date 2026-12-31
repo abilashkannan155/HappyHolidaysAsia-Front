@@ -11,7 +11,7 @@ import type { Tour } from "../data";
 const UserCircleIcon = () => <Users size={19}/>;
 const CalendarIcon = () => <CalendarBlank size={19}/>;
 import { findHomeTour, getDemoHomeContent, getHomeContent } from "../services/contentService";
-import { getPublishedHomepage } from "../services/homepageCmsService";
+import { getPublishedHomepage, type HomepageDocument, type HomepageSection } from "../services/homepageCmsService";
 
 type HeroSettings = {
   heroTitle: string;
@@ -34,9 +34,52 @@ type HeroSettings = {
   heroVisible: boolean;
 };
 
+
+function cmsString(value: unknown, fallback = ""): string { return typeof value === "string" ? value : fallback; }
+
+function PublishedCmsSection({ section, onNavigate }: { section: HomepageSection; onNavigate: (view: string) => void }) {
+  const content = section.content;
+  const layout = section.layout;
+  const style = section.style;
+  const heading = cmsString(content.heading, cmsString(content.title));
+  const eyebrow = cmsString(content.eyebrow);
+  const body = cmsString(content.body, cmsString(content.description));
+  const imageUrl = cmsString(content.imageUrl);
+  const imageAlt = cmsString(content.imageAlt, heading || "Homepage feature");
+  const ctaLabel = cmsString(content.ctaLabel, cmsString(content.cta));
+  const ctaView = cmsString(content.ctaView, "tours");
+  const backgroundColor = cmsString(style.backgroundColor, "transparent");
+  const textColor = cmsString(style.textColor, "inherit");
+  const accentColor = cmsString(style.accentColor, "#245f98");
+  const maxWidth = cmsString(layout.width) === "full" ? "100%" : "1180px";
+  const items = Array.isArray(content.items) ? content.items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
+
+  return <section className="section page-wrap published-cms-section" data-cms-section={section.id}
+    style={{ backgroundColor, color: textColor, maxWidth, marginInline: "auto", padding: "clamp(2.5rem, 5vw, 5rem) clamp(1rem, 3vw, 2rem)", borderRadius: cmsString(style.radius, "0") }}>
+    {eyebrow && <span className="eyebrow" style={{ color: accentColor }}>{eyebrow}</span>}
+    {heading && <h2>{heading}</h2>}
+    {body && <p style={{ maxWidth: "72ch", lineHeight: 1.75 }}>{body}</p>}
+    {imageUrl && <img src={imageUrl} alt={imageAlt} loading="lazy" style={{ display: "block", width: "100%", maxHeight: "560px", objectFit: "cover", borderRadius: "12px", marginBlock: "1.5rem" }} />}
+    {items.length > 0 && <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: "1rem", marginTop: "1.5rem" }}>
+      {items.map((item, index) => {
+        const itemTitle = cmsString(item.title, cmsString(item.heading));
+        const itemBody = cmsString(item.body, cmsString(item.description));
+        const itemImage = cmsString(item.imageUrl);
+        return <article key={cmsString(item.id, String(index))} style={{ padding: "1.25rem", border: "1px solid color-mix(in srgb, currentColor 14%, transparent)", borderRadius: "12px" }}>
+          {itemImage && <img src={itemImage} alt={cmsString(item.imageAlt, itemTitle)} loading="lazy" style={{ width: "100%", aspectRatio: "16 / 10", objectFit: "cover", borderRadius: "8px" }} />}
+          {itemTitle && <h3>{itemTitle}</h3>}
+          {itemBody && <p>{itemBody}</p>}
+        </article>;
+      })}
+    </div>}
+    {ctaLabel && <button type="button" className="btn btn-dark" onClick={() => onNavigate(ctaView)} style={{ marginTop: "1.25rem" }}>{ctaLabel} <ArrowUpRight /></button>}
+  </section>;
+}
+
 export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanWithDisha }: { locale: string; onNavigate: (view: string) => void; onTour: (tour: Tour) => void; onSearch: (filters: { destination: string; traveller: string; when: string }) => void; onPlanWithDisha: (filters: { destination: string; traveller: string; when: string }) => void }) {
   const t = getTranslations(locale);
   const [homeContent, setHomeContent] = useState(getDemoHomeContent);
+  const [publishedHomepage, setPublishedHomepage] = useState<HomepageDocument | null>(null);
   const [heroDestination, setHeroDestination] = useState("Europe");
   const [travellerType, setTravellerType] = useState("Couples & friends");
   const [travelWhen, setTravelWhen] = useState("Any time");
@@ -53,6 +96,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
     const controller = new AbortController();
     getPublishedHomepage(controller.signal).then(document => {
       if (!document) return;
+      setPublishedHomepage(document);
       const hero = document.sections.find(item => item.type === "hero" || item.id === "hero");
       const ticker = document.sections.find(item => item.type === "destinationTicker" || item.id === "destination-ticker");
       const text = (value: unknown, fallback: string) => typeof value === "string" ? value : fallback;
@@ -162,6 +206,10 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
           </div>
         </div>
       </section>}
+      {publishedHomepage?.sections
+        .filter(section => section.visible && section.id !== "hero" && section.id !== "destination-ticker")
+        .sort((a, b) => a.order - b.order)
+        .map(section => <PublishedCmsSection key={section.id} section={section} onNavigate={onNavigate}/>)}
       <WorldDestinationExplorer destinations={homeContent.destinations} onNavigate={onNavigate}/>
       <section className="lux-proof"><div className="page-wrap lux-proof-inner"><span>THE HAPPY HOLIDAYS ASIA DIFFERENCE</span><p>Considered journeys. Personal guidance. <b>Memories that stay.</b></p><button onClick={() => onNavigate("about")}>Our approach <ArrowUpRight/></button></div></section>
       <section className="section page-wrap category-section">
