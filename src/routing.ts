@@ -3,6 +3,9 @@ export type ResolvedRoute = { view: string; tourSlug?: string };
 const staticPaths: Record<string,string> = {
   "/": "home",
   "/admin": "admin",
+  // Retired editorial URLs redirect to the homepage; the Stories section was removed.
+  "/journal": "home",
+  "/gallery": "home",
   "/journeys": "tours",
   "/destinations": "destinations",
   "/trip-planner": "trip-planner",
