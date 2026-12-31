@@ -84,24 +84,35 @@ test("homepage hero content and premium palette are editable and persist", async
   await expect(page.getByLabel("Hero overlay colour")).toHaveValue("#24172f");
 });
 
-test("public homepage reads the admin hero content and colour palette", async ({ page }) => {
-  await page.addInitScript(() => {
-    localStorage.setItem("happy-holidays-asia:admin-homepage:v1", JSON.stringify({
-      heroTitle: "Discover the extraordinary",
-      heroAccent: "in every journey.",
-      heroKicker: "TRAVEL BEYOND THE EXPECTED",
-      heroSeason: "A NEW WAY TO EXPLORE",
-      heroDescription: "Thoughtful journeys, made around you.",
-      heroCta: "Explore journeys",
-      heroStampTop: "GO FURTHER",
-      heroStampNumber: "2027",
-      heroStampBottom: "TRAVEL · DISCOVER · CONNECT",
-      heroImageUrl: "",
-      heroOverlayColor: "#24172f",
-      heroAccentColor: "#ff806b",
-      heroButtonColor: "#245f98"
-    }));
-  });
+test("public homepage renders the published CMS hero content and colour palette", async ({ page }) => {
+  await page.route("**/api/public/content/home", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      schemaVersion: 1,
+      sections: [{
+        id: "hero",
+        type: "hero",
+        visible: true,
+        order: 10,
+        content: {
+          title: "Discover the extraordinary",
+          accent: "in every journey.",
+          kicker: "TRAVEL BEYOND THE EXPECTED",
+          season: "A NEW WAY TO EXPLORE",
+          description: "Thoughtful journeys, made around you.",
+          cta: "Explore journeys",
+          stampTop: "GO FURTHER",
+          stampNumber: "2027",
+          stampBottom: "TRAVEL · DISCOVER · CONNECT",
+          imageUrl: ""
+        },
+        layout: { width: "full", alignment: "left" },
+        style: { overlayColor: "#24172f", accentColor: "#ff806b", buttonColor: "#245f98" },
+        responsive: {}
+      }]
+    })
+  }));
   await page.goto("/");
   await expect(page.locator(".global-hero-kicker")).toContainText("TRAVEL BEYOND THE EXPECTED");
   await expect(page.locator(".global-hero-copy h1")).toContainText("Discover the extraordinary");
