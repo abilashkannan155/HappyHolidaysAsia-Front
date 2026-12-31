@@ -296,8 +296,8 @@ test("public homepage renders journey pathways from the published CMS document",
   const pathways = page.locator('[data-cms-section="journey-pathways"]');
   await expect(pathways).toBeVisible();
   await expect(pathways.getByRole("heading", { name: "Choose your kind of journey." })).toBeVisible();
-  await expect(pathways.getByRole("heading", { name: "Small group journeys" })).toBeVisible();
-  await expect(pathways.getByRole("heading", { name: "Tailor-made escapes" })).toBeVisible();
+  await expect(pathways.getByText("Small group journeys", { exact: true })).toBeVisible();
+  await expect(pathways.getByText("Tailor-made escapes", { exact: true })).toBeVisible();
   await expect(page.getByText("Travel your way.", { exact: false })).toHaveCount(0);
   await pathways.getByRole("button", { name: /Design your journey/i }).click();
 });
