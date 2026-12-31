@@ -422,3 +422,35 @@ test("public homepage renders category cards from the published CMS document", a
   await expect(categories.getByText("Adventure journeys", { exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Made for the way you travel" })).toHaveCount(0);
 });
+
+test("public homepage renders featured tours from the published CMS document", async ({ page }) => {
+  await page.route("**/api/public/content/home", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      schemaVersion: 1,
+      sections: [
+        { id: "hero", type: "hero", visible: true, order: 10, content: { title: "CMS hero" }, layout: {}, style: {}, responsive: {} },
+        { id: "destination-ticker", type: "destinationTicker", visible: true, order: 20, content: {}, layout: {}, style: {}, responsive: {} },
+        {
+          id: "featured-journeys", type: "featuredTours", visible: true, order: 30,
+          content: {
+            eyebrow: "EDITOR'S PICKS", heading: "Journeys selected for you.", body: "A CMS-controlled tour carousel.",
+            items: [{
+              id: "cms-kyoto", slug: "kyoto-discovery", title: "Kyoto discovery journey", location: "Kyoto", country: "Japan",
+              category: "Holiday packages", duration: "6 days", price: 82500, rating: 4.8, reviewCount: 24,
+              imageUrl: "https://example.com/kyoto.jpg", imageAlt: "Kyoto streets",
+              summary: "A thoughtful introduction to Kyoto.", highlights: ["Temples"], itinerary: [{ day: "Day 1", title: "Arrive", detail: "Explore" }], includes: ["Stay"]
+            }]
+          }, layout: { width: "full" }, style: {}, responsive: {}
+        }
+      ]
+    })
+  }));
+  await page.goto("/");
+  const section = page.locator('[data-cms-section="featured-journeys"]');
+  await expect(section).toBeVisible();
+  await expect(section.getByRole("heading", { name: "Journeys selected for you." })).toBeVisible();
+  await expect(section.getByText("Kyoto discovery journey", { exact: false }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Journeys worth coming back to." })).toHaveCount(0);
+});
