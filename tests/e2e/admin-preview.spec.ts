@@ -484,3 +484,33 @@ test("public homepage renders promotion presentation and pricing from CMS conten
   await expect(section.getByRole("button", { name: "Explore this offer" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Some journeys are too good to leave for later." })).toHaveCount(0);
 });
+
+test("homepage CMS builder saves promotion copy and offer pricing", async ({ page }) => {
+  let savedDocument: Record<string, unknown> | null = null;
+  await page.route("**/api/admin/homepage/draft", async route => {
+    if (route.request().method() === "GET") return route.fulfill({
+      status: 200, headers: { ETag: '"1"' }, contentType: "application/json",
+      body: JSON.stringify({ schemaVersion: 1, settings: {}, sections: [] })
+    });
+    savedDocument = route.request().postDataJSON() as Record<string, unknown>;
+    return route.fulfill({ status: 200, headers: { ETag: '"2"' }, contentType: "application/json", body: JSON.stringify(savedDocument) });
+  });
+  await page.route("**/api/admin/homepage/revisions", route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ items: [] }) }));
+  await page.goto("/admin");
+  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Homepage builder" }).click();
+  await page.getByLabel("CMS editor access token").fill("test-editor-token");
+  await page.getByRole("button", { name: "Load database draft" }).click();
+  await page.getByRole("button", { name: "Add section", exact: true }).first().click();
+  const editor = page.locator(".admin-cms-section-editor").last();
+  await editor.locator("select").selectOption("promotion");
+  await page.getByLabel("Section heading").last().fill("A better way to get away.");
+  await page.getByLabel(/promotion price$/).fill("45900");
+  await page.getByLabel(/promotion oldPrice$/).fill("52900");
+  await page.getByRole("button", { name: "Save database draft" }).click();
+  await expect.poll(() => savedDocument).not.toBeNull();
+  const sections = savedDocument?.sections as Array<Record<string, unknown>>;
+  const promotion = sections.find(section => section.type === "promotion");
+  expect((promotion?.content as Record<string, unknown>).heading).toBe("A better way to get away.");
+  expect((promotion?.content as Record<string, unknown>).price).toBe(45900);
+  expect((promotion?.content as Record<string, unknown>).oldPrice).toBe(52900);
+});
