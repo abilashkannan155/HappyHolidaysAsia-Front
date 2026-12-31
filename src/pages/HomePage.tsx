@@ -37,7 +37,7 @@ type HeroSettings = {
 
 function cmsString(value: unknown, fallback = ""): string { return typeof value === "string" ? value : fallback; }
 
-function PublishedCmsSection({ section, onNavigate }: { section: HomepageSection; onNavigate: (view: string) => void }) {
+function PublishedCmsSection({ section, onNavigate, onTour }: { section: HomepageSection; onNavigate: (view: string) => void; onTour: (tour: Tour) => void }) {
   const content = section.content;
   const layout = section.layout;
   const style = section.style;
@@ -114,7 +114,7 @@ function PublishedCmsSection({ section, onNavigate }: { section: HomepageSection
       };
     }).filter((tour): tour is Tour => Boolean(tour));
     return <div data-cms-section={section.id} style={{ backgroundColor, color: textColor }}>
-      <JourneyCarousel tours={cmsTours} onOpen={tour => onNavigate("tour:" + tour.slug)}
+      <JourneyCarousel tours={cmsTours} onOpen={onTour}
         eyebrow={eyebrow} heading={heading} description={body} footerNote={cmsString(content.footerNote)} />
     </div>;
   }
@@ -299,7 +299,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
       {publishedHomepage?.sections
         .filter(section => section.visible && section.id !== "hero" && section.id !== "destination-ticker")
         .sort((a, b) => a.order - b.order)
-        .map(section => <PublishedCmsSection key={section.id} section={section} onNavigate={onNavigate}/>)}
+        .map(section => <PublishedCmsSection key={section.id} section={section} onNavigate={onNavigate} onTour={onTour}/>)}
       {!publishedHomepage?.sections.some(section => section.visible && (section.id === "destination-explorer" || section.type === "destinationExplorer")) && <WorldDestinationExplorer destinations={homeContent.destinations} onNavigate={onNavigate}/>}
       <section className="lux-proof"><div className="page-wrap lux-proof-inner"><span>THE HAPPY HOLIDAYS ASIA DIFFERENCE</span><p>Considered journeys. Personal guidance. <b>Memories that stay.</b></p><button onClick={() => onNavigate("about")}>Our approach <ArrowUpRight/></button></div></section>
       {!publishedHomepage?.sections.some(section => section.visible && section.type === "categoryGrid") && <section className="section page-wrap category-section">
