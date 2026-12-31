@@ -347,3 +347,38 @@ test("public homepage renders the destination explorer from CMS content", async 
   await expect(explorer.getByText("Italy", { exact: true }).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Where will the map take you?" })).toHaveCount(0);
 });
+
+
+test("homepage CMS builder edits and persists destination explorer entries", async ({ page }) => {
+  let savedDocument: Record<string, unknown> | null = null;
+  await page.route("**/api/admin/homepage/draft", async route => {
+    if (route.request().method() === "GET") {
+      return route.fulfill({ status: 200, headers: { ETag: '"1"' }, contentType: "application/json", body: JSON.stringify({ schemaVersion: 1, settings: {}, sections: [] }) });
+    }
+    savedDocument = route.request().postDataJSON() as Record<string, unknown>;
+    return route.fulfill({ status: 200, headers: { ETag: '"2"' }, contentType: "application/json", body: JSON.stringify(savedDocument) });
+  });
+  await page.route("**/api/admin/homepage/revisions", route => route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ items: [] }) }));
+  await page.goto("/admin");
+  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Homepage builder" }).click();
+  await page.getByLabel("CMS editor access token").fill("test-editor-token");
+  await page.getByRole("button", { name: "Load database draft" }).click();
+  await page.getByRole("button", { name: "Add section", exact: true }).first().click();
+  const newSection = page.locator(".admin-cms-section-editor").last();
+  await newSection.locator("select").selectOption("destinationExplorer");
+  await newSection.getByRole("button", { name: "Add destination" }).click();
+  await page.getByLabel(/destination 1 name/).fill("Kyoto");
+  await page.getByLabel(/destination 1 country/).fill("Japan");
+  await page.getByLabel(/destination 1 count/).fill("14");
+  await page.getByLabel("Section heading").fill("Explore Japan and beyond");
+  await page.getByRole("button", { name: "Save database draft" }).click();
+  await expect.poll(() => savedDocument).not.toBeNull();
+  const sections = savedDocument?.sections as Array<Record<string, unknown>>;
+  const created = sections.find(item => item.type === "destinationExplorer");
+  expect(created).toBeTruthy();
+  expect((created?.content as Record<string, unknown>).heading).toBe("Explore Japan and beyond");
+  const destination = ((created?.content as Record<string, unknown>).items as Array<Record<string, unknown>>)[0];
+  expect(destination.name).toBe("Kyoto");
+  expect(destination.country).toBe("Japan");
+  expect(Number(destination.count)).toBe(14);
+});
