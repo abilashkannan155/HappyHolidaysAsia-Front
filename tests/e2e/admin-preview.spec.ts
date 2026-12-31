@@ -598,3 +598,26 @@ test("public homepage renders partner referral banner from CMS content", async (
   await expect(section.getByRole("button", { name: "Explore partner program" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Know someone planning a holiday?" })).toHaveCount(0);
 });
+
+
+test("public homepage renders newsletter copy and form labels from CMS", async ({ page }) => {
+  await page.route("**/api/public/content/home", route => route.fulfill({
+    status: 200, contentType: "application/json", body: JSON.stringify({
+      schemaVersion: 1,
+      sections: [
+        { id: "hero", type: "hero", visible: true, order: 10, content: {}, layout: {}, style: {}, responsive: {} },
+        { id: "destination-ticker", type: "destinationTicker", visible: true, order: 20, content: {}, layout: {}, style: {}, responsive: {} },
+        { id: "newsletter", type: "newsletter", visible: true, order: 90,
+          content: { eyebrow: "TRAVEL NOTES", heading: "A little inspiration, occasionally.", body: "Ideas and new journeys, without the noise.", inputLabel: "Email for travel notes", inputPlaceholder: "name@example.com", ctaLabel: "Send me inspiration", note: "Subscription service setup pending." },
+          layout: { width: "full" }, style: {}, responsive: {} }
+      ]
+    })
+  }));
+  await page.goto("/");
+  const section = page.locator('[data-cms-section="newsletter"]');
+  await expect(section).toBeVisible();
+  await expect(section.getByRole("heading", { name: "A little inspiration, occasionally." })).toBeVisible();
+  await expect(section.getByLabel("Email for travel notes")).toHaveAttribute("placeholder", "name@example.com");
+  await expect(section.getByRole("button", { name: "Send me inspiration" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Notes from somewhere" })).toHaveCount(0);
+});
