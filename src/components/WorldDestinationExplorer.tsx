@@ -72,6 +72,9 @@ export default function WorldDestinationExplorer({ destinations, onNavigate, eye
         {active ? <><div className="world-map-feature-image"><img src={active.image} alt={active.name} loading="lazy"/><span>{active.region}</span></div><div className="world-map-feature-copy"><small>YOUR NEXT DISCOVERY</small><h3>{active.name}</h3><p>{active.note}</p><div className="world-map-feature-meta"><strong>{active.count}</strong><span>curated journeys</span></div><button type="button" onClick={() => onNavigate("destination:" + active.name)}>Explore {active.name} <ArrowUpRight size={17}/></button></div></> : <div className="world-map-empty"><GlobeHemisphereWest size={30}/><strong>No mapped destinations found</strong><p>Try another country or choose a different region.</p></div>}
       </aside>
     </div>
+    <nav className="world-map-destination-list" aria-label="Browse mapped destinations" style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "1.25rem" }}>
+      {visibleDestinations.map(destination => <button type="button" key={destination.name} aria-pressed={active?.name === destination.name} onClick={() => setActiveName(destination.name)} style={{ border: "1px solid currentColor", borderRadius: "999px", padding: "0.55rem 0.9rem", background: active?.name === destination.name ? "var(--brand-primary, #245f98)" : "transparent", color: active?.name === destination.name ? "#fff" : "inherit", cursor: "pointer" }}>{destination.name}</button>)}
+    </nav>
     <p className="world-map-attribution-note">Map tiles require an internet connection. Map data © OpenStreetMap contributors.</p>
   </section>;
 }
