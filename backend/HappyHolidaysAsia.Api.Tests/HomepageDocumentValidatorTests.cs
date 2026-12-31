@@ -1,4 +1,5 @@
 using HappyHolidaysAsia.Api.Endpoints;
+using Xunit;
 
 namespace HappyHolidaysAsia.Api.Tests;
 
