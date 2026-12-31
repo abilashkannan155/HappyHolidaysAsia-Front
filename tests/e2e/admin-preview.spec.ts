@@ -454,3 +454,33 @@ test("public homepage renders featured tours from the published CMS document", a
   await expect(section.getByText("Kyoto discovery journey", { exact: false }).first()).toBeVisible();
   await expect(page.getByRole("heading", { name: "Journeys worth coming back to." })).toHaveCount(0);
 });
+
+test("public homepage renders promotion presentation and pricing from CMS content", async ({ page }) => {
+  await page.route("**/api/public/content/home", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      schemaVersion: 1,
+      sections: [
+        { id: "hero", type: "hero", visible: true, order: 10, content: { title: "CMS hero" }, layout: {}, style: {}, responsive: {} },
+        { id: "destination-ticker", type: "destinationTicker", visible: true, order: 20, content: {}, layout: {}, style: {}, responsive: {} },
+        {
+          id: "seasonal-promotion", type: "promotion", visible: true, order: 30,
+          content: {
+            eyebrow: "A PRIVATE SEASONAL OFFER", heading: "Make room for a little wonder.",
+            body: "A CMS-managed offer with transparent pricing.", imageUrl: "https://example.com/offer.jpg",
+            imageAlt: "Mountain escape", offerLabel: "Himalayan escape", price: 45900, oldPrice: 52900,
+            currency: "INR", priceNote: "per traveller", ctaLabel: "Explore this offer", ctaView: "offers"
+          }, layout: { width: "full" }, style: { backgroundColor: "#f5f7fa", textColor: "#172b42" }, responsive: {}
+        }
+      ]
+    })
+  }));
+  await page.goto("/");
+  const section = page.locator('[data-cms-section="seasonal-promotion"]');
+  await expect(section).toBeVisible();
+  await expect(section.getByRole("heading", { name: "Make room for a little wonder." })).toBeVisible();
+  await expect(section.getByText("Himalayan escape")).toBeVisible();
+  await expect(section.getByRole("button", { name: "Explore this offer" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Some journeys are too good to leave for later." })).toHaveCount(0);
+});
