@@ -11,6 +11,7 @@ import type { Tour } from "../data";
 const UserCircleIcon = () => <Users size={19}/>;
 const CalendarIcon = () => <CalendarBlank size={19}/>;
 import { findHomeTour, getDemoHomeContent, getHomeContent } from "../services/contentService";
+import { getPublishedHomepage, type HomepageDocument } from "../services/homepageCmsService";
 
 type HeroSettings = {
   heroTitle: string;
@@ -30,6 +31,7 @@ type HeroSettings = {
   tickerSubtitle: string;
   tickerSpeed: number;
   tickerEnabled: boolean;
+  heroVisible: boolean;
 };
 
 export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanWithDisha }: { locale: string; onNavigate: (view: string) => void; onTour: (tour: Tour) => void; onSearch: (filters: { destination: string; traveller: string; when: string }) => void; onPlanWithDisha: (filters: { destination: string; traveller: string; when: string }) => void }) {
@@ -39,17 +41,65 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
   const [travellerType, setTravellerType] = useState("Couples & friends");
   const [travelWhen, setTravelWhen] = useState("Any time");
   const [destinationQuery, setDestinationQuery] = useState("");
-  const [heroSettings, setHeroSettings] = useState<HeroSettings>(() => {
-    const defaults = { heroTitle:"See the world,", heroAccent:"one story at a time.", heroKicker:"CURATED JOURNEYS WORLDWIDE", heroSeason:"FEATURED JOURNEY · 2027", heroDescription:"Expertly crafted holidays across the world, with every detail thoughtfully taken care of.", heroCta:"See the journey", heroStampTop:"THE WORLD IS YOURS", heroStampNumber:"1758", heroStampBottom:"TRAVEL · DISCOVER · CONNECT", heroImageUrl:"", heroOverlayColor:"#142f4d", heroAccentColor:"#a9d5fb", heroButtonColor:"#245f98", tickerTitle:"THE WORLD, IN MOTION", tickerSubtitle:"Explore packages across countries", tickerSpeed:90, tickerEnabled:true };
-    try { return { ...defaults, ...JSON.parse(window.localStorage.getItem("happy-holidays-asia:admin-homepage:v1") || "{}") }; } catch { return defaults; }
+  const [heroSettings, setHeroSettings] = useState<HeroSettings>({
+    heroTitle: "See the world,",
+    heroAccent: "one story at a time.",
+    heroKicker: "CURATED JOURNEYS WORLDWIDE",
+    heroSeason: "FEATURED JOURNEY · 2027",
+    heroDescription: "Expertly crafted holidays across the world, with every detail thoughtfully taken care of.",
+    heroCta: "See the journey",
+    heroStampTop: "THE WORLD IS YOURS",
+    heroStampNumber: "1758",
+    heroStampBottom: "TRAVEL · DISCOVER · CONNECT",
+    heroImageUrl: "",
+    heroOverlayColor: "#142f4d",
+    heroAccentColor: "#a9d5fb",
+    heroButtonColor: "#245f98",
+    tickerTitle: "THE WORLD, IN MOTION",
+    tickerSubtitle: "Explore packages across countries",
+    tickerSpeed: 90,
+    tickerEnabled: true,
+    heroVisible: true,
   });
   useEffect(() => {
-    const syncHero = (event: StorageEvent) => {
-      if (event.key !== "happy-holidays-asia:admin-homepage:v1" || !event.newValue) return;
-      try { setHeroSettings(current => ({ ...current, ...JSON.parse(event.newValue || "{}") })); } catch { /* Keep the last valid hero draft. */ }
-    };
-    window.addEventListener("storage", syncHero);
-    return () => window.removeEventListener("storage", syncHero);
+    const controller = new AbortController();
+    getPublishedHomepage(controller.signal).then(document => {
+      if (!document) return;
+      const hero = document.sections.find(item => item.type === "hero" || item.id === "hero");
+      const ticker = document.sections.find(item => item.type === "destinationTicker" || item.id === "destination-ticker");
+      if (hero) {
+        const content = hero.content;
+        const style = hero.style;
+        const text = (value: unknown, fallback: string) => typeof value === "string" ? value : fallback;
+        setHeroSettings(current => ({
+          ...current,
+          heroTitle: text(content.title, current.heroTitle),
+          heroAccent: text(content.accent, current.heroAccent),
+          heroKicker: text(content.kicker, current.heroKicker),
+          heroSeason: text(content.season, current.heroSeason),
+          heroDescription: text(content.description, current.heroDescription),
+          heroCta: text(content.cta, current.heroCta),
+          heroStampTop: text(content.stampTop, current.heroStampTop),
+          heroStampNumber: text(content.stampNumber, current.heroStampNumber),
+          heroStampBottom: text(content.stampBottom, current.heroStampBottom),
+          heroImageUrl: text(content.imageUrl, current.heroImageUrl),
+          heroOverlayColor: text(style.overlayColor, current.heroOverlayColor),
+          heroAccentColor: text(style.accentColor, current.heroAccentColor),
+          heroButtonColor: text(style.buttonColor, current.heroButtonColor),
+          heroVisible: hero.visible,
+        }));
+      }
+      if (ticker) {
+        setHeroSettings(current => ({
+          ...current,
+          tickerEnabled: ticker.visible,
+          tickerTitle: typeof ticker.content.title === "string" ? ticker.content.title : current.tickerTitle,
+          tickerSubtitle: typeof ticker.content.subtitle === "string" ? ticker.content.subtitle : current.tickerSubtitle,
+          tickerSpeed: typeof ticker.content.speed === "number" ? ticker.content.speed : current.tickerSpeed,
+        }));
+      }
+    }).catch(() => undefined);
+    return () => controller.abort();
   }, []);
   const heroStyle = {
     "--hero-overlay": heroSettings.heroOverlayColor,
@@ -79,7 +129,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
 
   return (
     <main className="public-homepage">
-      <section className="global-hero" style={heroStyle}>
+      <section className="global-hero" style={heroStyle} hidden={!heroSettings.heroVisible}>
         <div className="global-hero-background" aria-hidden="true" style={heroImage ? { backgroundImage: "url(" + heroImage + ")" } : undefined}/>
         <div className="global-hero-shade" aria-hidden="true"/>
         <div className="global-hero-content page-wrap">
