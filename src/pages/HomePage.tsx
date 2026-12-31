@@ -54,6 +54,26 @@ function PublishedCmsSection({ section, onNavigate }: { section: HomepageSection
   const maxWidth = cmsString(layout.width) === "full" ? "100%" : "1180px";
   const items = Array.isArray(content.items) ? content.items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
 
+  if (section.type === "destinationExplorer") {
+    const destinations = items.map((item, index) => ({
+      name: cmsString(item.name, cmsString(item.title, "Destination " + (index + 1))),
+      country: cmsString(item.country),
+      count: typeof item.count === "number" ? item.count : Number(item.count ?? 0),
+      image: cmsString(item.imageUrl),
+      note: cmsString(item.note, cmsString(item.description)),
+    }));
+    return <WorldDestinationExplorer
+      destinations={destinations}
+      onNavigate={onNavigate}
+      eyebrow={eyebrow || "A WORLD OF POSSIBILITIES"}
+      heading={heading || "Where will the map take you?"}
+      description={body || "Explore our destinations by region, find a place that inspires you and open its journeys."}
+      sectionId={section.id}
+      backgroundColor={backgroundColor}
+      textColor={textColor}
+    />;
+  }
+
   if (section.type === "journeyPathways") {
     const items = Array.isArray(content.items) ? content.items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
     return <section className="journey-pathways page-wrap published-cms-section" data-cms-section={section.id}
@@ -235,7 +255,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
         .filter(section => section.visible && section.id !== "hero" && section.id !== "destination-ticker")
         .sort((a, b) => a.order - b.order)
         .map(section => <PublishedCmsSection key={section.id} section={section} onNavigate={onNavigate}/>)}
-      <WorldDestinationExplorer destinations={homeContent.destinations} onNavigate={onNavigate}/>
+      {!publishedHomepage?.sections.some(section => section.visible && (section.id === "destination-explorer" || section.type === "destinationExplorer")) && <WorldDestinationExplorer destinations={homeContent.destinations} onNavigate={onNavigate}/>}
       <section className="lux-proof"><div className="page-wrap lux-proof-inner"><span>THE HAPPY HOLIDAYS ASIA DIFFERENCE</span><p>Considered journeys. Personal guidance. <b>Memories that stay.</b></p><button onClick={() => onNavigate("about")}>Our approach <ArrowUpRight/></button></div></section>
       <section className="section page-wrap category-section">
         <div className="section-heading"><div><span className="eyebrow">MADE FOR THE WAY YOU TRAVEL</span><h2>{t.categories}</h2><p>From a few days away to a journey you have imagined for years.</p></div><button className="text-link" onClick={() => onNavigate("categories")}>{t.viewAll}<ArrowUpRight /></button></div>
