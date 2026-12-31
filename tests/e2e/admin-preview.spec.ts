@@ -252,7 +252,7 @@ test("homepage CMS quick fields update persistent section configuration", async 
   const newSection = page.locator(".admin-cms-section-editor").last();
   await newSection.locator("select").selectOption("journeyPathways");
   await newSection.getByRole("button", { name: "Add pathway card" }).click({ force: true });
-  await page.getByLabel(/card 1 title/).fill("Small group departures");
+  await newSection.locator('input[aria-label$=" card 1 title"]').fill("Small group departures");
   await page.getByLabel("Section heading").fill("A new curated journey");
   await page.getByLabel("Section description").fill("Created with the visual section editor.");
   await page.getByRole("button", { name: "Save database draft" }).click();
@@ -367,9 +367,9 @@ test("homepage CMS builder edits and persists destination explorer entries", asy
   const newSection = page.locator(".admin-cms-section-editor").last();
   await newSection.locator("select").selectOption("destinationExplorer");
   await newSection.getByRole("button", { name: "Add destination" }).click({ force: true });
-  await page.getByLabel(/destination 1 name/).fill("Kyoto");
-  await page.getByLabel(/destination 1 country/).fill("Japan");
-  await page.getByLabel(/destination 1 count/).fill("14");
+  await newSection.locator('input[aria-label$=" destination 1 name"]').fill("Kyoto");
+  await newSection.locator('input[aria-label$=" destination 1 country"]').fill("Japan");
+  await newSection.locator('input[aria-label$=" destination 1 count"]').fill("14");
   await page.getByLabel("Section heading").fill("Explore Japan and beyond");
   await page.getByRole("button", { name: "Save database draft" }).click();
   await expect.poll(() => savedDocument).not.toBeNull();
