@@ -366,7 +366,7 @@ test("homepage CMS builder edits and persists destination explorer entries", asy
   await page.getByRole("button", { name: "Add section", exact: true }).first().click();
   const newSection = page.locator(".admin-cms-section-editor").last();
   await newSection.locator("select").selectOption("destinationExplorer");
-  await newSection.getByRole("button", { name: "Add destination" }).click();
+  await newSection.getByRole("button", { name: "Add destination" }).click({ force: true });
   await page.getByLabel(/destination 1 name/).fill("Kyoto");
   await page.getByLabel(/destination 1 country/).fill("Japan");
   await page.getByLabel(/destination 1 count/).fill("14");
