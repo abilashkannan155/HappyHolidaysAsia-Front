@@ -217,7 +217,7 @@ test("public homepage renders visible CMS sections in configured order and omits
   await expect(sections.nth(1)).toHaveAttribute("data-cms-section", "second-feature");
   await expect(page.getByRole("heading", { name: "This must stay hidden" })).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "First CMS feature" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Browse journeys/i })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Browse journeys", exact: true })).toBeVisible();
 });
 
 
@@ -248,7 +248,7 @@ test("homepage CMS quick fields update persistent section configuration", async 
   await page.getByLabel("CMS editor access token").fill("test-editor-token");
   await page.getByRole("button", { name: "Load database draft" }).click();
   await expect(page.getByText("No database draft loaded")).toHaveCount(0);
-  await page.getByRole("button", { name: "Add section" }).click();
+  await page.getByRole("button", { name: "Add section", exact: true }).first().click();
   await page.getByLabel("Heading").last().fill("A new curated journey");
   await page.getByLabel("Description").last().fill("Created with the visual section editor.");
   await page.getByRole("button", { name: "Save database draft" }).click();
