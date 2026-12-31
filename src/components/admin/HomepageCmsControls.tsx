@@ -186,10 +186,11 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
           setSectionJson(current => ({ ...current, [item.id]: JSON.stringify(updated, null, 2) }));
         }} />Visible on public homepage</label>
         <div className="admin-form-grid admin-cms-quick-fields">
-          <label>Section order<input aria-label={item.id + " order"} type="number" value={item.order} onChange={event => updateSectionField(item.id, "layout", "orderDraft", Number(event.target.value))} onBlur={event => {
-            const order = Number(event.currentTarget.value);
-            setCmsSections(current => current.map(value => value.id === item.id ? { ...value, order } : value));
-            setSectionJson(current => ({ ...current, [item.id]: JSON.stringify({ ...item, order }, null, 2) }));
+          <label>Section order<input aria-label={item.id + " order"} type="number" value={item.order} onChange={event => {
+            const order = Number(event.target.value);
+            const updated = { ...item, order };
+            setCmsSections(current => current.map(value => value.id === item.id ? updated : value));
+            setSectionJson(current => ({ ...current, [item.id]: JSON.stringify(updated, null, 2) }));
           }} /></label>
           <label>Eyebrow<input value={String(item.content.eyebrow ?? "")} onChange={event => updateSectionField(item.id, "content", "eyebrow", event.target.value)} /></label>
           <label>Heading<input value={String(item.content.heading ?? item.content.title ?? "")} onChange={event => updateSectionField(item.id, "content", "heading", event.target.value)} /></label>
