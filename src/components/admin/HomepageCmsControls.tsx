@@ -131,6 +131,45 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
     setSectionErrors(current => { const next = { ...current }; delete next[id]; return next; });
   };
 
+  const updatePathwayItem = (id: string, index: number, field: string, value: string) => {
+    const existing = cmsSections.find(item => item.id === id);
+    if (!existing) return;
+    const items = Array.isArray(existing.content.items)
+      ? existing.content.items.filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === "object" && !Array.isArray(entry))
+      : [];
+    const nextItems = items.map((entry, itemIndex) => itemIndex === index ? { ...entry, [field]: value } : entry);
+    const updated = { ...existing, content: { ...existing.content, items: nextItems } };
+    setCmsSections(current => current.map(item => item.id === id ? updated : item));
+    setSectionJson(current => ({ ...current, [id]: JSON.stringify(updated, null, 2) }));
+    setSectionErrors(current => { const next = { ...current }; delete next[id]; return next; });
+  };
+
+  const addPathwayItem = (id: string) => {
+    const existing = cmsSections.find(item => item.id === id);
+    if (!existing) return;
+    const items = Array.isArray(existing.content.items)
+      ? existing.content.items.filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === "object" && !Array.isArray(entry))
+      : [];
+    const updated = { ...existing, content: { ...existing.content, items: [...items, {
+      id: "pathway-" + (items.length + 1), number: String(items.length + 1).padStart(2, "0"),
+      eyebrow: "DISCOVER", title: "New pathway", description: "", imageUrl: "", imageAlt: "",
+      ctaLabel: "Explore", ctaView: "tours",
+    }] } };
+    setCmsSections(current => current.map(item => item.id === id ? updated : item));
+    setSectionJson(current => ({ ...current, [id]: JSON.stringify(updated, null, 2) }));
+  };
+
+  const removePathwayItem = (id: string, index: number) => {
+    const existing = cmsSections.find(item => item.id === id);
+    if (!existing) return;
+    const items = Array.isArray(existing.content.items)
+      ? existing.content.items.filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === "object" && !Array.isArray(entry))
+      : [];
+    const updated = { ...existing, content: { ...existing.content, items: items.filter((_, itemIndex) => itemIndex !== index) } };
+    setCmsSections(current => current.map(item => item.id === id ? updated : item));
+    setSectionJson(current => ({ ...current, [id]: JSON.stringify(updated, null, 2) }));
+  };
+
   const removeSection = (id: string) => {
     setCmsSections(current => current.filter(item => item.id !== id));
     setSectionJson(current => { const next = { ...current }; delete next[id]; return next; });
@@ -207,6 +246,21 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
           <label>Background colour<input type="color" value={String(item.style.backgroundColor ?? "#ffffff").startsWith("#") ? String(item.style.backgroundColor ?? "#ffffff") : "#ffffff"} onChange={event => updateSectionField(item.id, "style", "backgroundColor", event.target.value)} /></label>
           <label>Text colour<input type="color" value={String(item.style.textColor ?? "#1f2937").startsWith("#") ? String(item.style.textColor ?? "#1f2937") : "#1f2937"} onChange={event => updateSectionField(item.id, "style", "textColor", event.target.value)} /></label>
         </div>
+        {item.type === "journeyPathways" && <div className="admin-cms-pathway-items">
+          <div className="admin-panel-head"><div><h4>Pathway cards</h4><p>Manage each card's title, copy, image and destination.</p></div><button type="button" className="admin-secondary" onClick={() => addPathwayItem(item.id)}>Add pathway card</button></div>
+          {(Array.isArray(item.content.items) ? item.content.items.filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === "object" && !Array.isArray(entry)) : []).map((card, index) => <div className="admin-builder-row" key={String(card.id ?? index)}>
+            <b>Card {index + 1}</b>
+            <div className="admin-form-grid admin-cms-quick-fields">
+              <label>Card title<input aria-label={item.id + " card " + (index + 1) + " title"} value={String(card.title ?? "")} onChange={event => updatePathwayItem(item.id, index, "title", event.target.value)} /></label>
+              <label>Card eyebrow<input aria-label={item.id + " card " + (index + 1) + " eyebrow"} value={String(card.eyebrow ?? "")} onChange={event => updatePathwayItem(item.id, index, "eyebrow", event.target.value)} /></label>
+              <label className="admin-field-wide">Card description<textarea rows={2} aria-label={item.id + " card " + (index + 1) + " description"} value={String(card.description ?? "")} onChange={event => updatePathwayItem(item.id, index, "description", event.target.value)} /></label>
+              <label>Card image URL<input type="url" aria-label={item.id + " card " + (index + 1) + " image"} value={String(card.imageUrl ?? "")} onChange={event => updatePathwayItem(item.id, index, "imageUrl", event.target.value)} /></label>
+              <label>Card button label<input aria-label={item.id + " card " + (index + 1) + " button"} value={String(card.ctaLabel ?? "")} onChange={event => updatePathwayItem(item.id, index, "ctaLabel", event.target.value)} /></label>
+              <label>Card destination<input aria-label={item.id + " card " + (index + 1) + " destination"} value={String(card.ctaView ?? "tours")} onChange={event => updatePathwayItem(item.id, index, "ctaView", event.target.value)} /></label>
+            </div>
+            <button type="button" className="admin-secondary" onClick={() => removePathwayItem(item.id, index)}>Remove card</button>
+          </div>)}
+        </div>}
         <label>Advanced section configuration (JSON)<textarea rows={10} spellCheck={false} value={sectionJson[item.id] ?? JSON.stringify(item, null, 2)} onChange={event => updateSectionJson(item.id, event.target.value)} /></label>
         {sectionErrors[item.id] && <p role="alert" className="admin-hint">{sectionErrors[item.id]}</p>}
       </article>)}
