@@ -54,6 +54,15 @@ function PublishedCmsSection({ section, onNavigate, onTour }: { section: Homepag
   const maxWidth = cmsString(layout.width) === "full" ? "100%" : "1180px";
   const items = Array.isArray(content.items) ? content.items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
 
+  if (section.type === "promiseList") {
+    const promiseIcons = { heart: Heart, shield: ShieldCheck, sparkle: Sparkle, globe: Compass, people: Users };
+    return <section className="why-section published-cms-section" data-cms-section={section.id} style={{ backgroundColor, color: textColor }}>
+      <div className="page-wrap why-inner"><div className="why-head">{eyebrow && <span className="eyebrow">{eyebrow}</span>}{heading && <h2>{heading}</h2>}{body && <p>{body}</p>}</div>
+        <div className="promise-list">{items.map((item, index) => { const key = cmsString(item.icon, "sparkle").toLowerCase() as keyof typeof promiseIcons; const Icon = promiseIcons[key] ?? Sparkle; const title = cmsString(item.title, "A thoughtful promise"); return <div key={cmsString(item.id, title + index)}><span><Icon /></span><section><strong>{title}</strong><p>{cmsString(item.description, cmsString(item.body))}</p></section></div>; })}</div>
+      </div>
+    </section>;
+  }
+
   if (section.type === "categoryGrid") {
     return <section className="section page-wrap category-section published-cms-section" data-cms-section={section.id}
       style={{ backgroundColor, color: textColor }}>
@@ -362,7 +371,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
       </section>
 
 
-      <section className="why-section">
+      {!publishedHomepage?.sections.some(section => section.type === "promiseList" || section.id === "travel-promises") && <section className="why-section">
         <div className="page-wrap why-inner"><div className="why-head"><span className="eyebrow">THE GOOD TRAVEL PROMISE</span><h2>{t.why}</h2><p>Good travel is thoughtful from the first conversation to the journey home.</p></div>
           <div className="promise-list"><div><span><Heart /></span><section><strong>People before itineraries</strong><p>Real conversations shape journeys that fit the people taking them.</p></section></div><div><span><ShieldCheck /></span><section><strong>Details taken care of</strong><p>Clear information, reliable coordination and support at every step.</p></section></div><div><span><Sparkle /></span><section><strong>Room for the unexpected</strong><p>Well-planned journeys still leave space for discovery and delight.</p></section></div></div>
         </div>
