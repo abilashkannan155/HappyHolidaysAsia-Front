@@ -152,7 +152,9 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
       : [];
     const nextItem = existing.type === "destinationExplorer"
       ? { id: "destination-" + (items.length + 1), name: "New destination", country: "", count: 0, imageUrl: "", note: "" }
-      : { id: "pathway-" + (items.length + 1), number: String(items.length + 1).padStart(2, "0"), eyebrow: "DISCOVER", title: "New pathway", description: "", imageUrl: "", imageAlt: "", ctaLabel: "Explore", ctaView: "tours" };
+      : existing.type === "categoryGrid"
+        ? { id: "category-" + (items.length + 1), name: "New category", description: "", imageUrl: "", imageAlt: "" }
+        : { id: "pathway-" + (items.length + 1), number: String(items.length + 1).padStart(2, "0"), eyebrow: "DISCOVER", title: "New pathway", description: "", imageUrl: "", imageAlt: "", ctaLabel: "Explore", ctaView: "tours" };
     const updated = { ...existing, content: { ...existing.content, items: [...items, nextItem] } };
     setCmsSections(current => current.map(item => item.id === id ? updated : item));
     setSectionJson(current => ({ ...current, [id]: JSON.stringify(updated, null, 2) }));
@@ -229,7 +231,7 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
             setCmsSections(current => current.map(value => value.id === item.id ? updated : value));
             setSectionJson(current => ({ ...current, [item.id]: JSON.stringify(updated, null, 2) }));
             setSectionErrors(current => { const next = { ...current }; delete next[item.id]; return next; });
-          }}><option value="richContent">Rich content</option><option value="journeyPathways">Journey pathways</option><option value="destinationExplorer">Destination explorer</option></select></label>
+          }}><option value="richContent">Rich content</option><option value="journeyPathways">Journey pathways</option><option value="destinationExplorer">Destination explorer</option><option value="categoryGrid">Category grid</option></select></label>
           <label>Section order<input aria-label={item.id + " order"} type="number" value={item.order} onChange={event => {
             const order = Number(event.target.value);
             const updated = { ...item, order };
@@ -245,6 +247,19 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
           <label>Background colour<input type="color" value={String(item.style.backgroundColor ?? "#ffffff").startsWith("#") ? String(item.style.backgroundColor ?? "#ffffff") : "#ffffff"} onChange={event => updateSectionField(item.id, "style", "backgroundColor", event.target.value)} /></label>
           <label>Text colour<input type="color" value={String(item.style.textColor ?? "#1f2937").startsWith("#") ? String(item.style.textColor ?? "#1f2937") : "#1f2937"} onChange={event => updateSectionField(item.id, "style", "textColor", event.target.value)} /></label>
         </div>
+        {item.type === "categoryGrid" && <div className="admin-cms-pathway-items">
+          <div className="admin-panel-head"><div><h4>Homepage categories</h4><p>Manage category titles, descriptions and photography.</p></div><button type="button" className="admin-secondary" onClick={() => addPathwayItem(item.id)}>Add category</button></div>
+          {(Array.isArray(item.content.items) ? item.content.items.filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === "object" && !Array.isArray(entry)) : []).map((category, index) => <div className="admin-builder-row" key={String(category.id ?? index)}>
+            <b>Category {index + 1}</b>
+            <div className="admin-form-grid admin-cms-quick-fields">
+              <label>Category name<input aria-label={item.id + " category " + (index + 1) + " name"} value={String(category.name ?? category.title ?? "")} onChange={event => updatePathwayItem(item.id, index, "name", event.target.value)} /></label>
+              <label>Category image URL<input aria-label={item.id + " category " + (index + 1) + " image"} type="url" value={String(category.imageUrl ?? "")} onChange={event => updatePathwayItem(item.id, index, "imageUrl", event.target.value)} /></label>
+              <label className="admin-field-wide">Category description<textarea rows={2} aria-label={item.id + " category " + (index + 1) + " description"} value={String(category.description ?? "")} onChange={event => updatePathwayItem(item.id, index, "description", event.target.value)} /></label>
+              <label>Image alternative text<input aria-label={item.id + " category " + (index + 1) + " image alt"} value={String(category.imageAlt ?? "")} onChange={event => updatePathwayItem(item.id, index, "imageAlt", event.target.value)} /></label>
+            </div>
+            <button type="button" className="admin-secondary" onClick={() => removePathwayItem(item.id, index)}>Remove category</button>
+          </div>)}
+        </div>}
         {item.type === "destinationExplorer" && <div className="admin-cms-pathway-items">
           <div className="admin-panel-head"><div><h4>Mapped destinations</h4><p>Manage destination names, countries, journey counts, images and map-card descriptions. Supported map locations use the existing coordinate catalogue.</p></div><button type="button" className="admin-secondary" onClick={() => addPathwayItem(item.id)}>Add destination</button></div>
           {(Array.isArray(item.content.items) ? item.content.items.filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === "object" && !Array.isArray(entry)) : []).map((destination, index) => <div className="admin-builder-row" key={String(destination.id ?? index)}>
