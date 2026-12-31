@@ -1,0 +1,25 @@
+name: Homepage CMS API
+on:
+  pull_request:
+    paths:
+      - "backend/**"
+      - ".github/workflows/homepage-cms-api.yml"
+  push:
+    branches: [main]
+    paths:
+      - "backend/**"
+      - ".github/workflows/homepage-cms-api.yml"
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore
+        run: dotnet restore backend/HappyHolidaysAsia.Api/HappyHolidaysAsia.Api.csproj
+      - name: Build
+        run: dotnet build backend/HappyHolidaysAsia.Api/HappyHolidaysAsia.Api.csproj --configuration Release --no-restore

@@ -1,22 +1,20 @@
 # Happy Holidays Asia homepage CMS API
 
-This API is added temporarily inside the frontend repository under `backend/` so it can be moved to a dedicated backend repository later without changing the public API contract.
+The API is temporarily housed in the frontend repository under `backend/` because a dedicated backend repository was not supplied. It can be moved to its own repository later without changing its HTTP contract.
 
-## Stack and responsibilities
+## Stack
 
 - .NET 10 minimal API
 - PostgreSQL with EF Core / Npgsql
-- JWT bearer authentication for all admin operations
-- Public read endpoint returns published content only
-- Optimistic concurrency via the `ETag` response and `If-Match` request header
-- Draft, preview, publish, revision history and revision restore
-- JSONB document stores ordered homepage sections, presentation settings, responsive settings, media references and localization configuration
+- JWT bearer authentication for admin operations
+- JSONB homepage document with ordered, configurable sections
+- Draft, authenticated preview, publish, revision history and restore
+- Optimistic concurrency through ETag / If-Match
 
-## Run locally
+## Local setup
 
-1. Create a PostgreSQL database.
-2. Apply `HappyHolidaysAsia.Api/Migrations/001_homepage_cms.sql`.
-3. Configure environment variables:
+1. Create a PostgreSQL database and apply `HappyHolidaysAsia.Api/Migrations/001_homepage_cms.sql`.
+2. Configure:
 
 ```bash
 ConnectionStrings__HomepageCms="Host=localhost;Database=happy_holidays_asia;Username=postgres;Password=..."
@@ -26,34 +24,31 @@ AUTH_JWT_AUDIENCE="happy-holidays-asia-admin"
 CORS_ALLOWED_ORIGINS__0="http://localhost:5173"
 ```
 
-4. Run:
+3. Run `dotnet run --project backend/HappyHolidaysAsia.Api`.
 
-```bash
-dotnet run --project backend/HappyHolidaysAsia.Api
-```
-
-The API expects an existing trusted identity provider to issue JWTs with `Admin` or `ContentEditor` role claims. It deliberately does not add a demo admin password or mint tokens from the frontend.
+The API expects a trusted identity provider to issue JWTs with `Admin` or `ContentEditor` role claims. No demo admin password or frontend token-minting endpoint is provided.
 
 ## Endpoints
 
-| Method | Path | Access | Behavior |
-|---|---|---|---|
-| GET | `/api/public/content/home` | Public | Published document only; 404 until first publish |
-| GET | `/api/admin/homepage/draft` | Editor | Current draft and ETag |
-| PUT | `/api/admin/homepage/draft` | Editor | Validate and save draft; requires If-Match |
-| GET | `/api/admin/homepage/preview` | Editor | Read draft for authenticated preview |
-| POST | `/api/admin/homepage/publish` | Editor | Atomically publish current draft and create revision |
-| GET | `/api/admin/homepage/revisions` | Editor | Latest 50 published revisions |
-| POST | `/api/admin/homepage/revisions/{version}/restore` | Editor | Restore and republish a prior revision |
+| Method | Path | Access |
+|---|---|---|
+| GET | `/api/public/content/home` | Public published document only |
+| GET | `/api/admin/homepage/draft` | Editor |
+| PUT | `/api/admin/homepage/draft` | Editor; requires If-Match |
+| GET | `/api/admin/homepage/preview` | Editor |
+| POST | `/api/admin/homepage/publish` | Editor; requires If-Match |
+| GET | `/api/admin/homepage/revisions` | Editor |
+| POST | `/api/admin/homepage/revisions/{version}/restore` | Editor; requires If-Match |
 
-## Homepage document
+A successful draft save returns the updated ETag. The client must send that exact version in If-Match on the next mutation. Public reads return 404 until the first publication and never return draft JSON.
 
-Every section must have a stable unique `id`, `visible`, integer `order`, and objects for `content`, `layout`, `style` and `responsive`. Content and media are JSON data, not compiled UI. The frontend renderer must map known section types to existing components and must not execute arbitrary HTML or CSS from the document.
+## Document shape
 
-Localization example:
+Every section has a unique `id`, `visible`, integer `order`, and `content`, `layout`, `style`, and `responsive` objects. The renderer must map known section types to approved React components; do not execute arbitrary HTML or CSS stored in JSON.
 
 ```json
 {
+  "schemaVersion": 1,
   "settings": {
     "localization": {
       "selectorEnabled": false,
@@ -63,16 +58,25 @@ Localization example:
         { "code": "ar", "label": "Arabic", "enabled": false }
       ]
     }
-  }
+  },
+  "sections": [
+    {
+      "id": "hero",
+      "type": "hero",
+      "visible": true,
+      "order": 10,
+      "content": { "title": "See the world", "accent": "one story at a time" },
+      "media": { "desktop": "media-id-hero", "mobile": "media-id-hero-mobile" },
+      "layout": { "width": "full", "alignment": "left" },
+      "style": { "overlay": "#142f4d", "accent": "#8fc5f2" },
+      "responsive": { "mobile": { "alignment": "left", "minHeight": "680px" } }
+    }
+  ]
 }
 ```
 
-The selector is hidden by default. Admin can enable it and manage enabled languages. The default language must remain enabled.
+The selector is off by default. Admin can enable it and configure supported languages; the default language must remain enabled.
 
-## Operational notes
+## Remaining integration gates
 
-- Never commit database passwords or JWT signing keys.
-- Apply schema SQL through a controlled migration pipeline before starting the API.
-- Configure HTTPS and CORS allow-list for deployed environments.
-- Configure a real identity provider and role mapping before enabling admin operations.
-- Back up PostgreSQL and retain revision rows according to the content-retention policy.
+This backend foundation does not yet make the current React homepage or builder use these endpoints. The existing browser-local preview state and hardcoded homepage sections still need to be migrated to this API and a typed section renderer. The current demo admin login must also be replaced or connected to a trusted JWT identity provider. Media binary upload/storage and translations for actual page copy are separate integrations. Do not deploy or describe the homepage as database-driven until those frontend and identity integrations are complete and verified.

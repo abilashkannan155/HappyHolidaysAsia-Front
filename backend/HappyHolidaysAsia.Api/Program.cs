@@ -9,11 +9,10 @@ var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("HomepageCms")
     ?? builder.Configuration["HOMEPAGE_CMS_DATABASE_URL"]
     ?? throw new InvalidOperationException("Configure ConnectionStrings:HomepageCms or HOMEPAGE_CMS_DATABASE_URL.");
-
 var issuer = builder.Configuration["AUTH_JWT_ISSUER"] ?? "happy-holidays-asia";
 var audience = builder.Configuration["AUTH_JWT_AUDIENCE"] ?? "happy-holidays-asia-admin";
 var signingKey = builder.Configuration["AUTH_JWT_SIGNING_KEY"]
-    ?? throw new InvalidOperationException("AUTH_JWT_SIGNING_KEY must be configured with a secret of at least 32 characters.");
+    ?? throw new InvalidOperationException("AUTH_JWT_SIGNING_KEY must be configured.");
 if (Encoding.UTF8.GetByteCount(signingKey) < 32)
     throw new InvalidOperationException("AUTH_JWT_SIGNING_KEY must contain at least 32 bytes.");
 
@@ -43,14 +42,12 @@ app.UseHttpsRedirection();
 app.UseCors("Frontend");
 app.UseAuthentication();
 app.UseAuthorization();
-
 app.MapGet("/health/ready", async (HomepageDbContext db, CancellationToken ct) =>
 {
     await db.Database.CanConnectAsync(ct);
     return Results.Ok(new { status = "ready", service = "homepage-cms" });
 });
-
 app.MapHomepageCmsEndpoints();
 app.Run();
 
-public partial class Program;
+public partial class Program { }
