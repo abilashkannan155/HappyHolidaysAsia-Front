@@ -4,7 +4,7 @@ import L from "leaflet";
 import { ArrowUpRight, GlobeHemisphereWest, MagnifyingGlass, X } from "@phosphor-icons/react";
 
 type Destination = { name: string; country: string; count: number; image: string; note: string };
-type Props = { destinations: Destination[]; onNavigate: (view: string) => void };
+type Props = { destinations: Destination[]; onNavigate: (view: string) => void; eyebrow?: string; heading?: string; description?: string; sectionId?: string; backgroundColor?: string; textColor?: string };
 type MapDestination = Destination & { coordinates: [number, number]; region: string };
 
 const destinationCoordinates: Record<string, { coordinates: [number, number]; region: string }> = {
@@ -34,7 +34,7 @@ const markerIcon = (active: boolean) => L.divIcon({
 
 const regionOptions = ["All regions", "Asia", "Europe", "Middle East", "Africa", "Americas", "Oceania"];
 
-export default function WorldDestinationExplorer({ destinations, onNavigate }: Props) {
+export default function WorldDestinationExplorer({ destinations, onNavigate, eyebrow = "A WORLD OF POSSIBILITIES", heading = "Where will the map take you?", description = "Explore our destinations by region, find a place that inspires you and open its journeys.", sectionId, backgroundColor, textColor }: Props) {
   const [search, setSearch] = useState("");
   const [region, setRegion] = useState("All regions");
   const [activeName, setActiveName] = useState("");
@@ -49,9 +49,9 @@ export default function WorldDestinationExplorer({ destinations, onNavigate }: P
   }), [mappedDestinations, region, search]);
   const active = visibleDestinations.find(destination => destination.name === activeName) ?? visibleDestinations[0];
 
-  return <section className="world-discovery-section page-wrap" aria-labelledby="world-discovery-title">
+  return <section className="world-discovery-section page-wrap" aria-labelledby="world-discovery-title" data-cms-section={sectionId} style={{ backgroundColor, color: textColor }}>
     <div className="world-discovery-heading">
-      <div><span className="eyebrow">A WORLD OF POSSIBILITIES</span><h2 id="world-discovery-title">Where will the map take you?</h2><p>Explore our destinations by region, find a place that inspires you and open its journeys.</p></div>
+      <div><span className="eyebrow">{eyebrow}</span><h2 id="world-discovery-title">{heading}</h2><p>{description}</p></div>
       <span className="world-discovery-count"><GlobeHemisphereWest size={18}/><strong>{mappedDestinations.length.toString().padStart(2, "0")}</strong><small>featured destinations</small></span>
     </div>
     <div className="world-map-toolbar">
