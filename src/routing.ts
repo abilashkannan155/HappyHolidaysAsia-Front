@@ -31,8 +31,14 @@ const staticPaths: Record<string,string> = {
   "/terms": "terms",
 };
 
-const viewPaths: Record<string,string> = Object.fromEntries(
-  Object.entries(staticPaths).map(([path,view]) => [view,path])
+// Keep the first registered path as the canonical path for each view.
+// Retired aliases such as /journal and /gallery must never replace /.
+const viewPaths: Record<string,string> = Object.entries(staticPaths).reduce<Record<string,string>>(
+  (paths, [path, view]) => {
+    if (!(view in paths)) paths[view] = path;
+    return paths;
+  },
+  {},
 );
 
 function decodeSegment(value: string): string {
