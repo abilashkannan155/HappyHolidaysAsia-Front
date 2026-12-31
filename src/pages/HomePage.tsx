@@ -95,6 +95,30 @@ function PublishedCmsSection({ section, onNavigate, onTour }: { section: Homepag
     />;
   }
 
+  if (section.type === "promotion") {
+    const price = typeof content.price === "number" ? content.price : Number(content.price ?? 0);
+    const oldPrice = typeof content.oldPrice === "number" ? content.oldPrice : Number(content.oldPrice ?? 0);
+    const currency = cmsString(content.currency, "INR");
+    const formatPrice = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
+    const image = imageUrl || cmsString(content.image);
+    const action = ctaView || cmsString(content.destination, "offers");
+    return <section className="offer-feature page-wrap published-cms-section" data-cms-section={section.id}
+      style={{ backgroundColor, color: textColor }}>
+      <div className="offer-image">{image && <img src={image} alt={imageAlt} loading="lazy" />}</div>
+      <div className="offer-copy">
+        {eyebrow && <span className="eyebrow" style={{ color: accentColor }}>{eyebrow}</span>}
+        {heading && <h2>{heading}</h2>}
+        {body && <p>{body}</p>}
+        {(price > 0 || oldPrice > 0) && <div className="offer-price">
+          <strong>{cmsString(content.offerLabel, "A special journey")}</strong>
+          <div>{price > 0 && <b>{formatPrice(price)}</b>}{oldPrice > 0 && <del>{formatPrice(oldPrice)}</del>}<small>{cmsString(content.priceNote, "per person")}</small></div>
+        </div>}
+        {cmsString(content.offerEndsAt) && <Countdown until={cmsString(content.offerEndsAt)} label={cmsString(content.countdownLabel, "Offer ends in")} />}
+        {ctaLabel && <button className="btn btn-dark" onClick={() => onNavigate(action)}>{ctaLabel} <ArrowUpRight /></button>}
+      </div>
+    </section>;
+  }
+
   if (section.type === "featuredTours") {
     const cmsTours = items.map((item): Tour | null => {
       const required = ["id", "slug", "title", "location", "country", "category", "duration", "imageUrl", "imageAlt", "summary"];
