@@ -3,6 +3,9 @@ export type ResolvedRoute = { view: string; tourSlug?: string };
 const staticPaths: Record<string,string> = {
   "/": "home",
   "/admin": "admin",
+  // Retired editorial URLs redirect to the homepage; the Stories section was removed.
+  "/journal": "home",
+  "/gallery": "home",
   "/journeys": "tours",
   "/destinations": "destinations",
   "/trip-planner": "trip-planner",
@@ -28,8 +31,14 @@ const staticPaths: Record<string,string> = {
   "/terms": "terms",
 };
 
-const viewPaths: Record<string,string> = Object.fromEntries(
-  Object.entries(staticPaths).map(([path,view]) => [view,path])
+// Keep the first registered path as the canonical path for each view.
+// Retired aliases such as /journal and /gallery must never replace /.
+const viewPaths: Record<string,string> = Object.entries(staticPaths).reduce<Record<string,string>>(
+  (paths, [path, view]) => {
+    if (!(view in paths)) paths[view] = path;
+    return paths;
+  },
+  {},
 );
 
 function decodeSegment(value: string): string {
@@ -45,7 +54,7 @@ export function resolveRoute(pathname: string, search = ""): ResolvedRoute {
     const destination = new URLSearchParams(search).get("destination");
     return { view: destination ? "tours:" + destination : "tours" };
   }
-  return { view: staticPaths[path] ?? "home" };
+  return { view: staticPaths[path] ?? "not-found" };
 }
 
 export function pathForView(view: string): string {

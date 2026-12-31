@@ -8,7 +8,7 @@ const routes = [
   "/experience/Cultural%20journeys", "/experiences", "/trip-planner", "/holiday-matchmaker",
   "/plan-a-trip", "/fit", "/college-trips", "/school-tours", "/pilgrimage",
   "/group-trips", "/bike-tours", "/offers",
-  "/account", "/partner/sign-in", "/partners", "/portal", "/about", "/contact",
+  "/account", "/partner/sign-in", "/partners", "/portal", "/about", "/contact", "/this-page-does-not-exist",
   "/corporate-travel", "/educational-travel", "/privacy", "/terms", "/admin",
 ];
 
@@ -73,5 +73,15 @@ test("journey search and malformed encoded route segments remain safe", () => {
   expect(resolveRoute("/journeys", "?destination=Kerala%20%26%20Goa").view).toBe("tours:Kerala & Goa");
   expect(resolveRoute("/journey/%E0%A4%A").tourSlug).toBe("%E0%A4%A");
   expect(resolveRoute("/destination/%E0%A4%A").view).toBe("destination:%E0%A4%A");
-  expect(resolveRoute("/unknown-route").view).toBe("home");
+  expect(resolveRoute("/unknown-route").view).toBe("not-found");
+});
+
+test("unknown public URLs show a useful non-indexable 404 page", async ({ page }) => {
+  await page.goto("/this-page-does-not-exist");
+  await expect(page.getByRole("heading", { level: 1, name: "This journey doesn't exist." })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Back to homepage" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Explore journeys" })).toBeVisible();
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex, nofollow");
+  await page.getByRole("button", { name: "Explore journeys" }).click();
+  await expect(page).toHaveURL(/\/journeys$/);
 });

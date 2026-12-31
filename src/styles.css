@@ -3566,3 +3566,14 @@ body .admin-page .admin-content-v2 td small{color:#334155!important}
 @media(max-width:430px){.world-map-feature{grid-template-columns:1fr}.world-map-feature-image{height:180px;min-height:0}.world-map-regions button{padding:8px 11px}}
 
 .detail-route-stop-list button.active .detail-route-stop-name small{color:#34485c}
+
+/* Clear recovery path for unknown public URLs */
+.not-found-page{min-height:58vh;display:grid;align-content:center;justify-items:center;padding:76px 24px;text-align:center;background:linear-gradient(145deg,#f8fafc 0%,#eef3f7 100%)}
+.not-found-kicker{color:#9a713c;font-size:10px;font-weight:800;letter-spacing:.18em}
+.not-found-page h1{max-width:720px;margin:18px 0 12px;color:#153b5b;font:400 clamp(38px,6vw,64px)/1.05 Georgia,serif;letter-spacing:-.04em}
+.not-found-page p{max-width:490px;margin:0;color:#536779;font-size:14px;line-height:1.8}
+.not-found-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:28px}
+.not-found-actions button{min-height:46px;padding:0 19px;border:1px solid #153b5b;background:#153b5b;color:#fff;font:700 11px Arial,sans-serif;cursor:pointer}
+.not-found-actions button.secondary{background:transparent;color:#153b5b}
+.not-found-actions button:focus-visible{outline:3px solid #bd9257;outline-offset:3px}
+@media(max-width:480px){.not-found-page{min-height:52vh;padding:58px 20px}.not-found-actions{width:100%;flex-direction:column}.not-found-actions button{width:100%}}
