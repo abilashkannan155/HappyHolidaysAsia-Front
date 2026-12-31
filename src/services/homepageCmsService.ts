@@ -153,5 +153,5 @@ export async function restoreHomepageRevision(
     method: "POST",
     headers: authHeaders(accessToken, draft.etag),
   });
-  return readResponse<{ version: number; publishedAt: string }>(response);
+  return readResponse<{ version: number; restoredFrom: number; publishedAt: string }>(response);
 }
