@@ -99,7 +99,7 @@ function PublishedCmsSection({ section, onNavigate, onTour }: { section: Homepag
     const price = typeof content.price === "number" ? content.price : Number(content.price ?? 0);
     const oldPrice = typeof content.oldPrice === "number" ? content.oldPrice : Number(content.oldPrice ?? 0);
     const currency = cmsString(content.currency, "INR");
-    const formatPrice = (value: number) => new Intl.NumberFormat("en-IN", { style: "currency", currency, maximumFractionDigits: 0 }).format(value);
+    const formatPrice = (value: number) => { try { return new Intl.NumberFormat("en-IN", { style: "currency", currency, maximumFractionDigits: 0 }).format(value); } catch { return value.toLocaleString("en-IN") + " " + currency; } };
     const image = imageUrl || cmsString(content.image);
     const action = ctaView || cmsString(content.destination, "offers");
     return <section className="offer-feature page-wrap published-cms-section" data-cms-section={section.id}
