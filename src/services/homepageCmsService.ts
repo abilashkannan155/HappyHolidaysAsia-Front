@@ -62,7 +62,7 @@ async function readResponse<T>(response: Response): Promise<T> {
   return response.json() as Promise<T>;
 }
 
-function authHeaders(accessToken: string, etag?: string): Record<string, string> {
+function authHeaders(accessToken: string, etag?: string): HeadersInit {
   if (!accessToken.trim()) throw new HomepageCmsError("A signed-in content editor session is required.", 401);
   return {
     Authorization: `Bearer ${accessToken}`,
@@ -131,7 +131,7 @@ export async function publishHomepage(accessToken: string, draft: HomepageDraft)
     method: "POST",
     headers: authHeaders(accessToken, draft.etag),
   });
-  return readResponse<{ version: number; publishedAt: string }>(response);
+  return readResponse(response);
 }
 
 export async function getHomepageRevisions(accessToken: string, signal?: AbortSignal): Promise<HomepageRevision[]> {
@@ -153,5 +153,5 @@ export async function restoreHomepageRevision(
     method: "POST",
     headers: authHeaders(accessToken, draft.etag),
   });
-  return readResponse<{ version: number; restoredFrom: number; publishedAt: string }>(response);
+  return readResponse(response);
 }

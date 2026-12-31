@@ -34,7 +34,8 @@ builder.Services.AddAuthorization(options => options.AddPolicy("HomepageEditor",
 builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
 {
     var origins = builder.Configuration.GetSection("CORS_ALLOWED_ORIGINS").Get<string[]>() ?? [];
-    if (origins.Length > 0) policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod();
+    if (origins.Length > 0)
+        policy.WithOrigins(origins).AllowAnyHeader().AllowAnyMethod().WithExposedHeaders("ETag");
 }));
 
 var app = builder.Build();
