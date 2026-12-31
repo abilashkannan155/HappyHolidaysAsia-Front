@@ -382,3 +382,43 @@ test("homepage CMS builder edits and persists destination explorer entries", asy
   expect(destination.country).toBe("Japan");
   expect(Number(destination.count)).toBe(14);
 });
+
+
+test("public homepage renders category cards from the published CMS document", async ({ page }) => {
+  await page.route("**/api/public/content/home", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      schemaVersion: 1,
+      sections: [
+        { id: "hero", type: "hero", visible: true, order: 10, content: { title: "CMS hero" }, layout: {}, style: {}, responsive: {} },
+        { id: "destination-ticker", type: "destinationTicker", visible: true, order: 20, content: { title: "CMS ticker" }, layout: {}, style: {}, responsive: {} },
+        {
+          id: "homepage-categories",
+          type: "categoryGrid",
+          visible: true,
+          order: 40,
+          content: {
+            eyebrow: "TRAVEL YOUR WAY",
+            heading: "Choose the journey that feels right.",
+            body: "Category content comes from the published CMS.",
+            items: [
+              { id: "family", name: "Family holidays", description: "Time together, thoughtfully planned.", imageUrl: "https://example.com/family.jpg", imageAlt: "Family holiday" },
+              { id: "adventure", name: "Adventure journeys", description: "A little further, a little bolder.", imageUrl: "https://example.com/adventure.jpg", imageAlt: "Adventure journey" }
+            ]
+          },
+          layout: { width: "full" },
+          style: {},
+          responsive: {}
+        }
+      ]
+    })
+  }));
+  await page.goto("/");
+  const categories = page.locator('[data-cms-section="homepage-categories"]');
+  await expect(categories).toBeVisible();
+  await expect(categories.getByRole("heading", { name: "Choose the journey that feels right." })).toBeVisible();
+  await expect(categories.getByText("Family holidays", { exact: true })).toBeVisible();
+  await expect(categories.getByText("Adventure journeys", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Made for the way you travel" })).toHaveCount(0);
+});
