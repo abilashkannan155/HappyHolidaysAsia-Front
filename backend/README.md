@@ -83,11 +83,11 @@ The current branch includes a typed React API client and an admin builder panel 
 
 ## Remaining integration gates
 
-- Migrate every remaining homepage section, its text, images, visibility, order, layout and responsive styling to the CMS document and approved section renderer. The existing destination, category, tour, promotion, promise, partner and newsletter content is still partly bundled or hardcoded.
+- Migrate every remaining homepage section, its text, images, visibility, order, layout and responsive styling to the CMS document and approved section renderer. Journey pathways now have a dedicated CMS section type, but the destination explorer, category, tour, promotion, promise, partner, customer experience and newsletter content is still partly bundled or hardcoded.
 - Connect the admin section list and all section editors to the persisted document. At present the database editor persists hero and ticker fields; the legacy section controls remain preview-only.
 - Connect the language selector to the published localization settings and provide translated page copy. English remains the default; selector settings can be stored but the public selector is not yet rendered.
 - Implement durable media upload, validation, metadata, storage and CDN delivery. The current media library still uses temporary browser object URLs.
 - Connect the demo admin login to the trusted identity provider and configure the API URL, database, JWT issuer/audience/signing key and exact CORS origins.
-- Add automated API persistence and public/admin end-to-end tests, including publication visibility, ordering, visibility changes, media replacement, localization and responsive behavior.
+- Expand automated API tests beyond the current six document-validator tests to cover PostgreSQL persistence, draft isolation, publication, revision restore and concurrency. Expand public/admin end-to-end tests to cover real API publication, ordering, visibility changes, media replacement, localization and responsive behavior.
 
 Do not describe the entire homepage as database-driven or deploy this as production-ready until these gates pass.
