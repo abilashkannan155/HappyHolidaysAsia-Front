@@ -23,3 +23,5 @@ jobs:
         run: dotnet restore backend/HappyHolidaysAsia.Api/HappyHolidaysAsia.Api.csproj
       - name: Build
         run: dotnet build backend/HappyHolidaysAsia.Api/HappyHolidaysAsia.Api.csproj --configuration Release --no-restore
+      - name: Test homepage CMS API
+        run: dotnet test backend/HappyHolidaysAsia.Api.Tests/HappyHolidaysAsia.Api.Tests.csproj --configuration Release
