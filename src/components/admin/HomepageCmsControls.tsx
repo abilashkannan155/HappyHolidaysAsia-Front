@@ -131,7 +131,7 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
     setSectionErrors(current => { const next = { ...current }; delete next[id]; return next; });
   };
 
-  const updatePathwayItem = (id: string, index: number, field: string, value: string) => {
+  const updatePathwayItem = (id: string, index: number, field: string, value: string | number) => {
     const existing = cmsSections.find(item => item.id === id);
     if (!existing) return;
     const items = Array.isArray(existing.content.items)
@@ -154,7 +154,9 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
       ? { id: "destination-" + (items.length + 1), name: "New destination", country: "", count: 0, imageUrl: "", note: "" }
       : existing.type === "categoryGrid"
         ? { id: "category-" + (items.length + 1), name: "New category", description: "", imageUrl: "", imageAlt: "" }
-        : { id: "pathway-" + (items.length + 1), number: String(items.length + 1).padStart(2, "0"), eyebrow: "DISCOVER", title: "New pathway", description: "", imageUrl: "", imageAlt: "", ctaLabel: "Explore", ctaView: "tours" };
+        : existing.type === "featuredTours"
+          ? { id: "tour-" + (items.length + 1), slug: "new-journey-" + (items.length + 1), title: "New journey", location: "", country: "", category: "Holiday packages", duration: "", price: 0, rating: 0, reviewCount: 0, imageUrl: "", imageAlt: "", summary: "", highlights: [], itinerary: [], includes: [] }
+          : { id: "pathway-" + (items.length + 1), number: String(items.length + 1).padStart(2, "0"), eyebrow: "DISCOVER", title: "New pathway", description: "", imageUrl: "", imageAlt: "", ctaLabel: "Explore", ctaView: "tours" };
     const updated = { ...existing, content: { ...existing.content, items: [...items, nextItem] } };
     setCmsSections(current => current.map(item => item.id === id ? updated : item));
     setSectionJson(current => ({ ...current, [id]: JSON.stringify(updated, null, 2) }));
@@ -231,7 +233,7 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
             setCmsSections(current => current.map(value => value.id === item.id ? updated : value));
             setSectionJson(current => ({ ...current, [item.id]: JSON.stringify(updated, null, 2) }));
             setSectionErrors(current => { const next = { ...current }; delete next[item.id]; return next; });
-          }}><option value="richContent">Rich content</option><option value="journeyPathways">Journey pathways</option><option value="destinationExplorer">Destination explorer</option><option value="categoryGrid">Category grid</option></select></label>
+          }}><option value="richContent">Rich content</option><option value="journeyPathways">Journey pathways</option><option value="destinationExplorer">Destination explorer</option><option value="categoryGrid">Category grid</option><option value="featuredTours">Featured tours carousel</option><option value="promotion">Promotion feature</option></select></label>
           <label>Section order<input aria-label={item.id + " order"} type="number" value={item.order} onChange={event => {
             const order = Number(event.target.value);
             const updated = { ...item, order };
@@ -272,6 +274,16 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
               <label className="admin-field-wide">Map-card description<textarea rows={2} aria-label={item.id + " destination " + (index + 1) + " note"} value={String(destination.note ?? "")} onChange={event => updatePathwayItem(item.id, index, "note", event.target.value)} /></label>
             </div>
             <button type="button" className="admin-secondary" onClick={() => removePathwayItem(item.id, index)}>Remove destination</button>
+          </div>)}
+        </div>}
+        {item.type === "featuredTours" && <div className="admin-cms-pathway-items">
+          <div className="admin-panel-head"><div><h4>Featured tour cards</h4><p>Manage the journey details, pricing and photography shown in the carousel.</p></div><button type="button" className="admin-secondary" onClick={() => addPathwayItem(item.id)}>Add featured tour</button></div>
+          {(Array.isArray(item.content.items) ? item.content.items.filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === "object" && !Array.isArray(entry)) : []).map((tour, index) => <div className="admin-builder-row" key={String(tour.id ?? index)}>
+            <b>Featured tour {index + 1}</b>
+            <div className="admin-form-grid admin-cms-quick-fields">
+              {(["title", "slug", "location", "country", "category", "duration", "price", "rating", "reviewCount", "imageUrl", "imageAlt", "summary"] as const).map(field => <label key={field}>{field === "imageUrl" ? "Image URL" : field === "imageAlt" ? "Image alt text" : field}<input aria-label={item.id + " tour " + (index + 1) + " " + field} value={String(tour[field] ?? "")} onChange={event => updatePathwayItem(item.id, index, field, ["price", "rating", "reviewCount"].includes(field) ? Number(event.target.value) : event.target.value)} /></label>)}
+            </div>
+            <button type="button" className="admin-secondary" onClick={() => removePathwayItem(item.id, index)}>Remove tour</button>
           </div>)}
         </div>}
         {item.type === "journeyPathways" && <div className="admin-cms-pathway-items">
