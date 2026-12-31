@@ -276,6 +276,12 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
             <button type="button" className="admin-secondary" onClick={() => removePathwayItem(item.id, index)}>Remove destination</button>
           </div>)}
         </div>}
+        {item.type === "promotion" && <div className="admin-cms-pathway-items">
+          <div className="admin-panel-head"><div><h4>Promotion presentation</h4><p>Control the offer copy, image, pricing, countdown and call to action.</p></div></div>
+          <div className="admin-form-grid admin-cms-quick-fields">
+            {(["offerLabel", "price", "oldPrice", "currency", "priceNote", "offerEndsAt", "countdownLabel"] as const).map(field => <label key={field}>{field === "offerEndsAt" ? "Offer expiry (ISO date/time)" : field}<input aria-label={item.id + " promotion " + field} value={String(item.content[field] ?? "")} onChange={event => updateSectionField(item.id, "content", field, ["price", "oldPrice"].includes(field) ? Number(event.target.value) : event.target.value)} /></label>)}
+          </div>
+        </div>}
         {item.type === "featuredTours" && <div className="admin-cms-pathway-items">
           <div className="admin-panel-head"><div><h4>Featured tour cards</h4><p>Manage the journey details, pricing and photography shown in the carousel.</p></div><button type="button" className="admin-secondary" onClick={() => addPathwayItem(item.id)}>Add featured tour</button></div>
           {(Array.isArray(item.content.items) ? item.content.items.filter((entry): entry is Record<string, unknown> => Boolean(entry) && typeof entry === "object" && !Array.isArray(entry)) : []).map((tour, index) => <div className="admin-builder-row" key={String(tour.id ?? index)}>
