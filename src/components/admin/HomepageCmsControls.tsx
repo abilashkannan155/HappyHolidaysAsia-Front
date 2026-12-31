@@ -186,6 +186,12 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
           setSectionJson(current => ({ ...current, [item.id]: JSON.stringify(updated, null, 2) }));
         }} />Visible on public homepage</label>
         <div className="admin-form-grid admin-cms-quick-fields">
+          <label>Section type<select aria-label={item.id + " type"} value={item.type} onChange={event => {
+            const updated = { ...item, type: event.target.value };
+            setCmsSections(current => current.map(value => value.id === item.id ? updated : value));
+            setSectionJson(current => ({ ...current, [item.id]: JSON.stringify(updated, null, 2) }));
+            setSectionErrors(current => { const next = { ...current }; delete next[item.id]; return next; });
+          }}><option value="richContent">Rich content</option><option value="journeyPathways">Journey pathways</option></select></label>
           <label>Section order<input aria-label={item.id + " order"} type="number" value={item.order} onChange={event => {
             const order = Number(event.target.value);
             const updated = { ...item, order };
