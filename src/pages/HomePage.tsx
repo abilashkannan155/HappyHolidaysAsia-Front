@@ -54,6 +54,31 @@ function PublishedCmsSection({ section, onNavigate }: { section: HomepageSection
   const maxWidth = cmsString(layout.width) === "full" ? "100%" : "1180px";
   const items = Array.isArray(content.items) ? content.items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
 
+  if (section.type === "journeyPathways") {
+    const items = Array.isArray(content.items) ? content.items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
+    return <section className="journey-pathways page-wrap published-cms-section" data-cms-section={section.id}
+      style={{ backgroundColor: cmsString(style.backgroundColor, "transparent"), color: cmsString(style.textColor, "inherit") }}>
+      <div className="pathways-intro">
+        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+        {heading && <h2>{heading}</h2>}
+        {body && <p>{body}</p>}
+        {ctaLabel && <button className="pathways-link" onClick={() => onNavigate(ctaView)}>{ctaLabel} <ArrowUpRight size={17}/></button>}
+      </div>
+      {items.map((item, index) => {
+        const title = cmsString(item.title, cmsString(item.heading));
+        const image = cmsString(item.imageUrl);
+        const view = cmsString(item.ctaView, "tours");
+        const label = cmsString(item.number, String(index + 1).padStart(2, "0")) + " / " + cmsString(item.eyebrow, "DISCOVER");
+        return <button className="pathway-card" key={cmsString(item.id, String(index))} onClick={() => onNavigate(view)}>
+          {image && <img src={image} alt={cmsString(item.imageAlt, title)} loading="lazy"/>}
+          <span className="pathway-shade"/>
+          <span className="pathway-number">{label}</span>
+          <span className="pathway-copy"><strong>{title}</strong><small>{cmsString(item.description, cmsString(item.body))}</small><b>{cmsString(item.ctaLabel, "Explore") } <ArrowUpRight size={16}/></b></span>
+        </button>;
+      })}
+    </section>;
+  }
+
   return <section className="section page-wrap published-cms-section" data-cms-section={section.id}
     style={{ backgroundColor, color: textColor, maxWidth, marginInline: "auto", padding: "clamp(2.5rem, 5vw, 5rem) clamp(1rem, 3vw, 2rem)", borderRadius: cmsString(style.radius, "0") }}>
     {eyebrow && <span className="eyebrow" style={{ color: accentColor }}>{eyebrow}</span>}
@@ -185,12 +210,12 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
           <div className="global-hero-caption"><span>INDIA · ASIA · THE WORLD</span><span>THOUGHTFUL JOURNEYS, WHEREVER YOU CALL HOME.</span></div>
         </div>
       </section>
-      <section className="journey-pathways page-wrap">
+      {!publishedHomepage?.sections.some(section => section.id === "journey-pathways" || section.type === "journeyPathways") && <section className="journey-pathways page-wrap">
         <div className="pathways-intro"><span className="eyebrow">A GOOD PLACE TO BEGIN</span><h2>Travel your way.<br/><em>We’ll shape the details.</em></h2><p>Every traveller has a different reason to go. Start with the kind of journey that feels right.</p><button className="pathways-link" onClick={()=>onNavigate("categories")}>Discover all ways to travel <ArrowUpRight size={17}/></button></div>
         <button className="pathway-card" onClick={()=>onNavigate("tours")}><img src={mediaFor("cat-strangers")?.url ?? heroMedia?.url ?? ""} alt="A small group discovering a mountain destination" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">01 / GO TOGETHER</span><span className="pathway-copy"><strong>Group journeys</strong><small>Shared discoveries. Carefully considered routes.</small><b>Explore departures <ArrowUpRight size={16}/></b></span></button>
         <button className="pathway-card" onClick={()=>onNavigate("custom")}><img src={mediaFor("cat-custom")?.url ?? heroMedia?.url ?? ""} alt="A quiet mountain lake for a tailor-made escape" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">02 / MAKE IT YOURS</span><span className="pathway-copy"><strong>Tailor-made travel</strong><small>Your pace, your interests, your story.</small><b>Design your journey <ArrowUpRight size={16}/></b></span></button>
         <button className="pathway-card" onClick={()=>onNavigate("categories")}><img src={mediaFor("home-culture")?.url ?? mediaFor("cat-holiday")?.url ?? heroMedia?.url ?? ""} alt="A memorable cultural travel experience" loading="lazy"/><span className="pathway-shade"/><span className="pathway-number">03 / FOLLOW YOUR CURIOSITY</span><span className="pathway-copy"><strong>Meaningful experiences</strong><small>Culture, nature, food and stories.</small><b>Find your experience <ArrowUpRight size={16}/></b></span></button>
-      </section>
+      </section>}
       {heroSettings.tickerEnabled && <section className="destination-ticker" aria-label="Featured holiday packages and countries">
         <div className="destination-ticker-heading"><span>{heroSettings.tickerTitle || "THE WORLD, IN MOTION"}</span><strong>{heroSettings.tickerSubtitle || "Explore packages across countries"}</strong></div>
         <div className="destination-ticker-window">
