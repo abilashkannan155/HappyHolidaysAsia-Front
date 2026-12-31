@@ -95,6 +95,30 @@ function PublishedCmsSection({ section, onNavigate }: { section: HomepageSection
     />;
   }
 
+  if (section.type === "featuredTours") {
+    const cmsTours = items.map((item): Tour | null => {
+      const required = ["id", "slug", "title", "location", "country", "category", "duration", "imageUrl", "imageAlt", "summary"];
+      if (required.some(field => typeof item[field] !== "string") ||
+          typeof item.price !== "number" || typeof item.rating !== "number" ||
+          typeof item.reviewCount !== "number" || !Array.isArray(item.highlights) ||
+          !Array.isArray(item.itinerary) || !Array.isArray(item.includes)) return null;
+      return {
+        id: String(item.id), slug: String(item.slug), title: String(item.title), location: String(item.location),
+        country: String(item.country), category: String(item.category) as Tour["category"], duration: String(item.duration),
+        price: Number(item.price), oldPrice: typeof item.oldPrice === "number" ? item.oldPrice : undefined,
+        rating: Number(item.rating), reviewCount: Number(item.reviewCount), image: String(item.imageUrl),
+        imageAlt: String(item.imageAlt), summary: String(item.summary), highlights: item.highlights as string[],
+        itinerary: item.itinerary as Tour["itinerary"], includes: item.includes as string[],
+        tag: cmsString(item.tag) || undefined, departure: cmsString(item.departure) || undefined,
+        offerEndsAt: cmsString(item.offerEndsAt) || undefined,
+      };
+    }).filter((tour): tour is Tour => Boolean(tour));
+    return <div data-cms-section={section.id} style={{ backgroundColor, color: textColor }}>
+      <JourneyCarousel tours={cmsTours} onOpen={tour => onNavigate("tour:" + tour.slug)}
+        eyebrow={eyebrow} heading={heading} description={body} footerNote={cmsString(content.footerNote)} />
+    </div>;
+  }
+
   if (section.type === "journeyPathways") {
     const items = Array.isArray(content.items) ? content.items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
     return <section className="journey-pathways page-wrap published-cms-section" data-cms-section={section.id}
@@ -292,21 +316,21 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
         </div>
       </section>}
 
-      <section className="section featured-section">
+      {!publishedHomepage?.sections.some(section => section.visible && section.type === "featuredTours") && <section className="section featured-section">
         <div className="page-wrap">
           <div className="section-heading"><div><span className="eyebrow">A FEW GOOD PLACES TO START</span><h2>{t.popular}</h2><p>Journeys selected for the moments they make possible.</p></div><button className="text-link" onClick={() => onNavigate("tours")}>{t.viewAll}<ArrowUpRight /></button></div>
           <JourneyCarousel tours={featured} onOpen={onTour}/>
         </div>
-      </section>
+      </section>}
 
-      <section className="offer-feature page-wrap">
+      {!publishedHomepage?.sections.some(section => section.visible && section.type === "promotion") && <section className="offer-feature page-wrap">
         <div className="offer-image"><img src={promotion.image} alt={promotion.imageAlt} loading="lazy" /></div>
         <div className="offer-copy"><span className="eyebrow">A LITTLE MORE REASON TO GO</span><h2>Some journeys are too good to leave for later.</h2><p>Enjoy a limited-time saving on selected departures. Dates, seats and offer terms are always clear before you book.</p>
           <div className="offer-price"><strong>{promotion.title}</strong><div><b>₹{promotion.price.toLocaleString("en-IN")}</b>{promotion.oldPrice && <del>₹{promotion.oldPrice.toLocaleString("en-IN")}</del>}<small>per person</small></div></div>
           {promotion.offerEndsAt && <Countdown until={promotion.offerEndsAt} label="Offer ends in" />}
           <button className="btn btn-dark" onClick={() => onTour(promotion)}>Explore this journey <ArrowUpRight /></button>
         </div>
-      </section>
+      </section>}
 
       <section className="section page-wrap destination-section">
         <div className="section-heading"><div><span className="eyebrow">PLACES THAT STAY WITH YOU</span><h2>Find a place that feels like yours.</h2><p>Start with a destination. We will help with the rest.</p></div><button className="text-link" onClick={() => onNavigate("destinations")}>All destinations <ArrowUpRight /></button></div>
