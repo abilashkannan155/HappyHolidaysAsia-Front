@@ -249,7 +249,10 @@ test("homepage CMS quick fields update persistent section configuration", async 
   await page.getByRole("button", { name: "Load database draft" }).click();
   await expect(page.getByText("No database draft loaded")).toHaveCount(0);
   await page.getByRole("button", { name: "Add section", exact: true }).first().click();
-  await page.locator(".admin-cms-section-editor").last().locator("select").selectOption("journeyPathways");
+  const newSection = page.locator(".admin-cms-section-editor").last();
+  await newSection.locator("select").selectOption("journeyPathways");
+  await newSection.getByRole("button", { name: "Add pathway card" }).click();
+  await page.getByLabel(/card 1 title/).fill("Small group departures");
   await page.getByLabel("Section heading").fill("A new curated journey");
   await page.getByLabel("Section description").fill("Created with the visual section editor.");
   await page.getByRole("button", { name: "Save database draft" }).click();
@@ -258,6 +261,7 @@ test("homepage CMS quick fields update persistent section configuration", async 
   const created = sections.find(item => item.id !== "hero" && item.id !== "destination-ticker");
   expect(created?.type).toBe("journeyPathways");
   expect((created?.content as Record<string, unknown>).heading).toBe("A new curated journey");
+  expect(((created?.content as Record<string, unknown>).items as Array<Record<string, unknown>>)[0].title).toBe("Small group departures");
   expect((created?.content as Record<string, unknown>).body).toBe("Created with the visual section editor.");
 });
 
