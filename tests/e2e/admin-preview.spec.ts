@@ -307,3 +307,43 @@ test("public homepage renders journey pathways from the published CMS document",
   await expect(page.getByText("Travel your way.", { exact: false })).toHaveCount(0);
   await pathways.getByRole("button", { name: /Design your journey/i }).click();
 });
+
+
+test("public homepage renders the destination explorer from CMS content", async ({ page }) => {
+  await page.route("**/api/public/content/home", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      schemaVersion: 1,
+      sections: [
+        { id: "hero", type: "hero", visible: true, order: 10, content: { title: "CMS hero" }, layout: {}, style: {}, responsive: {} },
+        { id: "destination-ticker", type: "destinationTicker", visible: true, order: 20, content: { title: "CMS ticker" }, layout: {}, style: {}, responsive: {} },
+        {
+          id: "destination-explorer",
+          type: "destinationExplorer",
+          visible: true,
+          order: 30,
+          content: {
+            eyebrow: "EXPLORE THE WORLD",
+            heading: "Choose your next destination.",
+            body: "Destination discovery managed from the CMS.",
+            items: [
+              { id: "japan", name: "Japan", country: "Japan", count: 12, imageUrl: "https://example.com/japan.jpg", note: "Culture, design and food." },
+              { id: "italy", name: "Italy", country: "Italy", count: 8, imageUrl: "https://example.com/italy.jpg", note: "Coastal villages and timeless cities." }
+            ]
+          },
+          layout: { width: "full" },
+          style: {},
+          responsive: {}
+        }
+      ]
+    })
+  }));
+  await page.goto("/");
+  const explorer = page.locator('[data-cms-section="destination-explorer"]');
+  await expect(explorer).toBeVisible();
+  await expect(explorer.getByRole("heading", { name: "Choose your next destination." })).toBeVisible();
+  await expect(explorer.getByText("Japan", { exact: true }).first()).toBeVisible();
+  await expect(explorer.getByText("Italy", { exact: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Where will the map take you?" })).toHaveCount(0);
+});
