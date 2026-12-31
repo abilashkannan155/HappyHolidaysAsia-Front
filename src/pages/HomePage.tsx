@@ -54,7 +54,7 @@ function PublishedCmsSection({ section, onNavigate, onTour }: { section: Homepag
   const maxWidth = cmsString(layout.width) === "full" ? "100%" : "1180px";
   const items = Array.isArray(content.items) ? content.items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
 
-  if (section.type === "promiseList") {
+  if (section.type === "partnerBanner") {\n    return <section className="partner-banner page-wrap published-cms-section" data-cms-section={section.id} style={{ backgroundColor, color: textColor }}>\n      <div className="partner-art">{imageUrl && <img src={imageUrl} alt={imageAlt} loading="lazy" />}<div className="partner-stamp"><HandHeart size={28} /><strong>{cmsString(content.stampText, "Share\\nthe joy").split("\\n").map((line, index) => <span key={index}>{line}{index === 0 ? <br /> : null}</span>)}</strong></div></div>\n      <div className="partner-copy">{eyebrow && <span className="eyebrow">{eyebrow}</span>}{heading && <h2>{heading}</h2>}{body && <p>{body}</p>}\n        {items.length > 0 && <div className="partner-points">{items.map((item, index) => <span key={cmsString(item.id, String(index))}><CheckCircle /> {cmsString(item.label, cmsString(item.title))}</span>)}</div>}\n        {ctaLabel && <button className="btn btn-dark" onClick={() => onNavigate(ctaView)}>{ctaLabel} <ArrowUpRight /></button>}\n      </div>\n    </section>;\n  }\n\n  if (section.type === "promiseList") {
     const promiseIcons = { heart: Heart, shield: ShieldCheck, sparkle: Sparkle, globe: Compass, people: Users };
     return <section className="why-section published-cms-section" data-cms-section={section.id} style={{ backgroundColor, color: textColor }}>
       <div className="page-wrap why-inner"><div className="why-head">{eyebrow && <span className="eyebrow">{eyebrow}</span>}{heading && <h2>{heading}</h2>}{body && <p>{body}</p>}</div>
@@ -377,7 +377,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
         </div>
       </section>
 
-      <section className="partner-banner page-wrap">
+      {!publishedHomepage?.sections.some(section => section.type === "partnerBanner" || section.id === "partner-banner") && <section className="partner-banner page-wrap">
         <div className="partner-art"><img src={mediaFor("home-partner")?.url ?? heroMedia?.url ?? ""} alt={mediaFor("home-partner")?.altText ?? "Travel inspiration"} loading="lazy" /><div className="partner-stamp"><HandHeart size={28} /><strong>Share<br />the joy</strong></div></div>
         <div className="partner-copy"><span className="eyebrow">GOOD TRIPS TRAVEL BY WORD OF MOUTH</span><h2>{t.partner}</h2><p>Know someone planning a holiday? Recommend a Happy Holidays Asia journey. When an eligible booking is completed, you can receive a referral reward.</p><div className="partner-points"><span><CheckCircle /> No joining fee</span><span><CheckCircle /> Simple sharing links</span><span><CheckCircle /> Clear reward rules</span></div><button className="btn btn-dark" onClick={() => onNavigate("partner")}>Explore the partner program <ArrowUpRight /></button></div>
       </section>
