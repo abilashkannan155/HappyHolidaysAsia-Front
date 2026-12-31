@@ -8,8 +8,63 @@ namespace HappyHolidaysAsia.Api.Endpoints;
 
 public static class HomepageCmsEndpoints
 {
+    // A usable first draft prevents a first-time publish from replacing the homepage
+    // with an empty document. The editor can expand this seed with the remaining sections.
     private const string EmptyDocument = """
-    {"schemaVersion":1,"settings":{"localization":{"selectorEnabled":false,"defaultLanguage":"en","languages":[{"code":"en","label":"English","enabled":true}]}},"sections":[]}
+    {
+      "schemaVersion": 1,
+      "settings": {
+        "localization": {
+          "selectorEnabled": false,
+          "defaultLanguage": "en",
+          "languages": [
+            { "code": "en", "label": "English", "enabled": true },
+            { "code": "ar", "label": "Arabic", "enabled": false }
+          ]
+        }
+      },
+      "sections": [
+        {
+          "id": "hero",
+          "type": "hero",
+          "visible": true,
+          "order": 10,
+          "content": {
+            "title": "See the world,",
+            "accent": "one story at a time.",
+            "kicker": "CURATED JOURNEYS WORLDWIDE",
+            "season": "FEATURED JOURNEY · 2027",
+            "description": "Expertly crafted holidays across the world, with every detail thoughtfully taken care of.",
+            "cta": "See the journey",
+            "stampTop": "THE WORLD IS YOURS",
+            "stampNumber": "1758",
+            "stampBottom": "TRAVEL · DISCOVER · CONNECT",
+            "imageUrl": ""
+          },
+          "layout": { "width": "full", "alignment": "left" },
+          "style": {
+            "overlayColor": "#142f4d",
+            "accentColor": "#a9d5fb",
+            "buttonColor": "#245f98"
+          },
+          "responsive": {}
+        },
+        {
+          "id": "destination-ticker",
+          "type": "destinationTicker",
+          "visible": true,
+          "order": 20,
+          "content": {
+            "title": "THE WORLD, IN MOTION",
+            "subtitle": "Explore packages across countries",
+            "speed": 90
+          },
+          "layout": { "width": "full" },
+          "style": {},
+          "responsive": {}
+        }
+      ]
+    }
     """;
 
     public static IEndpointRouteBuilder MapHomepageCmsEndpoints(this IEndpointRouteBuilder app)
