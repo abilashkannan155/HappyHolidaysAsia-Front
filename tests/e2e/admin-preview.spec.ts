@@ -194,3 +194,28 @@ test("admin mobile navigation opens and closes at a narrow viewport", async ({ p
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(page.getByRole("heading", { level: 1, name: /Homepage/i })).toBeVisible();
 });
+
+
+test("public homepage renders visible CMS sections in configured order and omits hidden sections", async ({ page }) => {
+  await page.route("**/api/public/content/home", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      schemaVersion: 1,
+      sections: [
+        { id: "hero", type: "hero", visible: true, order: 10, content: { title: "CMS hero" }, layout: { width: "full" }, style: {}, responsive: {} },
+        { id: "second-feature", type: "richContent", visible: true, order: 30, content: { eyebrow: "SECOND", heading: "Second CMS feature", body: "Rendered from the published document." }, layout: { width: "contained" }, style: {}, responsive: {} },
+        { id: "hidden-feature", type: "richContent", visible: false, order: 20, content: { heading: "This must stay hidden" }, layout: {}, style: {}, responsive: {} },
+        { id: "first-feature", type: "richContent", visible: true, order: 20, content: { heading: "First CMS feature", imageUrl: "https://example.com/feature.jpg", imageAlt: "Feature image", ctaLabel: "Browse journeys", ctaView: "tours" }, layout: { width: "full" }, style: { backgroundColor: "#f3f6fa", accentColor: "#245f98" }, responsive: {} }
+      ]
+    })
+  }));
+  await page.goto("/");
+  const sections = page.locator("[data-cms-section]");
+  await expect(sections).toHaveCount(2);
+  await expect(sections.nth(0)).toHaveAttribute("data-cms-section", "first-feature");
+  await expect(sections.nth(1)).toHaveAttribute("data-cms-section", "second-feature");
+  await expect(page.getByRole("heading", { name: "This must stay hidden" })).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "First CMS feature" })).toBeVisible();
+  await expect(page.getByRole("button", { name: /Browse journeys/i })).toBeVisible();
+});
