@@ -514,3 +514,63 @@ test("homepage CMS builder saves promotion copy and offer pricing", async ({ pag
   expect((promotion?.content as Record<string, unknown>).price).toBe(45900);
   expect((promotion?.content as Record<string, unknown>).oldPrice).toBe(52900);
 });
+
+
+test("public homepage renders travel promises from the published CMS document", async ({ page }) => {
+  await page.route("**/api/public/content/home", route => route.fulfill({
+    status: 200, contentType: "application/json", body: JSON.stringify({
+      schemaVersion: 1,
+      sections: [
+        { id: "hero", type: "hero", visible: true, order: 10, content: { title: "CMS hero" }, layout: {}, style: {}, responsive: {} },
+        { id: "destination-ticker", type: "destinationTicker", visible: true, order: 20, content: { title: "CMS ticker" }, layout: {}, style: {}, responsive: {} },
+        { id: "travel-promises", type: "promiseList", visible: true, order: 70,
+          content: { eyebrow: "THE GOOD TRAVEL PROMISE", heading: "Care in every detail", body: "Thoughtful from start to finish.", items: [
+            { id: "people", icon: "heart", title: "People before itineraries", description: "Real conversations shape each journey." },
+            { id: "details", icon: "shield", title: "Details taken care of", description: "Clear information and reliable support." }
+          ] }, layout: { width: "full" }, style: {}, responsive: {} }
+      ]
+    })
+  }));
+  await page.goto("/");
+  const section = page.locator('[data-cms-section="travel-promises"]');
+  await expect(section).toBeVisible();
+  await expect(section.getByRole("heading", { name: "Care in every detail" })).toBeVisible();
+  await expect(section.getByText("People before itineraries")).toBeVisible();
+  await expect(section.getByText("Details taken care of")).toBeVisible();
+  await expect(page.getByText("Room for the unexpected")).toHaveCount(0);
+});
+
+test("homepage CMS builder edits and persists travel promise items", async ({ page }) => {
+  let savedDocument: Record<string, unknown> | null = null;
+  await page.route("**/api/admin/homepage/draft", async route => {
+    if (route.request().method() === "GET") return route.fulfill({
+      status: 200, headers: { ETag: '"1"' }, contentType: "application/json",
+      body: JSON.stringify({ schemaVersion: 1, settings: {}, sections: [] })
+    });
+    savedDocument = route.request().postDataJSON() as Record<string, unknown>;
+    return route.fulfill({ status: 200, headers: { ETag: '"2"' }, contentType: "application/json", body: JSON.stringify(savedDocument) });
+  });
+  await page.route("**/api/admin/homepage/revisions", route => route.fulfill({
+    status: 200, contentType: "application/json", body: JSON.stringify({ items: [] })
+  }));
+  await page.goto("/admin");
+  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Homepage builder" }).click();
+  await page.getByLabel("CMS editor access token").fill("test-editor-token");
+  await page.getByRole("button", { name: "Load database draft" }).click();
+  await page.getByRole("button", { name: "Add section", exact: true }).first().click();
+  const newSection = page.locator(".admin-cms-section-editor").last();
+  await newSection.locator("select").selectOption("promiseList");
+  await newSection.getByRole("button", { name: "Add promise" }).click();
+  await newSection.locator('input[aria-label$=" promise 1 title"]').fill("Thoughtful local expertise");
+  await newSection.locator('select[aria-label$=" promise 1 icon"]').selectOption("globe");
+  await newSection.locator('textarea[aria-label$=" promise 1 description"]').fill("Local knowledge makes every detail matter.");
+  await page.getByRole("button", { name: "Save database draft" }).click();
+  await expect.poll(() => savedDocument).not.toBeNull();
+  const sections = savedDocument?.sections as Array<Record<string, unknown>>;
+  const created = sections.find(item => item.type === "promiseList");
+  expect(created).toBeTruthy();
+  const item = ((created?.content as Record<string, unknown>).items as Array<Record<string, unknown>>)[0];
+  expect(item.title).toBe("Thoughtful local expertise");
+  expect(item.icon).toBe("globe");
+  expect(item.description).toBe("Local knowledge makes every detail matter.");
+});
