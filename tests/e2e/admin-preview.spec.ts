@@ -258,3 +258,46 @@ test("homepage CMS quick fields update persistent section configuration", async 
   expect((created?.content as Record<string, unknown>).heading).toBe("A new curated journey");
   expect((created?.content as Record<string, unknown>).body).toBe("Created with the visual section editor.");
 });
+
+
+test("public homepage renders journey pathways from the published CMS document", async ({ page }) => {
+  await page.route("**/api/public/content/home", route => route.fulfill({
+    status: 200,
+    contentType: "application/json",
+    body: JSON.stringify({
+      schemaVersion: 1,
+      sections: [
+        { id: "hero", type: "hero", visible: true, order: 10, content: { title: "CMS hero", accent: "CMS journeys" }, layout: {}, style: {}, responsive: {} },
+        { id: "destination-ticker", type: "destinationTicker", visible: true, order: 20, content: { title: "CMS ticker" }, layout: {}, style: {}, responsive: {} },
+        {
+          id: "journey-pathways",
+          type: "journeyPathways",
+          visible: true,
+          order: 30,
+          content: {
+            eyebrow: "START SOMEWHERE NEW",
+            heading: "Choose your kind of journey.",
+            body: "A CMS-managed introduction.",
+            ctaLabel: "See all journey styles",
+            ctaView: "categories",
+            items: [
+              { id: "group", title: "Small group journeys", description: "Shared discoveries.", imageUrl: "https://example.com/group.jpg", imageAlt: "Group travel", eyebrow: "GO TOGETHER", number: "01", ctaLabel: "Explore departures", ctaView: "tours" },
+              { id: "tailor-made", title: "Tailor-made escapes", description: "Your pace, your interests.", imageUrl: "https://example.com/custom.jpg", imageAlt: "Tailor-made travel", eyebrow: "MAKE IT YOURS", number: "02", ctaLabel: "Design your journey", ctaView: "custom" }
+            ]
+          },
+          layout: { width: "full" },
+          style: {},
+          responsive: {}
+        }
+      ]
+    })
+  }));
+  await page.goto("/");
+  const pathways = page.locator('[data-cms-section="journey-pathways"]');
+  await expect(pathways).toBeVisible();
+  await expect(pathways.getByRole("heading", { name: "Choose your kind of journey." })).toBeVisible();
+  await expect(pathways.getByRole("heading", { name: "Small group journeys" })).toBeVisible();
+  await expect(pathways.getByRole("heading", { name: "Tailor-made escapes" })).toBeVisible();
+  await expect(page.getByText("Travel your way.", { exact: false })).toHaveCount(0);
+  await pathways.getByRole("button", { name: /Design your journey/i }).click();
+});
