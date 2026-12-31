@@ -193,9 +193,9 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
             setSectionJson(current => ({ ...current, [item.id]: JSON.stringify(updated, null, 2) }));
           }} /></label>
           <label>Eyebrow<input value={String(item.content.eyebrow ?? "")} onChange={event => updateSectionField(item.id, "content", "eyebrow", event.target.value)} /></label>
-          <label>Heading<input value={String(item.content.heading ?? item.content.title ?? "")} onChange={event => updateSectionField(item.id, "content", "heading", event.target.value)} /></label>
+          <label>Section heading<input value={String(item.content.heading ?? item.content.title ?? "")} onChange={event => updateSectionField(item.id, "content", "heading", event.target.value)} /></label>
           <label>Image URL<input type="url" value={String(item.content.imageUrl ?? "")} placeholder="https://…" onChange={event => updateSectionField(item.id, "content", "imageUrl", event.target.value)} /></label>
-          <label className="admin-field-wide">Description<textarea rows={3} value={String(item.content.body ?? item.content.description ?? "")} onChange={event => updateSectionField(item.id, "content", "body", event.target.value)} /></label>
+          <label className="admin-field-wide">Section description<textarea rows={3} value={String(item.content.body ?? item.content.description ?? "")} onChange={event => updateSectionField(item.id, "content", "body", event.target.value)} /></label>
           <label>Button label<input value={String(item.content.ctaLabel ?? "")} onChange={event => updateSectionField(item.id, "content", "ctaLabel", event.target.value)} /></label>
           <label>Button destination<input value={String(item.content.ctaView ?? "tours")} onChange={event => updateSectionField(item.id, "content", "ctaView", event.target.value)} /></label>
           <label>Background colour<input type="color" value={String(item.style.backgroundColor ?? "#ffffff").startsWith("#") ? String(item.style.backgroundColor ?? "#ffffff") : "#ffffff"} onChange={event => updateSectionField(item.id, "style", "backgroundColor", event.target.value)} /></label>
