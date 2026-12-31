@@ -27,7 +27,7 @@ export type HomepageDocument = {
 };
 
 export type HomepageRevision = {
-  id: number;
+  id: string;
   version: number;
   publishedAt: string;
   publishedBy: string;
@@ -153,5 +153,5 @@ export async function restoreHomepageRevision(
     method: "POST",
     headers: authHeaders(accessToken, draft.etag),
   });
-  return readResponse(response);
+  return readResponse<{ version: number; publishedAt: string }>(response);
 }
