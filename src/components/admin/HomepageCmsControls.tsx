@@ -118,6 +118,19 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
     }
   };
 
+  const updateSectionField = (id: string, area: "content" | "style" | "layout", field: string, value: string | number) => {
+    setCmsSections(current => current.map(item => item.id === id
+      ? { ...item, [area]: { ...item[area], [field]: value } }
+      : item));
+    setSectionJson(current => {
+      const existing = cmsSections.find(item => item.id === id);
+      if (!existing) return current;
+      const updated = { ...existing, [area]: { ...existing[area], [field]: value } };
+      return { ...current, [id]: JSON.stringify(updated, null, 2) };
+    });
+    setSectionErrors(current => { const next = { ...current }; delete next[id]; return next; });
+  };
+
   const removeSection = (id: string) => {
     setCmsSections(current => current.filter(item => item.id !== id));
     setSectionJson(current => { const next = { ...current }; delete next[id]; return next; });
@@ -172,7 +185,22 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
           setCmsSections(current => current.map(value => value.id === item.id ? updated : value));
           setSectionJson(current => ({ ...current, [item.id]: JSON.stringify(updated, null, 2) }));
         }} />Visible on public homepage</label>
-        <label>Section configuration (JSON)<textarea rows={12} spellCheck={false} value={sectionJson[item.id] ?? JSON.stringify(item, null, 2)} onChange={event => updateSectionJson(item.id, event.target.value)} /></label>
+        <div className="admin-form-grid admin-cms-quick-fields">
+          <label>Section order<input aria-label={item.id + " order"} type="number" value={item.order} onChange={event => updateSectionField(item.id, "layout", "orderDraft", Number(event.target.value))} onBlur={event => {
+            const order = Number(event.currentTarget.value);
+            setCmsSections(current => current.map(value => value.id === item.id ? { ...value, order } : value));
+            setSectionJson(current => ({ ...current, [item.id]: JSON.stringify({ ...item, order }, null, 2) }));
+          }} /></label>
+          <label>Eyebrow<input value={String(item.content.eyebrow ?? "")} onChange={event => updateSectionField(item.id, "content", "eyebrow", event.target.value)} /></label>
+          <label>Heading<input value={String(item.content.heading ?? item.content.title ?? "")} onChange={event => updateSectionField(item.id, "content", "heading", event.target.value)} /></label>
+          <label>Image URL<input type="url" value={String(item.content.imageUrl ?? "")} placeholder="https://…" onChange={event => updateSectionField(item.id, "content", "imageUrl", event.target.value)} /></label>
+          <label className="admin-field-wide">Description<textarea rows={3} value={String(item.content.body ?? item.content.description ?? "")} onChange={event => updateSectionField(item.id, "content", "body", event.target.value)} /></label>
+          <label>Button label<input value={String(item.content.ctaLabel ?? "")} onChange={event => updateSectionField(item.id, "content", "ctaLabel", event.target.value)} /></label>
+          <label>Button destination<input value={String(item.content.ctaView ?? "tours")} onChange={event => updateSectionField(item.id, "content", "ctaView", event.target.value)} /></label>
+          <label>Background colour<input type="color" value={String(item.style.backgroundColor ?? "#ffffff").startsWith("#") ? String(item.style.backgroundColor ?? "#ffffff") : "#ffffff"} onChange={event => updateSectionField(item.id, "style", "backgroundColor", event.target.value)} /></label>
+          <label>Text colour<input type="color" value={String(item.style.textColor ?? "#1f2937").startsWith("#") ? String(item.style.textColor ?? "#1f2937") : "#1f2937"} onChange={event => updateSectionField(item.id, "style", "textColor", event.target.value)} /></label>
+        </div>
+        <label>Advanced section configuration (JSON)<textarea rows={10} spellCheck={false} value={sectionJson[item.id] ?? JSON.stringify(item, null, 2)} onChange={event => updateSectionJson(item.id, event.target.value)} /></label>
         {sectionErrors[item.id] && <p role="alert" className="admin-hint">{sectionErrors[item.id]}</p>}
       </article>)}
     </div>}
