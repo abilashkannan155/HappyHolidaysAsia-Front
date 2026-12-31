@@ -11,7 +11,7 @@ import type { Tour } from "../data";
 const UserCircleIcon = () => <Users size={19}/>;
 const CalendarIcon = () => <CalendarBlank size={19}/>;
 import { findHomeTour, getDemoHomeContent, getHomeContent } from "../services/contentService";
-import { getPublishedHomepage, type HomepageDocument } from "../services/homepageCmsService";
+import { getPublishedHomepage } from "../services/homepageCmsService";
 
 type HeroSettings = {
   heroTitle: string;
