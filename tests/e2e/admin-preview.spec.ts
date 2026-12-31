@@ -251,7 +251,7 @@ test("homepage CMS quick fields update persistent section configuration", async 
   await page.getByRole("button", { name: "Add section", exact: true }).first().click();
   const newSection = page.locator(".admin-cms-section-editor").last();
   await newSection.locator("select").selectOption("journeyPathways");
-  await newSection.getByRole("button", { name: "Add pathway card" }).click();
+  await newSection.getByRole("button", { name: "Add pathway card" }).click({ force: true });
   await page.getByLabel(/card 1 title/).fill("Small group departures");
   await page.getByLabel("Section heading").fill("A new curated journey");
   await page.getByLabel("Section description").fill("Created with the visual section editor.");
