@@ -54,7 +54,20 @@ function PublishedCmsSection({ section, onNavigate, onTour }: { section: Homepag
   const maxWidth = cmsString(layout.width) === "full" ? "100%" : "1180px";
   const items = Array.isArray(content.items) ? content.items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
 
-  if (section.type === "newsletter") {\n    return <section className="newsletter-section published-cms-section" data-cms-section={section.id} style={{ backgroundColor, color: textColor }}><div className="page-wrap newsletter-inner"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}{heading && <h2>{heading}</h2>}{body && <p>{body}</p>}</div><form onSubmit={event => { event.preventDefault(); window.alert(cmsString(content.successMessage, "Newsletter preview only. Connect the subscription service before launch.")); }}><input type="email" required placeholder={cmsString(content.inputPlaceholder, "Your email address")} aria-label={cmsString(content.inputLabel, "Your email address")} /><button className="btn btn-coral" type="submit">{ctaLabel || "Keep me inspired"} <ArrowRight /></button><small>{cmsString(content.note, "Subscription delivery becomes active when the newsletter service is configured.")}</small></form></div></section>;\n  }\n\n  if (section.type === "partnerBanner") {
+  if (section.type === "newsletter") {
+    return <section className="newsletter-section published-cms-section" data-cms-section={section.id} style={{ backgroundColor, color: textColor }}>
+      <div className="page-wrap newsletter-inner">
+        <div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}{heading && <h2>{heading}</h2>}{body && <p>{body}</p>}</div>
+        <form onSubmit={event => { event.preventDefault(); window.alert(cmsString(content.successMessage, "Newsletter preview only. Connect the subscription service before launch.")); }}>
+          <input type="email" required placeholder={cmsString(content.inputPlaceholder, "Your email address")} aria-label={cmsString(content.inputLabel, "Your email address")} />
+          <button className="btn btn-coral" type="submit">{ctaLabel || "Keep me inspired"} <ArrowRight /></button>
+          <small>{cmsString(content.note, "Subscription delivery becomes active when the newsletter service is configured.")}</small>
+        </form>
+      </div>
+    </section>;
+  }
+
+  if (section.type === "partnerBanner") {
     return <section className="partner-banner page-wrap published-cms-section" data-cms-section={section.id} style={{ backgroundColor, color: textColor }}>
       <div className="partner-art">{imageUrl && <img src={imageUrl} alt={imageAlt} loading="lazy" />}<div className="partner-stamp"><HandHeart size={28} /><strong>{cmsString(content.stampText, "Share the joy")}</strong></div></div>
       <div className="partner-copy">{eyebrow && <span className="eyebrow">{eyebrow}</span>}{heading && <h2>{heading}</h2>}{body && <p>{body}</p>}
