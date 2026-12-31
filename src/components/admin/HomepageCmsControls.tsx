@@ -12,65 +12,42 @@ import {
 
 type HomepageValues = Record<string, unknown>;
 type Props = { homepage: HomepageValues; setHomepage: (value: any) => void; setNotice: (message: string) => void };
-
 const TOKEN_KEY = "happy-holidays-asia:cms-access-token:v1";
 
-function section(
-  id: string,
-  type: string,
-  visible: boolean,
-  order: number,
-  content: Record<string, unknown>,
-  layout: Record<string, unknown>,
-  style: Record<string, unknown>,
-): HomepageSection {
+function section(id: string, type: string, visible: boolean, order: number, content: Record<string, unknown>, layout: Record<string, unknown>, style: Record<string, unknown>): HomepageSection {
   return { id, type, visible, order, content, layout, style, responsive: {} };
 }
 
-function mergeHomepageDocument(base: HomepageDocument, values: HomepageValues): HomepageDocument {
-  const existing = Array.isArray(base.sections) ? base.sections : [];
-  const hero = section("hero", "hero", true, 10, {
-    title: String(values.heroTitle ?? ""),
-    accent: String(values.heroAccent ?? ""),
-    kicker: String(values.heroKicker ?? ""),
-    season: String(values.heroSeason ?? ""),
-    description: String(values.heroDescription ?? ""),
-    cta: String(values.heroCta ?? ""),
-    stampTop: String(values.heroStampTop ?? ""),
-    stampNumber: String(values.heroStampNumber ?? ""),
-    stampBottom: String(values.heroStampBottom ?? ""),
+function mergeHomepageDocument(base: HomepageDocument, values: HomepageValues, managedSections: HomepageSection[]): HomepageDocument {
+  const hero = section("hero", "hero", managedSections.find(item => item.id === "hero")?.visible ?? true, managedSections.find(item => item.id === "hero")?.order ?? 10, {
+    title: String(values.heroTitle ?? ""), accent: String(values.heroAccent ?? ""), kicker: String(values.heroKicker ?? ""),
+    season: String(values.heroSeason ?? ""), description: String(values.heroDescription ?? ""), cta: String(values.heroCta ?? ""),
+    stampTop: String(values.heroStampTop ?? ""), stampNumber: String(values.heroStampNumber ?? ""), stampBottom: String(values.heroStampBottom ?? ""),
     imageUrl: String(values.heroImageUrl ?? ""),
   }, { width: "full", alignment: "left" }, {
-    overlayColor: String(values.heroOverlayColor ?? "#142f4d"),
-    accentColor: String(values.heroAccentColor ?? "#8fc5fb"),
+    overlayColor: String(values.heroOverlayColor ?? "#142f4d"), accentColor: String(values.heroAccentColor ?? "#8fc5fb"),
     buttonColor: String(values.heroButtonColor ?? "#3b82c4"),
   });
-  const ticker = section("destination-ticker", "destinationTicker", values.tickerEnabled !== false, 20, {
-    title: String(values.tickerTitle ?? ""),
-    subtitle: String(values.tickerSubtitle ?? ""),
-    speed: Number(values.tickerSpeed ?? 90),
+  const ticker = section("destination-ticker", "destinationTicker", values.tickerEnabled !== false, managedSections.find(item => item.id === "destination-ticker")?.order ?? 20, {
+    title: String(values.tickerTitle ?? ""), subtitle: String(values.tickerSubtitle ?? ""), speed: Number(values.tickerSpeed ?? 90),
   }, { width: "full" }, {});
-  const sections = existing.filter(item => item.id !== hero.id && item.id !== ticker.id);
+  const sections = managedSections.filter(item => item.id !== "hero" && item.id !== "destination-ticker");
   return {
     ...base,
     schemaVersion: 1,
-    settings: {
-      ...(base.settings ?? {}),
-      localization: base.settings?.localization ?? {
-        selectorEnabled: false,
-        defaultLanguage: "en",
-        languages: [{ code: "en", label: "English", enabled: true }],
-      },
-    },
+    settings: { ...(base.settings ?? {}), localization: base.settings?.localization ?? {
+      selectorEnabled: false, defaultLanguage: "en", languages: [{ code: "en", label: "English", enabled: true }],
+    } },
     sections: [...sections, hero, ticker].sort((a, b) => a.order - b.order),
   };
 }
 
 export default function HomepageCmsControls({ homepage, setHomepage, setNotice }: Props) {
-  const [token, setToken] = useState(() => {
-    try { return window.sessionStorage.getItem(TOKEN_KEY) ?? ""; } catch { return ""; }
-  });
+  const [token, setToken] = useState(() => { try { return window.sessionStorage.getItem(TOKEN_KEY) ?? ""; } catch { return ""; } });
   const [draft, setDraft] = useState<HomepageDraft | null>(null);
+  const [cmsSections, setCmsSections] = useState<HomepageSection[]>([]);
+  const [sectionJson, setSectionJson] = useState<Record<string, string>>({});
+  const [sectionErrors, setSectionErrors] = useState<Record<string, string>>({});
   const [revisions, setRevisions] = useState<HomepageRevision[]>([]);
   const [busy, setBusy] = useState(false);
   const [localizationEnabled, setLocalizationEnabled] = useState(false);
@@ -78,92 +55,93 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
 
   const rememberToken = (value: string) => {
     setToken(value);
-    try {
-      if (value.trim()) window.sessionStorage.setItem(TOKEN_KEY, value);
-      else window.sessionStorage.removeItem(TOKEN_KEY);
-    } catch { /* Token remains in component memory for this session. */ }
+    try { if (value.trim()) window.sessionStorage.setItem(TOKEN_KEY, value); else window.sessionStorage.removeItem(TOKEN_KEY); } catch { /* Session-only fallback. */ }
   };
 
   const load = async () => {
     setBusy(true);
     try {
-      const [loaded, history] = await Promise.all([
-        getHomepageDraft(token),
-        getHomepageRevisions(token),
-      ]);
+      const [loaded, history] = await Promise.all([getHomepageDraft(token), getHomepageRevisions(token)]);
       setDraft(loaded);
+      setCmsSections(loaded.document.sections);
+      setSectionJson(Object.fromEntries(loaded.document.sections.map(item => [item.id, JSON.stringify(item, null, 2)])));
+      setSectionErrors({});
       setRevisions(history);
       const hero = loaded.document.sections.find(item => item.type === "hero" || item.id === "hero");
       const ticker = loaded.document.sections.find(item => item.type === "destinationTicker" || item.id === "destination-ticker");
-      if (hero || ticker) {
-        const text = (value: unknown, fallback: string) => typeof value === "string" ? value : fallback;
-        setHomepage((current: HomepageValues) => ({
-          ...current,
-          ...(hero ? {
-            heroTitle: text(hero.content.title, String(current.heroTitle ?? "")),
-            heroAccent: text(hero.content.accent, String(current.heroAccent ?? "")),
-            heroKicker: text(hero.content.kicker, String(current.heroKicker ?? "")),
-            heroSeason: text(hero.content.season, String(current.heroSeason ?? "")),
-            heroDescription: text(hero.content.description, String(current.heroDescription ?? "")),
-            heroCta: text(hero.content.cta, String(current.heroCta ?? "")),
-            heroStampTop: text(hero.content.stampTop, String(current.heroStampTop ?? "")),
-            heroStampNumber: text(hero.content.stampNumber, String(current.heroStampNumber ?? "")),
-            heroStampBottom: text(hero.content.stampBottom, String(current.heroStampBottom ?? "")),
-            heroImageUrl: text(hero.content.imageUrl, String(current.heroImageUrl ?? "")),
-            heroOverlayColor: text(hero.style.overlayColor, String(current.heroOverlayColor ?? "#142f4d")),
-            heroAccentColor: text(hero.style.accentColor, String(current.heroAccentColor ?? "#8fc5fb")),
-            heroButtonColor: text(hero.style.buttonColor, String(current.heroButtonColor ?? "#3b82c4")),
-          } : {}),
-          ...(ticker ? {
-            tickerEnabled: ticker.visible,
-            tickerTitle: text(ticker.content.title, String(current.tickerTitle ?? "")),
-            tickerSubtitle: text(ticker.content.subtitle, String(current.tickerSubtitle ?? "")),
-            tickerSpeed: typeof ticker.content.speed === "number" ? ticker.content.speed : Number(current.tickerSpeed ?? 90),
-          } : {}),
-        }));
-      }
+      const text = (value: unknown, fallback: string) => typeof value === "string" ? value : fallback;
+      if (hero || ticker) setHomepage((current: HomepageValues) => ({
+        ...current,
+        ...(hero ? {
+          heroTitle: text(hero.content.title, String(current.heroTitle ?? "")), heroAccent: text(hero.content.accent, String(current.heroAccent ?? "")),
+          heroKicker: text(hero.content.kicker, String(current.heroKicker ?? "")), heroSeason: text(hero.content.season, String(current.heroSeason ?? "")),
+          heroDescription: text(hero.content.description, String(current.heroDescription ?? "")), heroCta: text(hero.content.cta, String(current.heroCta ?? "")),
+          heroStampTop: text(hero.content.stampTop, String(current.heroStampTop ?? "")), heroStampNumber: text(hero.content.stampNumber, String(current.heroStampNumber ?? "")),
+          heroStampBottom: text(hero.content.stampBottom, String(current.heroStampBottom ?? "")), heroImageUrl: text(hero.content.imageUrl, String(current.heroImageUrl ?? "")),
+          heroOverlayColor: text(hero.style.overlayColor, String(current.heroOverlayColor ?? "#142f4d")),
+          heroAccentColor: text(hero.style.accentColor, String(current.heroAccentColor ?? "#8fc5fb")),
+          heroButtonColor: text(hero.style.buttonColor, String(current.heroButtonColor ?? "#3b82c4")),
+        } : {}),
+        ...(ticker ? { tickerEnabled: ticker.visible, tickerTitle: text(ticker.content.title, String(current.tickerTitle ?? "")),
+          tickerSubtitle: text(ticker.content.subtitle, String(current.tickerSubtitle ?? "")),
+          tickerSpeed: typeof ticker.content.speed === "number" ? ticker.content.speed : Number(current.tickerSpeed ?? 90) } : {}),
+      }));
       const localization = loaded.document.settings?.localization;
       setLocalizationEnabled(Boolean(localization?.selectorEnabled));
       setArabicEnabled(Boolean(localization?.languages.some(language => language.code === "ar" && language.enabled)));
       setNotice(`Homepage CMS draft loaded (version ${loaded.version}).`);
+    } catch (error) { setNotice(error instanceof Error ? error.message : "Could not load the CMS draft."); }
+    finally { setBusy(false); }
+  };
+
+  const addSection = () => {
+    const id = `section-${Date.now()}`;
+    const item = section(id, "richContent", true, (cmsSections.length + 1) * 10, { heading: "New homepage section", body: "" }, { width: "contained", alignment: "left" }, {});
+    setCmsSections(current => [...current, item]);
+    setSectionJson(current => ({ ...current, [id]: JSON.stringify(item, null, 2) }));
+  };
+
+  const updateSectionJson = (id: string, value: string) => {
+    setSectionJson(current => ({ ...current, [id]: value }));
+    try {
+      const parsed = JSON.parse(value) as HomepageSection;
+      if (!parsed || typeof parsed !== "object" || parsed.id !== id || typeof parsed.type !== "string" ||
+          typeof parsed.visible !== "boolean" || !Number.isInteger(parsed.order) ||
+          !parsed.content || typeof parsed.content !== "object" || !parsed.layout || typeof parsed.layout !== "object" ||
+          !parsed.style || typeof parsed.style !== "object" || !parsed.responsive || typeof parsed.responsive !== "object") {
+        throw new Error("Section requires matching id, type, visible, integer order, content, layout, style and responsive objects.");
+      }
+      setCmsSections(current => current.map(item => item.id === id ? parsed : item));
+      setSectionErrors(current => { const next = { ...current }; delete next[id]; return next; });
     } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Could not load the CMS draft.");
-    } finally { setBusy(false); }
+      setSectionErrors(current => ({ ...current, [id]: error instanceof Error ? error.message : "Invalid section JSON." }));
+    }
+  };
+
+  const removeSection = (id: string) => {
+    setCmsSections(current => current.filter(item => item.id !== id));
+    setSectionJson(current => { const next = { ...current }; delete next[id]; return next; });
+    setSectionErrors(current => { const next = { ...current }; delete next[id]; return next; });
   };
 
   const buildDocument = (): HomepageDocument => {
-    const base = draft?.document ?? {
-      schemaVersion: 1 as const,
-      settings: { localization: { selectorEnabled: false, defaultLanguage: "en", languages: [{ code: "en", label: "English", enabled: true }] } },
-      sections: [],
-    };
-    const merged = mergeHomepageDocument(base, homepage);
-    return {
-      ...merged,
-      settings: {
-        ...(merged.settings ?? {}),
-        localization: {
-          selectorEnabled: localizationEnabled,
-          defaultLanguage: "en",
-          languages: [
-            { code: "en", label: "English", enabled: true },
-            { code: "ar", label: "Arabic", enabled: arabicEnabled },
-          ],
-        },
-      },
-    };
+    if (Object.keys(sectionErrors).length) throw new Error("Fix invalid section JSON before saving or publishing.");
+    const base = draft?.document ?? { schemaVersion: 1 as const, settings: {}, sections: [] };
+    const merged = mergeHomepageDocument(base, homepage, cmsSections);
+    return { ...merged, settings: { ...(merged.settings ?? {}), localization: {
+      selectorEnabled: localizationEnabled, defaultLanguage: "en",
+      languages: [{ code: "en", label: "English", enabled: true }, { code: "ar", label: "Arabic", enabled: arabicEnabled }],
+    } } };
   };
 
   const save = async () => {
     if (!draft) { setNotice("Load the CMS draft before saving."); return; }
     setBusy(true);
-    try {
-      const saved = await saveHomepageDraft(token, draft, buildDocument());
-      setDraft(saved);
-      setNotice(`Homepage draft saved to PostgreSQL (version ${saved.version}). It is not public until published.`);
-    } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Could not save the CMS draft.");
-    } finally { setBusy(false); }
+    try { const saved = await saveHomepageDraft(token, draft, buildDocument()); setDraft(saved); setCmsSections(saved.document.sections);
+      setSectionJson(Object.fromEntries(saved.document.sections.map(item => [item.id, JSON.stringify(item, null, 2)])));
+      setNotice(`Homepage draft saved to PostgreSQL (version ${saved.version}). It is not public until published.`); }
+    catch (error) { setNotice(error instanceof Error ? error.message : "Could not save the CMS draft."); }
+    finally { setBusy(false); }
   };
 
   const publish = async () => {
@@ -171,32 +149,39 @@ export default function HomepageCmsControls({ homepage, setHomepage, setNotice }
     setBusy(true);
     try {
       const saved = await saveHomepageDraft(token, draft, buildDocument());
-      setDraft(saved);
       const result = await publishHomepage(token, saved);
-      setDraft(await getHomepageDraft(token));
+      const refreshed = await getHomepageDraft(token);
+      setDraft(refreshed); setCmsSections(refreshed.document.sections);
+      setSectionJson(Object.fromEntries(refreshed.document.sections.map(item => [item.id, JSON.stringify(item, null, 2)])));
       setRevisions(await getHomepageRevisions(token));
       setNotice(`Homepage CMS version ${result.version} published successfully.`);
-    } catch (error) {
-      setNotice(error instanceof Error ? error.message : "Could not publish the homepage.");
-    } finally { setBusy(false); }
+    } catch (error) { setNotice(error instanceof Error ? error.message : "Could not publish the homepage."); }
+    finally { setBusy(false); }
   };
 
   return <section className="admin-panel">
-    <div className="admin-panel-head"><div><h2>Database publishing</h2><p>Connect this builder to the PostgreSQL homepage CMS API. A trusted identity provider must issue the editor token.</p></div></div>
+    <div className="admin-panel-head"><div><h2>Database publishing</h2><p>Manage homepage sections in the PostgreSQL CMS. A trusted identity provider must issue the editor token.</p></div></div>
     <label>CMS editor access token<input type="password" autoComplete="off" value={token} onChange={event => rememberToken(event.target.value)} placeholder="Paste signed editor JWT" /></label>
-    <div className="admin-publish-tools">
-      <button type="button" className="admin-secondary" disabled={busy || !token.trim()} onClick={load}>{busy ? "Working…" : "Load database draft"}</button>
-      <span>{draft ? `Loaded version ${draft.version}` : "No database draft loaded"}</span>
-    </div>
+    <div className="admin-publish-tools"><button type="button" className="admin-secondary" disabled={busy || !token.trim()} onClick={load}>{busy ? "Working…" : "Load database draft"}</button><span>{draft ? `Loaded version ${draft.version}` : "No database draft loaded"}</span></div>
+    {draft && <div className="admin-cms-sections">
+      <div className="admin-panel-head"><div><h3>Persistent homepage sections</h3><p>Edit each section's content, order, visibility, layout, style and responsive configuration as structured JSON.</p></div><button type="button" className="admin-secondary" onClick={addSection}>Add section</button></div>
+      {[...cmsSections].sort((a, b) => a.order - b.order).map(item => <article className="admin-builder-row admin-cms-section-editor" key={item.id}>
+        <div className="admin-cms-section-heading"><b>{item.id}</b><small>{item.type} · order {item.order} · {item.visible ? "Visible" : "Hidden"}</small><button type="button" className="admin-secondary" onClick={() => removeSection(item.id)} disabled={item.id === "hero" || item.id === "destination-ticker"}>Remove</button></div>
+        <label className="admin-check-label"><input type="checkbox" checked={item.visible} onChange={event => {
+          const updated = { ...item, visible: event.target.checked };
+          setCmsSections(current => current.map(value => value.id === item.id ? updated : value));
+          setSectionJson(current => ({ ...current, [item.id]: JSON.stringify(updated, null, 2) }));
+        }} />Visible on public homepage</label>
+        <label>Section configuration (JSON)<textarea rows={12} spellCheck={false} value={sectionJson[item.id] ?? JSON.stringify(item, null, 2)} onChange={event => updateSectionJson(item.id, event.target.value)} /></label>
+        {sectionErrors[item.id] && <p role="alert" className="admin-hint">{sectionErrors[item.id]}</p>}
+      </article>)}
+    </div>}
     <div className="admin-checklist">
       <label><input type="checkbox" checked={localizationEnabled} onChange={event => setLocalizationEnabled(event.target.checked)} />Enable public language selector</label>
       <label><input type="checkbox" checked={arabicEnabled} onChange={event => setArabicEnabled(event.target.checked)} />Enable Arabic as an available language</label>
     </div>
-    <p className="admin-hint">English remains the default. Enabling Arabic here saves the language configuration; translated homepage copy and the public header selector still require the next frontend integration step.</p>
-    <div className="admin-drawer-actions">
-      <button type="button" className="admin-secondary" disabled={busy || !draft} onClick={save}>Save database draft</button>
-      <button type="button" className="admin-primary" disabled={busy || !draft} onClick={publish}>Publish homepage</button>
-    </div>
+    <p className="admin-hint">English remains the default. Arabic configuration can be saved, but translated copy and the public header selector still need integration.</p>
+    <div className="admin-drawer-actions"><button type="button" className="admin-secondary" disabled={busy || !draft} onClick={save}>Save database draft</button><button type="button" className="admin-primary" disabled={busy || !draft} onClick={publish}>Publish homepage</button></div>
     <div className="admin-revision-history"><h3>Published revisions</h3>{revisions.length ? revisions.map(item => <div key={item.id}><b>Version {item.version}</b><span>{new Date(item.publishedAt).toLocaleString()}</span><small>{item.publishedBy}</small></div>) : <small>Load the database draft to view published revisions.</small>}</div>
   </section>;
 }
