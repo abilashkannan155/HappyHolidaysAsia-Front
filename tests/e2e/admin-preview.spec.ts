@@ -219,3 +219,42 @@ test("public homepage renders visible CMS sections in configured order and omits
   await expect(page.getByRole("heading", { name: "First CMS feature" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Browse journeys/i })).toBeVisible();
 });
+
+
+test("homepage CMS quick fields update persistent section configuration", async ({ page }) => {
+  let savedDocument: Record<string, unknown> | null = null;
+  await page.route("**/api/admin/homepage/draft", async route => {
+    if (route.request().method() === "GET") {
+      return route.fulfill({
+        status: 200,
+        headers: { ETag: '"1"' },
+        contentType: "application/json",
+        body: JSON.stringify({ schemaVersion: 1, settings: {}, sections: [] })
+      });
+    }
+    savedDocument = route.request().postDataJSON() as Record<string, unknown>;
+    return route.fulfill({
+      status: 200,
+      headers: { ETag: '"2"' },
+      contentType: "application/json",
+      body: JSON.stringify(savedDocument)
+    });
+  });
+  await page.route("**/api/admin/homepage/revisions", route => route.fulfill({
+    status: 200, contentType: "application/json", body: JSON.stringify({ items: [] })
+  }));
+  await page.goto("/admin");
+  await page.locator(".admin-sidebar-v2 nav").getByRole("button", { name: "Homepage builder" }).click();
+  await page.getByLabel("CMS editor access token").fill("test-editor-token");
+  await page.getByRole("button", { name: "Load database draft" }).click();
+  await expect(page.getByText("No database draft loaded")).toHaveCount(0);
+  await page.getByRole("button", { name: "Add section" }).click();
+  await page.getByLabel("Heading").last().fill("A new curated journey");
+  await page.getByLabel("Description").last().fill("Created with the visual section editor.");
+  await page.getByRole("button", { name: "Save database draft" }).click();
+  await expect.poll(() => savedDocument).not.toBeNull();
+  const sections = savedDocument?.sections as Array<Record<string, unknown>>;
+  const created = sections.find(item => item.id !== "hero" && item.id !== "destination-ticker");
+  expect((created?.content as Record<string, unknown>).heading).toBe("A new curated journey");
+  expect((created?.content as Record<string, unknown>).body).toBe("Created with the visual section editor.");
+});
