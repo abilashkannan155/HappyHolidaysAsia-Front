@@ -385,16 +385,16 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
         <div className="page-wrap why-inner"><div className="why-head"><span className="eyebrow">THE GOOD TRAVEL PROMISE</span><h2>{t.why}</h2><p>Good travel is thoughtful from the first conversation to the journey home.</p></div>
           <div className="promise-list"><div><span><Heart /></span><section><strong>People before itineraries</strong><p>Real conversations shape journeys that fit the people taking them.</p></section></div><div><span><ShieldCheck /></span><section><strong>Details taken care of</strong><p>Clear information, reliable coordination and support at every step.</p></section></div><div><span><Sparkle /></span><section><strong>Room for the unexpected</strong><p>Well-planned journeys still leave space for discovery and delight.</p></section></div></div>
         </div>
-      </section>
+      </section>}
 
       {!publishedHomepage?.sections.some(section => section.type === "partnerBanner" || section.id === "partner-banner") && <section className="partner-banner page-wrap">
         <div className="partner-art"><img src={mediaFor("home-partner")?.url ?? heroMedia?.url ?? ""} alt={mediaFor("home-partner")?.altText ?? "Travel inspiration"} loading="lazy" /><div className="partner-stamp"><HandHeart size={28} /><strong>Share<br />the joy</strong></div></div>
         <div className="partner-copy"><span className="eyebrow">GOOD TRIPS TRAVEL BY WORD OF MOUTH</span><h2>{t.partner}</h2><p>Know someone planning a holiday? Recommend a Happy Holidays Asia journey. When an eligible booking is completed, you can receive a referral reward.</p><div className="partner-points"><span><CheckCircle /> No joining fee</span><span><CheckCircle /> Simple sharing links</span><span><CheckCircle /> Clear reward rules</span></div><button className="btn btn-dark" onClick={() => onNavigate("partner")}>Explore the partner program <ArrowUpRight /></button></div>
-      </section>
+      </section>}
 
       <CustomerExperienceSuite onNavigate={onNavigate} />
 
-      {!publishedHomepage?.sections.some(section => section.type === "newsletter" || section.id === "newsletter") && <section className="newsletter-section"><div className="page-wrap newsletter-inner"><div><span className="eyebrow">NOTES FROM SOMEWHERE</span><h2>{t.newsletter}</h2><p>Destination ideas, new departures and thoughtful offers. No noise.</p></div><form onSubmit={event => { event.preventDefault(); window.alert("Newsletter preview only. Connect the subscription API before launch."); }}><input type="email" required placeholder="Your email address" aria-label="Your email address" /><button className="btn btn-coral" type="submit">Keep me inspired <ArrowRight /></button><small>Subscription delivery becomes active when the newsletter service is configured.</small></form></div></section>
+      {!publishedHomepage?.sections.some(section => section.type === "newsletter" || section.id === "newsletter") && <section className="newsletter-section"><div className="page-wrap newsletter-inner"><div><span className="eyebrow">NOTES FROM SOMEWHERE</span><h2>{t.newsletter}</h2><p>Destination ideas, new departures and thoughtful offers. No noise.</p></div><form onSubmit={event => { event.preventDefault(); window.alert("Newsletter preview only. Connect the subscription API before launch."); }}><input type="email" required placeholder="Your email address" aria-label="Your email address" /><button className="btn btn-coral" type="submit">Keep me inspired <ArrowRight /></button><small>Subscription delivery becomes active when the newsletter service is configured.</small></form></div></section>}
     </main>
   );
 }
