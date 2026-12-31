@@ -1,6 +1,7 @@
 import { ArrowDown, ArrowUp, Plus, Trash } from "@phosphor-icons/react";
 import type { Dispatch, SetStateAction } from "react";
 import { getAccessibleColorPair } from "../../lib/accessibleColor";
+import HomepageCmsControls from "./HomepageCmsControls";
 
 type HomepageDraft = Record<string, any>;
 type HomepageBlock = { id: number; title: string; kind: string; status: string };
@@ -21,7 +22,7 @@ export default function HomepageBuilderAdmin({ homepage, setHomepage, blocks, se
     </div>
   );
 
-  return <><div className="admin-heading"><div><span className="admin-eyebrow">CONTENT COMPOSITION</span><h1>Homepage builder</h1><p>Edit homepage messaging and arrange content sections.</p></div><button className="admin-primary" onClick={()=>setNotice("Homepage draft saved in this browser preview only. It is not live.")}>Save draft</button></div><section className="admin-panel admin-hero-editor">
+  return <><HomepageCmsControls homepage={homepage} setHomepage={setHomepage} setNotice={setNotice}/><div className="admin-heading"><div><span className="admin-eyebrow">CONTENT COMPOSITION</span><h1>Homepage builder</h1><p>Edit homepage messaging and arrange content sections.</p></div><button className="admin-primary" onClick={()=>setNotice("Homepage draft saved in this browser preview only. It is not live.")}>Save draft</button></div><section className="admin-panel admin-hero-editor">
 {panelHead("Homepage hero studio","Edit the live homepage hero message, image, stamp and premium colour palette")}
 <div className="admin-form-grid">
 <label>Hero title<input aria-label="Hero title" value={homepage.heroTitle} onChange={e=>setHomepage({...homepage,heroTitle:e.target.value})}/></label>

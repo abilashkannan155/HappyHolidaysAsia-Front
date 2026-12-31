@@ -4,7 +4,7 @@ import L from "leaflet";
 import { ArrowUpRight, GlobeHemisphereWest, MagnifyingGlass, X } from "@phosphor-icons/react";
 
 type Destination = { name: string; country: string; count: number; image: string; note: string };
-type Props = { destinations: Destination[]; onNavigate: (view: string) => void };
+type Props = { destinations: Destination[]; onNavigate: (view: string) => void; eyebrow?: string; heading?: string; description?: string; sectionId?: string; backgroundColor?: string; textColor?: string };
 type MapDestination = Destination & { coordinates: [number, number]; region: string };
 
 const destinationCoordinates: Record<string, { coordinates: [number, number]; region: string }> = {
@@ -34,7 +34,7 @@ const markerIcon = (active: boolean) => L.divIcon({
 
 const regionOptions = ["All regions", "Asia", "Europe", "Middle East", "Africa", "Americas", "Oceania"];
 
-export default function WorldDestinationExplorer({ destinations, onNavigate }: Props) {
+export default function WorldDestinationExplorer({ destinations, onNavigate, eyebrow = "A WORLD OF POSSIBILITIES", heading = "Where will the map take you?", description = "Explore our destinations by region, find a place that inspires you and open its journeys.", sectionId, backgroundColor, textColor }: Props) {
   const [search, setSearch] = useState("");
   const [region, setRegion] = useState("All regions");
   const [activeName, setActiveName] = useState("");
@@ -49,9 +49,9 @@ export default function WorldDestinationExplorer({ destinations, onNavigate }: P
   }), [mappedDestinations, region, search]);
   const active = visibleDestinations.find(destination => destination.name === activeName) ?? visibleDestinations[0];
 
-  return <section className="world-discovery-section page-wrap" aria-labelledby="world-discovery-title">
+  return <section className="world-discovery-section page-wrap" aria-labelledby="world-discovery-title" data-cms-section={sectionId} style={{ backgroundColor, color: textColor }}>
     <div className="world-discovery-heading">
-      <div><span className="eyebrow">A WORLD OF POSSIBILITIES</span><h2 id="world-discovery-title">Where will the map take you?</h2><p>Explore our destinations by region, find a place that inspires you and open its journeys.</p></div>
+      <div><span className="eyebrow">{eyebrow}</span><h2 id="world-discovery-title">{heading}</h2><p>{description}</p></div>
       <span className="world-discovery-count"><GlobeHemisphereWest size={18}/><strong>{mappedDestinations.length.toString().padStart(2, "0")}</strong><small>featured destinations</small></span>
     </div>
     <div className="world-map-toolbar">
@@ -72,6 +72,9 @@ export default function WorldDestinationExplorer({ destinations, onNavigate }: P
         {active ? <><div className="world-map-feature-image"><img src={active.image} alt={active.name} loading="lazy"/><span>{active.region}</span></div><div className="world-map-feature-copy"><small>YOUR NEXT DISCOVERY</small><h3>{active.name}</h3><p>{active.note}</p><div className="world-map-feature-meta"><strong>{active.count}</strong><span>curated journeys</span></div><button type="button" onClick={() => onNavigate("destination:" + active.name)}>Explore {active.name} <ArrowUpRight size={17}/></button></div></> : <div className="world-map-empty"><GlobeHemisphereWest size={30}/><strong>No mapped destinations found</strong><p>Try another country or choose a different region.</p></div>}
       </aside>
     </div>
+    <nav className="world-map-destination-list" aria-label="Browse mapped destinations" style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem", marginTop: "1.25rem" }}>
+      {visibleDestinations.map(destination => <button type="button" key={destination.name} aria-pressed={active?.name === destination.name} onClick={() => setActiveName(destination.name)} style={{ border: "1px solid currentColor", borderRadius: "999px", padding: "0.55rem 0.9rem", background: active?.name === destination.name ? "var(--brand-primary, #245f98)" : "transparent", color: active?.name === destination.name ? "#fff" : "inherit", cursor: "pointer" }}>{destination.name}</button>)}
+    </nav>
     <p className="world-map-attribution-note">Map tiles require an internet connection. Map data © OpenStreetMap contributors.</p>
   </section>;
 }
