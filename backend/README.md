@@ -77,6 +77,17 @@ Every section has a unique `id`, `visible`, integer `order`, and `content`, `lay
 
 The selector is off by default. Admin can enable it and configure supported languages; the default language must remain enabled.
 
+## Frontend integration status
+
+The current branch includes a typed React API client and an admin builder panel for loading, saving and publishing the homepage document. The admin panel accepts a signed editor JWT from a trusted identity provider; the demo login does not mint or validate production tokens. The public homepage reads the published hero and destination-ticker sections from the API when `VITE_HOMEPAGE_CMS_API_URL` is configured. If the API is unavailable or no publication exists, the existing demo homepage still renders.
+
 ## Remaining integration gates
 
-This backend foundation does not yet make the current React homepage or builder use these endpoints. The existing browser-local preview state and hardcoded homepage sections still need to be migrated to this API and a typed section renderer. The current demo admin login must also be replaced or connected to a trusted JWT identity provider. Media binary upload/storage and translations for actual page copy are separate integrations. Do not deploy or describe the homepage as database-driven until those frontend and identity integrations are complete and verified.
+- Migrate every remaining homepage section, its text, images, visibility, order, layout and responsive styling to the CMS document and approved section renderer. The existing destination, category, tour, promotion, promise, partner and newsletter content is still partly bundled or hardcoded.
+- Connect the admin section list and all section editors to the persisted document. At present the database editor persists hero and ticker fields; the legacy section controls remain preview-only.
+- Connect the language selector to the published localization settings and provide translated page copy. English remains the default; selector settings can be stored but the public selector is not yet rendered.
+- Implement durable media upload, validation, metadata, storage and CDN delivery. The current media library still uses temporary browser object URLs.
+- Connect the demo admin login to the trusted identity provider and configure the API URL, database, JWT issuer/audience/signing key and exact CORS origins.
+- Add automated API persistence and public/admin end-to-end tests, including publication visibility, ordering, visibility changes, media replacement, localization and responsive behavior.
+
+Do not describe the entire homepage as database-driven or deploy this as production-ready until these gates pass.
