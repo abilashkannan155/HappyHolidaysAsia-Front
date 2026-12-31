@@ -574,3 +574,27 @@ test("homepage CMS builder edits and persists travel promise items", async ({ pa
   expect(item.icon).toBe("globe");
   expect(item.description).toBe("Local knowledge makes every detail matter.");
 });
+
+
+test("public homepage renders partner referral banner from CMS content", async ({ page }) => {
+  await page.route("**/api/public/content/home", route => route.fulfill({
+    status: 200, contentType: "application/json", body: JSON.stringify({
+      schemaVersion: 1,
+      sections: [
+        { id: "hero", type: "hero", visible: true, order: 10, content: { title: "CMS hero" }, layout: {}, style: {}, responsive: {} },
+        { id: "destination-ticker", type: "destinationTicker", visible: true, order: 20, content: {}, layout: {}, style: {}, responsive: {} },
+        { id: "partner-banner", type: "partnerBanner", visible: true, order: 80,
+          content: { eyebrow: "SHARE THE JOY", heading: "Travel is better shared", body: "Recommend a journey and earn a reward after an eligible booking.", imageUrl: "https://example.com/partner.jpg", imageAlt: "Friends travelling together", ctaLabel: "Explore partner program", ctaView: "partner", items: [
+            { id: "no-fee", label: "No joining fee" }, { id: "clear-rules", label: "Clear reward rules" }
+          ] }, layout: { width: "full" }, style: {}, responsive: {} }
+      ]
+    })
+  }));
+  await page.goto("/");
+  const section = page.locator('[data-cms-section="partner-banner"]');
+  await expect(section).toBeVisible();
+  await expect(section.getByRole("heading", { name: "Travel is better shared" })).toBeVisible();
+  await expect(section.getByText("No joining fee")).toBeVisible();
+  await expect(section.getByRole("button", { name: "Explore partner program" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Know someone planning a holiday?" })).toHaveCount(0);
+});
