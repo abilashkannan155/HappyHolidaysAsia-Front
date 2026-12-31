@@ -11,7 +11,7 @@ import {
 } from "../../services/homepageCmsService";
 
 type HomepageValues = Record<string, unknown>;
-type Props = { homepage: HomepageValues; setNotice: (message: string) => void };
+type Props = { homepage: HomepageValues; setHomepage: (value: any) => void; setNotice: (message: string) => void };
 
 const TOKEN_KEY = "happy-holidays-asia:cms-access-token:v1";
 
@@ -66,7 +66,7 @@ function mergeHomepageDocument(base: HomepageDocument, values: HomepageValues): 
   };
 }
 
-export default function HomepageCmsControls({ homepage, setNotice }: Props) {
+export default function HomepageCmsControls({ homepage, setHomepage, setNotice }: Props) {
   const [token, setToken] = useState(() => {
     try { return window.sessionStorage.getItem(TOKEN_KEY) ?? ""; } catch { return ""; }
   });
@@ -93,6 +93,35 @@ export default function HomepageCmsControls({ homepage, setNotice }: Props) {
       ]);
       setDraft(loaded);
       setRevisions(history);
+      const hero = loaded.document.sections.find(item => item.type === "hero" || item.id === "hero");
+      const ticker = loaded.document.sections.find(item => item.type === "destinationTicker" || item.id === "destination-ticker");
+      if (hero || ticker) {
+        const text = (value: unknown, fallback: string) => typeof value === "string" ? value : fallback;
+        setHomepage((current: HomepageValues) => ({
+          ...current,
+          ...(hero ? {
+            heroTitle: text(hero.content.title, String(current.heroTitle ?? "")),
+            heroAccent: text(hero.content.accent, String(current.heroAccent ?? "")),
+            heroKicker: text(hero.content.kicker, String(current.heroKicker ?? "")),
+            heroSeason: text(hero.content.season, String(current.heroSeason ?? "")),
+            heroDescription: text(hero.content.description, String(current.heroDescription ?? "")),
+            heroCta: text(hero.content.cta, String(current.heroCta ?? "")),
+            heroStampTop: text(hero.content.stampTop, String(current.heroStampTop ?? "")),
+            heroStampNumber: text(hero.content.stampNumber, String(current.heroStampNumber ?? "")),
+            heroStampBottom: text(hero.content.stampBottom, String(current.heroStampBottom ?? "")),
+            heroImageUrl: text(hero.content.imageUrl, String(current.heroImageUrl ?? "")),
+            heroOverlayColor: text(hero.style.overlayColor, String(current.heroOverlayColor ?? "#142f4d")),
+            heroAccentColor: text(hero.style.accentColor, String(current.heroAccentColor ?? "#8fc5fb")),
+            heroButtonColor: text(hero.style.buttonColor, String(current.heroButtonColor ?? "#3b82c4")),
+          } : {}),
+          ...(ticker ? {
+            tickerEnabled: ticker.visible,
+            tickerTitle: text(ticker.content.title, String(current.tickerTitle ?? "")),
+            tickerSubtitle: text(ticker.content.subtitle, String(current.tickerSubtitle ?? "")),
+            tickerSpeed: typeof ticker.content.speed === "number" ? ticker.content.speed : Number(current.tickerSpeed ?? 90),
+          } : {}),
+        }));
+      }
       const localization = loaded.document.settings?.localization;
       setLocalizationEnabled(Boolean(localization?.selectorEnabled));
       setArabicEnabled(Boolean(localization?.languages.some(language => language.code === "ar" && language.enabled)));
