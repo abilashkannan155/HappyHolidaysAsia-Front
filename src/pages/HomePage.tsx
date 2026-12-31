@@ -54,6 +54,27 @@ function PublishedCmsSection({ section, onNavigate }: { section: HomepageSection
   const maxWidth = cmsString(layout.width) === "full" ? "100%" : "1180px";
   const items = Array.isArray(content.items) ? content.items.filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item)) : [];
 
+  if (section.type === "categoryGrid") {
+    return <section className="section page-wrap category-section published-cms-section" data-cms-section={section.id}
+      style={{ backgroundColor, color: textColor }}>
+      <div className="section-heading"><div>{eyebrow && <span className="eyebrow">{eyebrow}</span>}{heading && <h2>{heading}</h2>}{body && <p>{body}</p>}</div>
+        {ctaLabel && <button className="text-link" onClick={() => onNavigate(ctaView)}>{ctaLabel}<ArrowUpRight /></button>}
+      </div>
+      <div className="category-grid">
+        {items.map((item, index) => {
+          const name = cmsString(item.name, cmsString(item.title, "Category " + (index + 1)));
+          const image = cmsString(item.imageUrl);
+          return <button className={"category-tile tile-" + index} key={cmsString(item.id, name)} onClick={() => onNavigate("category:" + name)}>
+            {image && <img src={image} alt={cmsString(item.imageAlt, name)} loading="lazy" />}
+            <span className="category-shade" />
+            <span className="category-copy"><strong>{name}</strong><small>{cmsString(item.description, cmsString(item.body))}</small></span>
+            <span className="category-arrow"><ArrowUpRight /></span>
+          </button>;
+        })}
+      </div>
+    </section>;
+  }
+
   if (section.type === "destinationExplorer") {
     const destinations = items.map((item, index) => ({
       name: cmsString(item.name, cmsString(item.title, "Destination " + (index + 1))),
@@ -257,7 +278,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
         .map(section => <PublishedCmsSection key={section.id} section={section} onNavigate={onNavigate}/>)}
       {!publishedHomepage?.sections.some(section => section.visible && (section.id === "destination-explorer" || section.type === "destinationExplorer")) && <WorldDestinationExplorer destinations={homeContent.destinations} onNavigate={onNavigate}/>}
       <section className="lux-proof"><div className="page-wrap lux-proof-inner"><span>THE HAPPY HOLIDAYS ASIA DIFFERENCE</span><p>Considered journeys. Personal guidance. <b>Memories that stay.</b></p><button onClick={() => onNavigate("about")}>Our approach <ArrowUpRight/></button></div></section>
-      <section className="section page-wrap category-section">
+      {!publishedHomepage?.sections.some(section => section.visible && section.type === "categoryGrid") && <section className="section page-wrap category-section">
         <div className="section-heading"><div><span className="eyebrow">MADE FOR THE WAY YOU TRAVEL</span><h2>{t.categories}</h2><p>From a few days away to a journey you have imagined for years.</p></div><button className="text-link" onClick={() => onNavigate("categories")}>{t.viewAll}<ArrowUpRight /></button></div>
         <div className="category-grid">
           {homeContent.categories.map((category, index) => {
@@ -269,7 +290,7 @@ export default function HomePage({ locale, onNavigate, onTour, onSearch, onPlanW
             </button>;
           })}
         </div>
-      </section>
+      </section>}
 
       <section className="section featured-section">
         <div className="page-wrap">
